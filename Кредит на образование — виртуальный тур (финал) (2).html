@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кредит на образование — виртуальный тур</title>
+<style>
+:root{--bg:#141210;--gold:#c9a24b;--txt:#e8e2d6;--dim:#9a917f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Georgia','Times New Roman',serif;line-height:1.65}
+#menuBtn{position:fixed;top:14px;right:14px;z-index:110;width:44px;height:44px;border-radius:50%;background:rgba(20,18,16,.8);border:1px solid #4a4335;color:var(--gold);font-size:20px;cursor:pointer;transition:opacity .3s}
+#menuBtn:hover{background:#2a2620;opacity:1}
+#menuPanel{position:fixed;top:0;right:-330px;width:300px;max-width:85vw;height:100vh;z-index:100;background:rgba(20,18,16,.98);border-left:1px solid #3a3428;padding:64px 20px 20px;transition:right .3s ease;overflow-y:auto}
+#menuPanel.open{right:0}
+#menuPanel h4{color:var(--gold);font-family:Arial,sans-serif;font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:14px 0 6px}
+#menuPanel a{display:block;color:var(--dim);text-decoration:none;font-family:Arial,sans-serif;font-size:14px;padding:8px 10px;border-radius:6px}
+#menuPanel a:hover{color:var(--gold);background:#2a2620}
+#menuShade{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.4);display:none}
+#menuShade.open{display:block}
+section{padding:46px 8vw 60px;max-width:1200px;margin:0 auto}
+.cover{max-width:none;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,#2c2620 0%,#141210 70%);padding:40px}
+.cover-org{color:var(--gold);letter-spacing:.25em;font-size:13px;text-transform:uppercase;margin-bottom:26px;font-family:Arial,sans-serif}
+.cover h1{font-size:clamp(30px,5vw,56px);font-weight:400;letter-spacing:.04em;margin-bottom:14px}
+.cover-sub{color:var(--dim);font-style:italic;font-size:clamp(15px,2vw,21px);margin-bottom:34px}
+.cover-meta{color:var(--dim);font-family:Arial,sans-serif;font-size:13px;line-height:2}
+/* Приглашение к тесту */
+.hall-cta{max-width:780px;margin:36px auto 4px;text-align:center;padding:30px 24px;
+  background:linear-gradient(160deg,rgba(201,162,75,.16),rgba(201,162,75,.04));
+  border:1px solid #6e5a2a;border-radius:14px}
+.hall-cta .cta-t{color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-size:24px}
+.hall-cta .cta-s{color:var(--dim);font-family:Arial,sans-serif;font-size:14px;margin:8px 0 18px}
+body.day .hall-cta{background:linear-gradient(160deg,rgba(141,111,46,.1),rgba(141,111,46,.03));border-color:#c9b98a}
+h2{color:var(--gold);font-weight:400;font-size:clamp(22px,3vw,32px);letter-spacing:.03em;margin-bottom:28px;border-bottom:1px solid #3a3428;padding-bottom:14px}
+h3{color:var(--txt);font-weight:400;font-size:20px;margin:30px 0 12px}
+p{margin:0 0 16px;font-size:16.5px;text-align:justify}
+ul{margin:0 0 18px 22px}li{margin-bottom:9px}
+.ph{margin:26px auto;max-width:720px}
+.ph img{width:100%;display:block;border:1px solid #3d382f;box-shadow:0 14px 40px rgba(0,0,0,.55);cursor:zoom-in;transition:transform .35s}
+.ph img:hover{transform:scale(1.015)}
+figcaption{color:var(--dim);font-family:Arial,sans-serif;font-size:13px;padding:10px 4px;text-align:center;font-style:italic}
+.badge{color:#8d8471;font-style:normal;font-size:11px;border:1px solid #4a4335;padding:1px 7px;border-radius:10px;margin-left:6px}
+.timeline{border-left:2px solid var(--gold);margin-left:8px;padding-left:28px}
+.tl-item{position:relative;margin-bottom:22px}
+.tl-item::before{content:'';position:absolute;left:-35px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.tl-year{color:var(--gold);font-size:21px}
+.tl-ev{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.gph{margin:0}
+.gal-block{margin-bottom:46px}
+.gal-block h3{border-left:3px solid var(--gold);padding-left:12px;margin:34px 0 18px}
+.gal-block h3::before{content:none}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,7,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+#lb img{max-width:92vw;max-height:82vh;border:1px solid #4a4335}
+#lb .cap{color:var(--dim);font-family:Arial,sans-serif;font-size:14px;margin-top:14px;text-align:center;max-width:800px}
+#lb .x{position:absolute;top:16px;right:26px;color:var(--txt);font-size:34px;cursor:pointer;font-family:Arial}
+.arrows{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;gap:8px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1px solid #4a4335;background:#221e19;color:var(--gold);font-size:19px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.arrows button:hover{background:#332d24}
+.foot{color:#6e6553;font-family:Arial,sans-serif;font-size:12px;text-align:center;padding:30px 0 40px}
+
+/* ===== Креативный слой ===== */
+/* Текстура-фон с лёгкой виньеткой */
+body{background:
+  radial-gradient(ellipse at 50% -10%,rgba(201,162,75,.10),transparent 55%),
+  radial-gradient(ellipse at 90% 100%,rgba(201,162,75,.06),transparent 45%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px),
+  var(--bg);
+  background-attachment:fixed}
+
+/* Полоса прогресса чтения */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,#8d6f2e,var(--gold),#f0d99a);
+  box-shadow:0 0 12px rgba(201,162,75,.7);transition:width .15s linear}
+
+/* Обложка: глубина, золотая рамка, сияние */
+.cover{background:
+  radial-gradient(ellipse at 50% 25%,#3a3226 0%,#1a1712 55%,#100e0b 100%)}
+.cover::before{content:'';position:absolute;inset:26px;border:1px solid rgba(201,162,75,.35);
+  border-radius:6px;pointer-events:none;
+  box-shadow:inset 0 0 60px rgba(201,162,75,.06)}
+.cover::after{content:'✦  ✦  ✦';position:absolute;bottom:52px;left:0;right:0;
+  text-align:center;color:var(--gold);font-size:15px;letter-spacing:1.2em;opacity:.7}
+.cover h1{text-shadow:0 0 34px rgba(201,162,75,.35);animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{text-shadow:0 0 26px rgba(201,162,75,.25)}
+  50%{text-shadow:0 0 46px rgba(201,162,75,.55)}}
+.cover-org{position:relative}
+.cover-org::before,.cover-org::after{content:'❧';color:var(--gold);margin:0 12px;opacity:.8}
+
+/* Заголовки секций: орнамент вместо линии */
+h2{border-bottom:none;position:relative;padding-bottom:22px;text-align:left}
+h2::after{content:'';position:absolute;left:0;bottom:8px;height:2px;width:120px;
+  background:linear-gradient(90deg,var(--gold),transparent)}
+h2::before{content:'❦';position:absolute;right:0;bottom:0;color:var(--gold);
+  font-size:20px;opacity:.55}
+h3{position:relative;padding-left:14px}
+h3::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:5px;height:22px;border-radius:3px;
+  background:linear-gradient(180deg,var(--gold),#6e5a2a)}
+
+/* Фотографии: паспарту и подъём при наведении */
+.ph{position:relative;padding:10px;background:linear-gradient(160deg,#211d17,#191612);
+  border:1px solid #3d382f;border-radius:4px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ph::before{content:'';position:absolute;inset:5px;border:1px solid rgba(201,162,75,.28);
+  border-radius:2px;pointer-events:none}
+.ph::after{content:'⌜⌝';position:absolute;top:9px;left:10px;color:var(--gold);
+  opacity:.5;font-size:12px;letter-spacing:2px}
+.ph img{border:none;box-shadow:none}
+.ph:hover img{transform:scale(1.02)}
+.ph:hover{transform:translateY(-4px);
+  box-shadow:0 20px 44px rgba(0,0,0,.65),0 0 0 1px rgba(201,162,75,.35)}
+.ph{transition:transform .4s,box-shadow .4s}
+.ph img{transition:transform .5s}
+
+figcaption{position:relative}
+figcaption::before{content:'—';color:var(--gold);margin-right:6px}
+.badge{color:var(--gold);border-color:#6e5a2a;background:rgba(201,162,75,.08)}
+
+/* Таймлайн: пульсирующие узлы */
+.tl-item::before{animation:tlpulse 3s ease-in-out infinite}
+@keyframes tlpulse{0%,100%{box-shadow:0 0 6px var(--gold)}
+  50%{box-shadow:0 0 16px rgba(201,162,75,.9)}}
+.tl-item:nth-child(odd){padding-left:6px}
+
+/* Плавное появление блоков при прокрутке */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* Галерея: лёгкий наклон рамок чередой */
+.gal-block .gph:nth-child(odd) .ph{transform:rotate(-.6deg)}
+.gal-block .gph:nth-child(even) .ph{transform:rotate(.6deg)}
+.gal-block .gph:hover .ph{transform:rotate(0) translateY(-4px)}
+
+/* Меню и кнопки: благороднее */
+#menuBtn{background:rgba(20,18,16,.65);backdrop-filter:blur(6px)}
+#menuBtn:hover{box-shadow:0 0 18px rgba(201,162,75,.35)}
+#menuPanel{background:linear-gradient(180deg,#1c1813 0%,#141210 100%)}
+#menuPanel a{transition:all .25s}
+#menuPanel a:hover{padding-left:16px}
+.arrows button{background:rgba(34,30,25,.75);backdrop-filter:blur(4px)}
+.arrows button:hover{box-shadow:0 0 14px rgba(201,162,75,.4)}
+
+/* Выделение текста золотом */
+::selection{background:rgba(201,162,75,.35);color:#fff}
+
+/* Скроллбар в цветах темы */
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#141210}
+::-webkit-scrollbar-thumb{background:#3a3428;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#57503e}
+
+
+
+/* ===== Слой интерактива ===== */
+section.hall, .cover{position:relative}
+.cover{overflow:hidden}
+
+/* Переключатель «день / ночь» */
+#themeBtn{position:fixed;top:14px;left:14px;z-index:110;width:44px;height:44px;
+  border-radius:50%;background:rgba(20,18,16,.65);border:1px solid #4a4335;
+  color:var(--gold);font-size:19px;cursor:pointer;backdrop-filter:blur(6px);
+  transition:box-shadow .3s,transform .2s}
+#themeBtn:hover{box-shadow:0 0 18px rgba(201,162,75,.35);transform:scale(1.06)}
+body.day #themeBtn{background:rgba(250,245,234,.85);border-color:#c9b98a;color:#8d6f2e}
+
+/* Золотые пылинки на обложке */
+.dust{position:absolute;bottom:-12px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(240,217,154,.85),rgba(240,217,154,0) 70%);
+  animation:rise linear infinite}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  12%{opacity:.75}
+  100%{transform:translateY(-108vh) translateX(var(--sway,0px));opacity:0}}
+
+/* Подсказка-тост */
+#toast{position:fixed;bottom:76px;left:50%;z-index:120;
+  transform:translateX(-50%) translateY(10px);
+  background:#2a2620;color:#f0e6c8;border:1px solid #6e5a2a;border-radius:10px;
+  padding:10px 20px;font-family:Arial,sans-serif;font-size:13px;
+  opacity:0;pointer-events:none;transition:all .35s;max-width:82vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.day #toast{background:#faf5ea;color:#4a4338;border-color:#c9b98a}
+
+/* ===== Тест по экспозиции ===== */
+.quiz-card{max-width:780px;margin:28px auto 0;background:linear-gradient(160deg,#241f18,#171410);
+  border:1px solid #6e5a2a;border-radius:14px;padding:32px 36px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+body.day .quiz-card{background:linear-gradient(160deg,#fdf8ee,#f0e8d6);border-color:#c9b98a}
+.quiz-head{color:var(--gold);font-size:21px;font-family:'Playfair Display',Georgia,serif;margin:0 0 10px}
+.quiz-card p{color:var(--dim);font-size:15px;margin:0 0 18px}
+#playerName{width:100%;max-width:320px;display:block;margin:0 0 16px;padding:11px 16px;border-radius:8px;
+  border:1px solid #6e5a2a;background:rgba(0,0,0,.25);color:var(--txt);font-size:15px;outline:none;transition:border .25s}
+#playerName:focus{border-color:var(--gold)}
+body.day #playerName{background:rgba(255,255,255,.6)}
+.quiz-btn{border:1px solid #6e5a2a;background:rgba(201,162,75,.14);color:var(--gold);
+  border-radius:999px;padding:10px 30px;cursor:pointer;font-family:Arial,sans-serif;
+  font-size:14px;letter-spacing:1px;transition:all .25s}
+.quiz-btn:hover{background:rgba(201,162,75,.3)}
+.quiz-btn.ghost{background:none}
+.quiz-progress{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.quiz-bar{flex:1;height:5px;border-radius:3px;background:rgba(201,162,75,.18);overflow:hidden}
+.quiz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8d6f2e,var(--gold));transition:width .4s}
+.quiz-progress span{color:var(--dim);font-family:Arial,sans-serif;font-size:12.5px;white-space:nowrap}
+.quiz-q{color:var(--txt);font-size:19px;line-height:1.5;margin:0 0 20px;font-weight:600}
+#quizOpts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 17px;border-radius:10px;
+  border:1px solid #4a4232;background:rgba(255,255,255,.03);color:var(--txt);font-size:15.5px;
+  cursor:pointer;transition:all .22s;font-family:'Playfair Display',Georgia,serif;line-height:1.4}
+body.day .opt{border-color:#c9b98a;background:rgba(255,255,255,.5)}
+.opt:hover:not(:disabled){border-color:var(--gold);background:rgba(201,162,75,.1);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt b{color:var(--gold);font-weight:400;flex:none}
+.opt.right{border-color:#4e7d43;background:rgba(78,125,67,.14);opacity:1}
+.opt.right b,.opt.right::after{}
+.opt.wrong{border-color:#a4553d;background:rgba(164,85,61,.13);opacity:1}
+.quiz-exp{margin-top:16px;padding:13px 17px;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  background:rgba(201,162,75,.07);color:var(--dim);font-size:14.5px;line-height:1.55}
+.quiz-exp b{color:var(--gold);font-weight:400}
+.quiz-next-row{margin-top:18px;text-align:right}
+.quiz-score{font-size:42px;color:var(--gold);margin:6px 0 2px;font-family:'Playfair Display',Georgia,serif}
+.quiz-verdict{color:var(--txt);font-size:17px;line-height:1.5}
+.quiz-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+/* Таблица рейтинга */
+.lb-card{max-width:780px;margin:26px auto 0;background:linear-gradient(160deg,#241f18,#171410);
+  border:1px solid #6e5a2a;border-radius:14px;padding:28px 32px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+body.day .lb-card{background:linear-gradient(160deg,#fdf8ee,#f0e8d6);border-color:#c9b98a}
+.lb-card h3{color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-size:20px;
+  border:none;padding:0;margin:0 0 14px;font-weight:400}
+.lb-card h3::before{content:none}
+.lb-wrap{overflow-x:auto}
+#lbTable{width:100%;border-collapse:collapse;font-size:14.5px}
+#lbTable th{text-align:left;padding:9px 12px;color:var(--gold);font-family:Arial,sans-serif;
+  font-size:12px;letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid #6e5a2a}
+#lbTable td{padding:9px 12px;color:var(--txt);border-bottom:1px solid rgba(110,90,42,.35)}
+#lbTable tr.you td{background:rgba(201,162,75,.12)}
+#lbTable .num{width:44px;color:var(--dim);font-family:Arial,sans-serif}
+#lbTable .pts{color:var(--gold);white-space:nowrap}
+#lbTable .pct{color:var(--dim);font-family:Arial,sans-serif;font-size:13px}
+#lbTable .dat{color:var(--dim);font-family:Arial,sans-serif;font-size:12.5px;white-space:nowrap}
+.lb-empty{color:var(--dim);font-style:italic;padding:14px 0 6px;font-size:15px}
+.lb-foot{margin-top:16px;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.lb-note{color:var(--dim);font-family:Arial,sans-serif;font-size:12px}
+@media(max-width:560px){.quiz-card,.lb-card{padding:22px 18px}.quiz-q{font-size:17px}}
+
+/* ===== Дневной режим ===== */
+body.day{--bg:#f3ecdd;--txt:#2e2a22;--dim:#6e6553;--gold:#8d6f2e;
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(141,111,46,.08),transparent 55%),
+    radial-gradient(ellipse at 90% 100%,rgba(141,111,46,.05),transparent 45%),
+    #f3ecdd;
+  background-attachment:fixed}
+body.day p{color:#3a3428}
+body.day .cover{background:radial-gradient(ellipse at 50% 25%,#fdf8ee 0%,#f0e8d6 60%,#e6dcc5 100%)}
+body.day .cover::before{border-color:rgba(141,111,46,.4);box-shadow:inset 0 0 60px rgba(141,111,46,.05)}
+body.day .cover h1{text-shadow:0 0 30px rgba(141,111,46,.18)}
+body.day .cover-sub,body.day .cover-meta{color:#6e6553}
+body.day #menuPanel{background:linear-gradient(180deg,#faf5ea 0%,#f3ecdd 100%)}
+body.day #menuBtn{background:rgba(250,245,234,.85);border-color:#c9b98a}
+body.day #menuShade{background:rgba(60,50,30,.35)}
+body.day #menuPanel a:hover{background:#eee4cf}
+body.day .ph{background:linear-gradient(160deg,#fbf7ee,#f0e9da);border-color:#d8cba6;
+  box-shadow:0 10px 30px rgba(120,100,60,.18)}
+body.day .ph::before{border-color:rgba(141,111,46,.35)}
+body.day .ph:hover{box-shadow:0 20px 44px rgba(120,100,60,.3),0 0 0 1px rgba(141,111,46,.35)}
+body.day #lb{background:rgba(245,240,230,.96)}
+body.day #lb img{border-color:#c9b98a}
+body.day #lb .x{color:#2e2a22}
+body.day .arrows button{background:rgba(250,245,234,.85);border-color:#c9b98a;color:#8d6f2e}
+body.day ::selection{background:rgba(141,111,46,.25);color:#2e2a22}
+body.day ::-webkit-scrollbar-track{background:#e8e0cf}
+body.day ::-webkit-scrollbar-thumb{background:#c9b98a}
+body.day ::-webkit-scrollbar-thumb:hover{background:#b0a077}
+body.day #progress{background:linear-gradient(90deg,#b8933f,#8d6f2e,#6e5520)}
+body.day .badge{color:#8d6f2e;border-color:#c9b98a;background:rgba(141,111,46,.08)}
+body.day h2::before,body.day .cover-org::before,body.day .cover-org::after{color:#8d6f2e}
+body.day figcaption,body.day .foot{color:#8a7f66}
+
+</style></head>
+<body>
+<button id="menuBtn" aria-label="Меню" onclick="toggleMenu()">☰</button>
+<div id="menuShade" onclick="closeMenu()"></div>
+<div id="menuPanel">
+<h4>Экспозиция</h4>
+<a href="#intro">Введение</a>
+<a href="#z1">Идея: кредит с господдержкой</a>
+<a href="#z2">Сколько дают и под какой процент</a>
+<a href="#z3">Льготный период 40/60/100</a>
+<a href="#z4">Кому дают кредит</a>
+<a href="#z5">Как оформить кредит</a>
+<a href="#z6">Обязательства и риски</a>
+<a href="#z7">Итоги программы</a>
+<a href="#quiz">Тест и рейтинг</a>
+<h4>Дополнительно</h4>
+<a href="#concl">Заключение</a>
+<a href="#chrono">Хронология</a>
+<a href="#gallery">Галерея</a>
+<a href="#lit">Источники</a>
+<a href="#next" id="menuDown">↓ Вниз по залам</a>
+</div>
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="cover-org">ОГБПОУ «Томский аграрный колледж»</div>
+    <h1>Кредит на образование</h1>
+    <div class="cover-sub">как Сбербанк и государство помогают оплатить учёбу</div>
+    <div class="cover-meta">Проект «Оцифровка истории Томского аграрного колледжа»<br>
+    Выполнил: студент Бойко Родион Павлович &nbsp;•&nbsp; Руководитель: Елшина Валентина Викторовна<br>Томск — 2026</div>
+  </div>
+</section>
+<section class="hall" id="intro"><h2>Введение</h2>
+<p>Кредит на образование с господдержкой — заём, устроенный не как обычная рассрочка, а как инвестиция в специальность: большую часть процентов банку компенсирует государство, а студент платит всего 3% годовых. Основной долг при этом можно гасить ещё пятнадцать лет после выпуска — и только с девятого месяца после получения диплома.</p>
+<p>Формально механизм закреплён постановлением Правительства РФ от 15 сентября 2020 года № 1448 «О государственной поддержке образовательного кредитования» — оно вступило в силу с 1 января 2021 года. Первым банком-участником стал Сбербанк. У Сбера есть и вторая программа — собственный кредит «Образование с гарантией» без господдержки, с той же схемой льготных платежей, но рыночной ставкой.</p>
+<p>Цель тура: показать, как устроен кредит — от суммы и ставки до оформления, обязательств и рисков.</p>
+<p>Задачи:</p>
+<p>• Разобрать, кто и на какую сумму может рассчитывать.</p>
+<p>• Показать, как работает льготный период 40/60/100.</p>
+<p>• Объяснить, где оформить и какие обязательства берёт студент.</p>
+<p>• Подвести итоги: чем льготный кредит отличается от обычного потребительского.</p>
+<p>Источниковая база и методы. При подготовке тура использованы постановление Правительства РФ № 1448, официальные материалы Сбербанка, обзоры РБК Инвестиций, Банки.ру и портал «Сбер Сова». Все изображения систематизированы по разделам, пронумерованы и снабжены подписями; снимки, взятые из сторонних источников исключительно для наглядности, помечены как «фото для иллюстрации».</p></section>
+<section class="hall" id="z1"><h2>Зал 1. Идея: кредит с господдержкой</h2><p>Теоретическая часть: как государство дотирует студенческий заём</p>
+<p>Кредит на образование с господдержкой — договор трёх сторон: студент берёт деньги в банке, платит лишь 3% годовых, а разницу до рыночной ставки банку ежеквартально возмещает бюджет. Поручители и залог не нужны: единственная «страховка» банка — что студент доучится до конца программы.</p><figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sberbank.jpg?width=900" alt="Рис. 1. Офис Сбербанка — первый банк-участник программы образовательных кредитов (фото для иллюстрации)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 1. Офис Сбербанка — первый банк-участник программы образовательных кредитов (фото для иллюстрации) <span class="badge">иллюстрация</span></figcaption></figure><p>Офис Сбербанка (рис. 1) — точка старта: именно Сбер выдал первый такой кредит в 2021 году. Тогда общая ставка по договору была 14,66%, из которых 11,66% платило государство.</p>
+<p>Идея проста: чем ниже барьер входа в профессию, тем больше выпускников работают по специальности. Поэтому программа субсидирует именно обучение, а не любые траты студента.</p></section>
+<section class="hall" id="z2"><h2>Зал 2. Сколько дают и под какой процент</h2><p>Сумма, ставка и полная стоимость кредита</p>
+<p>Сумма кредита равна стоимости обучения — за один семестр, год или весь период; если учёба подорожает, лимит можно увеличить. В Сбербанке стоимость обучения за год ограничена <b>1 миллионом рублей</b>. Ставка для студента — <b>3% годовых</b> на весь срок; полная стоимость кредита в 2026 году около <b>23,38%</b> — разницу оплачивает государство.</p><figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sberbank headquarters 01.jpg?width=900" alt="Рис. 2. Головной офис Сбербанка в Москве, улица Вавилова, 19 (фото для иллюстрации)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 2. Головной офис Сбербанка в Москве, улица Вавилова, 19 (фото для иллюстрации) <span class="badge">иллюстрация</span></figcaption></figure><p>Головной офис Сбербанка (рис. 2): условия для всех банков-участников программы одинаковые — различаются лишь максимальные суммы и способы подачи заявки.</p>
+<p>Если специальность не входит в перечень господдержки, у Сбера есть собственный кредит без неё: та же схема льготных платежей, но рыночная ставка — в примере банка около <b>26,5%</b>. Такой договор может оформить и родитель.</p></section>
+<section class="hall" id="z3"><h2>Зал 3. Льготный период 40/60/100</h2><p>Как студенты платят за учёбу</p>
+<p>Весь срок обучения и ещё девять месяцев после выпуска заёмщик платит <b>только проценты</b>, причём по нарастающей схеме: первый год — <b>40%</b> от начисленных процентов, второй — <b>60%</b>, с третьего года и до конца льготного периода — <b>100%</b>. Основной долг гасится в течение <b>15 лет</b> после окончания этого периода.</p><figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Главное здание МГУ им. Ломоносова.jpg?width=900" alt="Рис. 3. Главное здание МГУ — оплата обучения идёт напрямую в вуз (фото для иллюстрации)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 3. Главное здание МГУ — оплата обучения идёт напрямую в вуз (фото для иллюстрации) <span class="badge">иллюстрация</span></figcaption></figure><p>Пример из презентации Сбербанка: обучение стоит 100 000 ₽ в год, срок — 4 года. Первый год — 99 ₽ в месяц, второй — 296 ₽, с третьего года — 690 ₽, а после выпуска — 3 132 ₽ в месяц в течение 15 лет.</p>
+<p>Досрочное погашение возможно в любой день и без комиссии: любая дополнительная сумма снижает основной долг и будущий платёж.</p></section>
+<section class="hall" id="z4"><h2>Зал 4. Кому дают кредит</h2><p>Заёмщик, вуз и специальность</p>
+<p>Договор оформляется на самого учащегося: <b>с 14 лет</b>, а до 18 — с письменного согласия родителей. Справка о доходах не нужна, залог и поручители не требуются — доход и трудовой стаж банк не проверяет.</p><figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Здание Сбербанка России.JPG?width=900" alt="Рис. 4. Здание Сбербанка в Смоленске — отделения работают по всей стране (фото для иллюстрации)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 4. Здание Сбербанка в Смоленске — отделения работают по всей стране (фото для иллюстрации) <span class="badge">иллюстрация</span></figcaption></figure><p>Учебное заведение должно иметь лицензию и государственную аккредитацию, а специальность — входить в перечень приоритетных направлений Правительства. С <b>1 декабря 2025 года</b> перечень ужесточён: приоритет у технических и STEM-направлений, экономика и менеджмент в списке не значатся.</p>
+<p>Подойдёт любая форма обучения — очная, заочная и очно-заочная; вуз или колледж может быть любым аккредитованным по стране.</p></section>
+<section class="hall" id="z5"><h2>Зал 5. Как оформить кредит</h2><p>Документы, заявка, зачисление</p>
+<p>Понадобятся паспорт, СНИЛС и договор об оказании платных образовательных услуг с вузом или колледжем. Заявку подают в офисе банка; решение приходит от трёх дней. По программе действует 4 банка: Сбер, Т-Банк, АЭБ и банк «Россия»; кредит для ссузов выдаёт только Сбер.</p><figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Главный корпус Томского Государственного Университета.JPG?width=900" alt="Рис. 5. Главный корпус ТГУ — аккредитованный вуз из перечня господдержки (фото для иллюстрации)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 5. Главный корпус ТГУ — аккредитованный вуз из перечня господдержки (фото для иллюстрации) <span class="badge">иллюстрация</span></figcaption></figure><p>Деньги не выдаются на руки: банк переводит их напрямую в учебное заведение — за семестр или год по графику. Проживание, учебники и курсы за рубежом льготным кредитом оплатить нельзя.</p>
+<p>Если студент перешёл в другой вуз или сменил специальность в рамках перечня, условия договора пересматриваются; переход на бюджет — тоже штатная ситуация.</p></section>
+<section class="hall" id="z6"><h2>Зал 6. Обязательства и риски</h2><p>Что держит льготную ставку</p>
+<p>Главное обязательство — учиться. При отчислении господдержка прекращается: ставка повышается с 3% до полной (около <b>21,5–23,4%</b> годовых по договору), а график меняется на стандартный с погашением основного долга. Возвращать нужно только фактически использованную сумму — за оплаченные семестры.</p><figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BB%D0%B0%D0%B4%D1%88%D0%B8%D1%85%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9.jpg?width=900" alt="Рис. 6. Компьютерный класс — академический отпуск сохраняет льготный период (фото для иллюстрации)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 6. Компьютерный класс — академический отпуск сохраняет льготный период (фото для иллюстрации) <span class="badge">иллюстрация</span></figcaption></figure><p>Академический отпуск и отпуск по беременности и уходу за ребёнком льготные условия сохраняют: график не переходит на коммерческую ставку.</p>
+<p>Штраф за просрочку — 20% годовых от суммы просроченного платежа. Досрочно гасить кредит можно без комиссии в любой день через «СберБанк Онлайн».</p></section>
+<section class="hall" id="z7"><h2>Зал 7. Итоги программы</h2><p>Что даёт льготный кредит студенту</p>
+<p>Кредит с господдержкой — самый дешёвый способ оплатить платное обучение: переплата за весь срок составляет около 10–15% суммы вместо миллиона и выше по обычному потребительскому кредиту под 20–30%. Программа особенно актуальна в 2026 году, когда платные места в вузах сократились.</p><figure class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%2C%20%D0%A2%D0%BE%D0%BC%D1%81%D0%BA.jpg?width=900" alt="Рис. 7. Томск, проспект Ленина — студенческий город с первым университетом Сибири (фото для иллюстрации)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 7. Томск, проспект Ленина — студенческий город с первым университетом Сибири (фото для иллюстрации) <span class="badge">иллюстрация</span></figcaption></figure><p>Проспект Ленина в Томске (рис. 7): рядом с корпусами старейшего университета Сибири кредит на образование — рабочий инструмент для тысяч студентов.</p>
+<p>Бонус программы: налоговый вычет — до 150 000 ₽ в год за свою учёбу и до 110 000 ₽ за обучение детей. Кредит формирует и кредитную историю студента, а родитель может помогать платить через услугу «Помощь близкого с кредитом».</p></section>
+<div class="hall-cta" id="ctaQuiz">
+  <div class="cta-t">Залы пройдены — проверьте себя!</div>
+  <div class="cta-s">Двенадцать вопросов по экспозиции ждут в следующем зале</div>
+  <button class="quiz-btn" id="goQuiz">Пройти тест →</button>
+</div>
+<section class="hall" id="quiz"><h2>Тест по экспозиции</h2>
+<p>Двенадцать вопросов — по одному из каждого зала тура. Пройдите проверку, и ваш результат попадёт в таблицу рейтинга. На один вопрос можно отвечать один раз — как в настоящем музее, где к экспонату не возвращаются.</p>
+<div class="quiz-card" id="quizCard">
+  <div id="quizStart">
+    <div class="quiz-head">Проверьте свою память о кредите на образование</div>
+    <p>Каждый верный ответ — один балл. В конце вы увидите свой результат и оценку, а имя попадёт в таблицу рейтинга.</p>
+    <input id="playerName" maxlength="24" placeholder="Ваше имя для таблицы рейтинга" autocomplete="off">
+    <button class="quiz-btn" id="quizGo">Начать тест</button>
+  </div>
+  <div id="quizPlay" hidden>
+    <div class="quiz-progress"><div class="quiz-bar"><i id="quizFill"></i></div><span id="quizStep"></span></div>
+    <div class="quiz-q" id="quizQ"></div>
+    <div id="quizOpts"></div>
+    <div class="quiz-exp" id="quizExp" hidden></div>
+    <div class="quiz-next-row"><button class="quiz-btn" id="quizNext" hidden>Дальше →</button></div>
+  </div>
+  <div id="quizDone" hidden>
+    <div class="quiz-head" id="quizTitle"></div>
+    <div class="quiz-score" id="quizScore"></div>
+    <div class="quiz-verdict" id="quizMsg"></div>
+    <div class="quiz-actions">
+      <button class="quiz-btn" id="quizAgain">Пройти ещё раз</button>
+      <button class="quiz-btn ghost" id="quizToLb">Смотреть таблицу рейтинга</button>
+    </div>
+  </div>
+</div>
+<div class="lb-card">
+  <h3>Таблица рейтинга</h3>
+  <div class="lb-wrap">
+  <table id="lbTable">
+    <thead><tr><th class="num">Место</th><th>Имя</th><th>Результат</th><th class="pct">Точность</th><th class="dat">Дата</th></tr></thead>
+    <tbody id="lbBody"></tbody>
+  </table>
+  </div>
+  <div class="lb-empty" id="lbEmpty">Рейтинг пока пуст — станьте первым в зале славы!</div>
+  <div class="lb-foot">
+    <button class="quiz-btn ghost" id="lbClear">Очистить таблицу</button>
+  </div>
+</div>
+</section>
+
+
+<section class="hall" id="concl"><h2>Заключение</h2>
+<p>Кредит на образование — редкий случай, когда заёмщик платит банку в 7–8 раз меньше рыночной ставки, потому что разницу компенсирует государство. Механизм, прописанный в постановлении 2020 года, за пять лет прошёл путь от первого банка-участника до устойчивой программы с собственными правилами: фиксированной ставкой, льготным периодом и перечнем приоритетных специальностей.</p>
+<p>В 2026 году кредит с господдержкой выдают Сбер, Т-Банк, АЭБ и банк «Россия», а для колледжей кредит доступен только в Сбербанке. Схема платежей 40/60/100 и девятимесячная отсрочка после выпуска дают студенту время найти работу, не отрываясь от учёбы. Главный риск остаётся прежним: при отчислении ставка возвращается к рыночной — поэтому контракт подписывают с прицелом на то, что учёба будет доведена до конца.</p>
+<p>Материалы тура можно использовать на занятиях по финансовой грамотности, обществознанию и экономике, а также при выборе вуза и обсуждении семейного бюджета.</p></section><section class="hall" id="lit"><h2>Список литературы и источников</h2>
+<p>• Постановление Правительства РФ от 15 сентября 2020 г. № 1448 «О государственной поддержке образовательного кредитования».</p>
+<p>• Сбербанк: образовательный кредит с государственной поддержкой (официальный сайт).</p>
+<p>• Сбер Сова: «Образовательный кредит — как оформить и кому подходит».</p>
+<p>• РБК Инвестиции: «Образовательный кредит с господдержкой: лучшие условия банков в 2026 году».</p>
+<p>• Банки.ру: «Получить образовательный кредит в 2026-м стало сложнее».</p>
+<p>• Sravni.ru: «Кредит на образование под 3% годовых: условия в 2026 году».</p>
+<p>• Фотографии: открытые архивы (Wikimedia Commons).</p></section><section class="hall" id="chrono"><h2>Хронология: ключевые даты (2020–2026)</h2><div class="timeline">
+<div class="tl-item"><div class="tl-year">2020</div><div class="tl-ev">15 сентября — постановление Правительства РФ № 1448 о господдержке образовательного кредитования</div></div>
+<div class="tl-item"><div class="tl-year">2021</div><div class="tl-ev">1 января программа заработала; первый банк-участник — Сбербанк</div></div>
+<div class="tl-item"><div class="tl-year">2023</div><div class="tl-ev">Программа действует по всей стране; вуз и колледж приравнены по условиям</div></div>
+<div class="tl-item"><div class="tl-year">2025</div><div class="tl-ev">1 декабря — господдержка только по перечню специальностей; ставка новых договоров привязана к ключевой</div></div>
+<div class="tl-item"><div class="tl-year">2026</div><div class="tl-ev">В программе четыре банка: Сбер, Т-Банк, АЭБ, «Россия»; Сбер даёт кредит и для ссузов</div></div></div></section><section class="hall" id="gallery"><h2>Галерея. Фотолетопись кредита на образование</h2><div class="gal-block"><h3>Раздел 1. Сбербанк (рис. 8–9)</h3><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sberbank headquarters 01.jpg?width=900" alt="Рис. 8. Головной офис Сбербанка в Москве (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 8. Головной офис Сбербанка в Москве (серия фотографий)</figcaption></figure><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sberbank.jpg?width=900" alt="Рис. 9. Офис Сбербанка — оформление кредита с господдержкой (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 9. Офис Сбербанка — оформление кредита с господдержкой (серия фотографий)</figcaption></figure></div><div class="gal-block"><h3>Раздел 2. Вузы и кампусы (рис. 10–11)</h3><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Главное здание МГУ им. Ломоносова.jpg?width=900" alt="Рис. 10. Главное здание МГУ им. Ломоносова (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 10. Главное здание МГУ им. Ломоносова (серия фотографий)</figcaption></figure><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Главный корпус Томского Государственного Университета.JPG?width=900" alt="Рис. 11. Главный корпус Томского государственного университета (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 11. Главный корпус Томского государственного университета (серия фотографий)</figcaption></figure></div><div class="gal-block"><h3>Раздел 3. Библиотеки и классы (рис. 12–13)</h3><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Читальный зал №3 Российской государственной библиотеки.jpg?width=900" alt="Рис. 12. Читальный зал Российской государственной библиотеки (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 12. Читальный зал Российской государственной библиотеки (серия фотографий)</figcaption></figure><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BB%D0%B0%D0%B4%D1%88%D0%B8%D1%85%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9.jpg?width=900" alt="Рис. 13. Компьютерный класс — программы вуза и колледжа (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 13. Компьютерный класс — программы вуза и колледжа (серия фотографий)</figcaption></figure></div><div class="gal-block"><h3>Раздел 4. Карьера после выпуска (рис. 14)</h3><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Exhibitors%20at%20the%20Career%20Fair%20%2830983205220%29.jpg?width=900" alt="Рис. 14. Карьерная ярмарка — девять месяцев на трудоустройство после диплома (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 14. Карьерная ярмарка — девять месяцев на трудоустройство после диплома (серия фотографий)</figcaption></figure></div><div class="gal-block"><h3>Раздел 5. Студенческий Томск (рис. 15)</h3><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%2C%20%D0%A2%D0%BE%D0%BC%D1%81%D0%BA.jpg?width=900" alt="Рис. 15. Проспект Ленина в Томске — студенческая столица Сибири (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 15. Проспект Ленина в Томске — студенческая столица Сибири (серия фотографий)</figcaption></figure></div><div class="gal-block"><h3>Раздел 6. Отделения в регионах (рис. 16)</h3><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Здание Сбербанка России.JPG?width=900" alt="Рис. 16. Здание Сбербанка в Смоленске — кредит доступен по всей стране (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 16. Здание Сбербанка в Смоленске — кредит доступен по всей стране (серия фотографий)</figcaption></figure></div><div class="gal-block"><h3>Раздел 7. Учёба и будущее (рис. 17–18)</h3><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Читальный зал №3 Российской государственной библиотеки.jpg?width=900" alt="Рис. 17. Читальный зал — девять месяцев льготного периода на трудоустройство (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 17. Читальный зал — девять месяцев льготного периода на трудоустройство (серия фотографий)</figcaption></figure><figure class="ph gph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Главное здание МГУ им. Ломоносова.jpg?width=900" alt="Рис. 18. Главное здание МГУ — кредит доводит студента до диплома (серия фотографий)" loading="lazy" onclick="lb(this)"><figcaption>Рис. 18. Главное здание МГУ — кредит доводит студента до диплома (серия фотографий)</figcaption></figure></div></section><script>
+// Надёжная прокрутка: с плавностью там, где она есть, без неё — где нет
+function smoothTo(y){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  y=Math.max(0,Math.min(y,max));
+  try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){window.scrollTo(0,y)}
+}
+function absTop(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
+function halls(){return [].slice.call(document.querySelectorAll('.hall, .cover'))}
+function goTo(el,off){smoothTo(absTop(el)+(off||0))}
+function curHallIdx(){
+  var hs=halls(),y=window.scrollY+120,i;
+  for(i=0;i<hs.length;i++){if(absTop(hs[i])>y)break}
+  return i;
+}
+function quizActive(){var p=document.getElementById('quizPlay');return !!(p&&!p.hidden)}
+function toggleMenu(){document.getElementById('menuPanel').classList.toggle('open');document.getElementById('menuShade').classList.toggle('open')}
+function closeMenu(){document.getElementById('menuPanel').classList.remove('open');document.getElementById('menuShade').classList.remove('open')}
+function lb(img){var l=document.getElementById('lb');l.querySelector('img').src=img.src;l.querySelector('.cap').textContent=img.alt;l.style.display='flex'}
+function lbX(){document.getElementById('lb').style.display='none'}
+
+// Пункты меню: закрываем панель и сами ведём к залу (не полагаясь на якоря браузера)
+document.querySelectorAll('#menuPanel a').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var href=a.getAttribute('href');
+    var t=(href&&href.length>1&&href!=='#next')?document.querySelector(href):null;
+    closeMenu();
+    if(!t)return;
+    e.preventDefault();
+    setTimeout(function(){goTo(t,-14)},80);
+  });
+});
+// «Вниз по залам»: следующий зал от текущего места
+var md=document.getElementById('menuDown');
+if(md)md.addEventListener('click',function(e){
+  e.preventDefault();closeMenu();
+  var hs=halls(),i=curHallIdx();
+  if(i>=hs.length){smoothTo(document.documentElement.scrollHeight);return}
+  setTimeout(function(){goTo(hs[Math.min(i,hs.length-1)],-14)},80);
+});
+
+// Стрелки: переход от зала к залу, внизу — до конца страницы, наверху — к обложке
+(function(){
+  var d=document.getElementById('navDown'),u=document.getElementById('navUp');
+  function stepDown(){
+    if(quizActive())return;
+    var hs=halls(),i=curHallIdx();
+    if(i>=hs.length){smoothTo(document.documentElement.scrollHeight);return}
+    goTo(hs[Math.min(i,hs.length-1)],-14);
+  }
+  function stepUp(){
+    if(quizActive())return;
+    var hs=halls(),i=curHallIdx();
+    if(i<=1){smoothTo(0);return}
+    goTo(hs[i-2],-14);
+  }
+  if(d)d.addEventListener('click',function(e){e.preventDefault();stepDown()});
+  if(u)u.addEventListener('click',function(e){e.preventDefault();stepUp()});
+})();
+
+// Клавиатура: Escape закрывает окна; во время теста зальная навигация спит
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeMenu();lbX();return}
+  if(quizActive())return;
+  if(e.key!=='ArrowDown'&&e.key!=='PageDown'&&e.key!=='ArrowUp'&&e.key!=='PageUp')return;
+  e.preventDefault();
+  var hs=halls(),i=curHallIdx();
+  if(e.key==='ArrowDown'||e.key==='PageDown'){
+    if(i>=hs.length){smoothTo(document.documentElement.scrollHeight)}else{goTo(hs[i],-14)}
+  }else{
+    if(i<=1){smoothTo(0)}else{goTo(hs[i-2],-14)}
+  }
+});
+</script>
+
+<script>
+// Полоса прогресса чтения
+const pb=document.createElement('div');pb.id='progress';document.body.prepend(pb);
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+// Плавное появление секций и кадров
+const els=document.querySelectorAll('section, .gal-block, .tl-item, .gph');
+const io=new IntersectionObserver(en=>{
+  en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target);}});
+},{threshold:.08});
+els.forEach(el=>{el.classList.add('reveal');io.observe(el);});
+
+// Кнопка «Наверх» удалена: она накладывалась на стрелки навигации
+// и перехватывала их нажатия. Роль «наверх» выполняет стрелка ▲ на обложке.
+</script>
+
+
+
+
+
+<script>
+// Переключатель дневного и ночного света
+(function(){
+  var b=document.createElement('button');b.id='themeBtn';
+  var day=false;
+  try{day=localStorage.getItem('edu-theme')==='day'}catch(e){}
+  function paint(){
+    document.body.classList.toggle('day',day);
+    b.textContent=day?'🌙':'☀';
+    b.title=day?'Вернуть вечерний свет музея':'Включить дневной свет';
+  }
+  paint();document.body.appendChild(b);
+  b.onclick=function(){day=!day;paint();try{localStorage.setItem('edu-theme',day?'day':'night')}catch(e){}};
+})();
+
+// Золотые пылинки над обложкой
+(function(){
+  var cov=document.getElementById('cover');if(!cov)return;
+  for(var i=0;i<26;i++){
+    var d=document.createElement('span');d.className='dust';
+    var s=2+Math.random()*4;
+    d.style.width=d.style.height=s+'px';
+    d.style.left=(Math.random()*100)+'%';
+    d.style.setProperty('--sway',(Math.random()*80-40).toFixed(0)+'px');
+    d.style.animationDuration=(9+Math.random()*14).toFixed(1)+'s';
+    d.style.animationDelay=(-Math.random()*20).toFixed(1)+'s';
+    cov.appendChild(d);
+  }
+})();
+
+// Подсказка-тост
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show')},3200);
+}
+
+</script>
+
+<script>
+// Тест по экспозиции и таблица рейтинга
+(function(){
+var QUIZ=[
+{q:'Какая ставка действует для студента по кредиту с господдержкой?',
+ o:['3% годовых','13% годовых','21% годовых','Ставка не определена'],a:0,
+ exp:'Для студента ставка — 3% годовых на весь срок; остальную часть процентов банку компенсирует государство.'},
+{q:'Каким документом закреплена программа?',
+ o:['Указом Президента от 2020 года','Постановлением Правительства РФ № 1448 от 15 сентября 2020 года','Законом о бюджете','Решением Банка России'],a:1,
+ exp:'Программа действует по постановлению Правительства РФ № 1448 от 15 сентября 2020 года, вступило в силу с 1 января 2021 года.'},
+{q:'На кого оформляется кредитный договор?',
+ o:['На родителя','На самого учащегося','На вуз','На орган соцзащиты'],a:1,
+ exp:'Договор оформляется на самого студента; родитель может помогать платить через услугу «Помощь близкого с кредитом».'},
+{q:'С какого возраста доступен кредит с господдержкой?',
+ o:['С 16 лет','С 14 лет','С 21 года','С 18 лет'],a:1,
+ exp:'Кредит доступен с 14 лет; до 18 лет — с письменного согласия родителей или законных представителей.'},
+{q:'Нужна ли справка о доходах и поручители?',
+ o:['Да, обязательны','Только справка о доходах','Только поручитель','Нет, ни то, ни другое не требуется'],a:3,
+ exp:'Доход, залог и поручители не требуются: банк проверяет только паспорт и договор с учебным заведением.'},
+{q:'Сколько платит студент в первый год обучения?',
+ o:['40% от начисленных процентов','100% процентов и часть долга','Ничего не платит','Половину основного долга'],a:0,
+ exp:'Первый год — 40% от начисленных процентов; второй — 60%, с третьего — 100%.'},
+{q:'Сколько месяцев даётся на трудоустройство после выпуска?',
+ o:['3 месяца','6 месяцев','9 месяцев','12 месяцев'],a:2,
+ exp:'После окончания учёбы льготный период продолжается ещё 9 месяцев, после чего начинается погашение основного долга.'},
+{q:'В течение скольких лет гасится основной долг после выпуска?',
+ o:['До 5 лет','До 10 лет','До 15 лет','До 25 лет'],a:2,
+ exp:'Основной долг гасится аннуитетными платежами в течение 15 лет после окончания льготного периода.'},
+{q:'Что происходит со ставкой при отчислении?',
+ o:['Она остаётся 3%','Она обнуляется','Она повышается до полной ставки договора','Кредит аннулируется'],a:2,
+ exp:'При отчислении господдержка прекращается, и ставка повышается до полной — около 21,5–23,4% годовых по договору.'},
+{q:'Что происходит при академическом отпуске?',
+ o:['Кредит закрывается досрочно','Льготный период сохраняется','Ставка повышается вдвое','Требуется новый договор'],a:1,
+ exp:'Академический отпуск и отпуск по уходу за ребёнком льготные условия сохраняют: график не переходит на коммерческую ставку.'},
+{q:'Кому банк переводит деньги по кредиту?',
+ o:['На карту студента','Родителям','На карту вуза','Напрямую в учебное заведение'],a:3,
+ exp:'Деньги не выдаются на руки: банк переводит их напрямую в учебное заведение — за семестр или год по графику.'},
+{q:'Какие банки выдают кредит с господдержкой в 2026 году?',
+ o:['Только Сбер','Сбер, Т-Банк, АЭБ, «Россия»','Сбер и ВТБ','Любой банк по желанию'],a:1,
+ exp:'В 2026 году в программе четыре банка: Сбер, Т-Банк, АЭБ и банк «Россия»; кредит для ссузов выдаёт только Сбер.'}
+];
+var TOTAL=QUIZ.length, KEY='edu-credit-lb';
+var box=document.getElementById('quizCard');if(!box)return;
+function byId(id){return document.getElementById(id)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var state={i:0,score:0,answered:false,t0:0};
+
+// ------- старт -------
+var nameInp=byId('playerName');
+try{nameInp.value=localStorage.getItem('tak-quiz-name')||''}catch(e){}
+byId('quizGo').onclick=function(){
+  var n=nameInp.value.trim();
+  if(!n){nameInp.focus();toast('Впишите имя — без него не попасть в таблицу рейтинга');return;}
+  try{localStorage.setItem('tak-quiz-name',n)}catch(e){}
+  state={i:0,score:0,answered:false,t0:Date.now()};
+  byId('quizStart').hidden=true;byId('quizDone').hidden=true;byId('quizPlay').hidden=false;
+  showQ();
+  setTimeout(function(){try{smoothTo(absTop(byId('quizCard'))-20)}catch(e){}},60);
+};
+// Enter в поле имени запускает тест
+nameInp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();byId('quizGo').click();}});
+// Кнопка баннера «Пройти тест →» в конце зала «Филиалы»
+(function(){
+  var gq=byId('goQuiz');if(!gq)return;
+  gq.addEventListener('click',function(){
+    var q=byId('quiz');if(q)smoothTo(absTop(q)-14);
+    setTimeout(function(){try{nameInp.focus({preventScroll:true})}catch(e){try{nameInp.focus()}catch(e2){}}},700);
+  });
+})();
+
+// ------- вопрос -------
+function showQ(){
+  var q=QUIZ[state.i];state.answered=false;
+  byId('quizFill').style.width=(state.i/TOTAL*100)+'%';
+  byId('quizStep').textContent='Вопрос '+(state.i+1)+' из '+TOTAL+' • Баллов: '+state.score;
+  byId('quizQ').textContent=(state.i+1)+'. '+q.q;
+  byId('quizExp').hidden=true;byId('quizNext').hidden=true;
+  var wrap=byId('quizOpts');wrap.innerHTML='';
+  q.o.forEach(function(txt,ix){
+    var b=document.createElement('button');b.className='opt';
+    b.innerHTML='<b>'+String.fromCharCode(1040+ix)+'</b><span>'+esc(txt)+'</span>';
+    b.onclick=function(){answer(ix,b)};
+    wrap.appendChild(b);
+  });
+}
+function answer(ix,btn){
+  if(state.answered)return;state.answered=true;
+  var q=QUIZ[state.i],opts=byId('quizOpts').children;
+  for(var i=0;i<opts.length;i++){opts[i].disabled=true}
+  if(ix===q.a){btn.classList.add('right');state.score++;}
+  else{btn.classList.add('wrong');opts[q.a].classList.add('right');}
+  var ex=byId('quizExp');
+  ex.innerHTML=(ix===q.a?'<b>Верно!</b> ':'<b>Мимо.</b> ')+esc(q.exp);
+  ex.hidden=false;
+  byId('quizFill').style.width=((state.i+1)/TOTAL*100)+'%';
+  byId('quizStep').textContent='Вопрос '+(state.i+1)+' из '+TOTAL+' • Баллов: '+state.score;
+  var nx=byId('quizNext');nx.hidden=false;
+  nx.textContent=(state.i===TOTAL-1)?'К результату':'Дальше →';
+  nx.focus();
+}
+byId('quizNext').onclick=function(){
+  if(state.i<TOTAL-1){state.i++;showQ();try{window.scrollBy(0,1)}catch(e){}}
+  else{finish();}
+};
+
+// ------- результат -------
+function verdict(s){
+  if(s===TOTAL)return 'Безупречно! Все двенадцать вопросов покорились — условия кредита у вас в крови.';
+  if(s>=10)return 'Блестящий результат — вы знаете условия кредита почти наизусть.';
+  if(s>=8)return 'Крепкое знание условий: залы тура осмотрены внимательно.';
+  if(s>=5)return 'Хороший фундамент, но несколько витрин стоит пересмотреть ещё раз.';
+  return 'Самое время вернуться к началу тура — экспозиция подскажет все ответы.';
+}
+function finish(){
+  var ms=Date.now()-state.t0,n=nameInp.value.trim()||'Гость тура';
+  byId('quizPlay').hidden=true;byId('quizDone').hidden=false;
+  byId('quizTitle').textContent='Тест пройден, '+n+'!';
+  byId('quizScore').textContent=state.score+' / '+TOTAL;
+  byId('quizMsg').textContent=verdict(state.score);
+  saveResult(n,state.score,ms);
+  renderLb();
+}
+byId('quizAgain').onclick=function(){
+  byId('quizDone').hidden=true;byId('quizStart').hidden=false;
+  window.scrollTo({top:document.getElementById('quiz').offsetTop-70,behavior:'smooth'});
+};
+byId('quizToLb').onclick=function(){
+  document.querySelector('.lb-card').scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+// ------- таблица рейтинга -------
+function saveResult(n,s,ms){
+  var lb=[];try{lb=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  lb.push({n:n,s:s,t:TOTAL,ms:ms,d:Date.now()});
+  try{localStorage.setItem(KEY,JSON.stringify(lb))}catch(e){}
+  toast('Результат внесён в таблицу рейтинга');
+}
+function sortedLb(){
+  var lb=[];try{lb=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  return lb.sort(function(a,b){return b.s-a.s||a.ms-b.ms||b.d-a.d});
+}
+function fmtDate(t){
+  return new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function renderLb(){
+  var lb=sortedLb().slice(0,10),body=byId('lbBody');
+  body.innerHTML='';byId('lbEmpty').hidden=lb.length>0;byId('lbTable').hidden=lb.length===0;
+  var medals=['🥇','🥈','🥉'];
+  lb.forEach(function(r,i){
+    var tr=document.createElement('tr');
+    if(i===lb.length-1&&r.d===Math.max.apply(null,lb.map(function(x){return x.d})))tr.className='you';
+    var pct=Math.round(r.s/r.t*100)+'%';
+    tr.innerHTML='<td class="num">'+(i<3?medals[i]:(i+1))+'</td><td>'+esc(r.n)+'</td>'
+      +'<td class="pts">'+r.s+' из '+r.t+'</td><td class="pct">'+pct+'</td><td class="dat">'+fmtDate(r.d)+'</td>';
+    body.appendChild(tr);
+  });
+}
+byId('lbClear').onclick=function(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  renderLb();toast('Таблица рейтинга очищена');
+};
+renderLb();
+
+// ------- клавиши 1–4 и Enter -------
+document.addEventListener('keydown',function(e){
+  if(byId('quizPlay').hidden)return;
+  var opts=byId('quizOpts').children;
+  if(!state.answered&&e.key>='1'&&e.key<='4'){
+    var i=+e.key-1;if(opts[i]&&!opts[i].disabled)opts[i].click();
+  }
+  if(state.answered&&e.key==='Enter'&&!byId('quizNext').hidden){e.preventDefault();byId('quizNext').click();}
+});
+})();
+</script>
+
+</body></html>

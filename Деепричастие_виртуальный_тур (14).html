@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Деепричастие — виртуальный тур</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;line-height:1.65;color:var(--txt);
+  background:var(--bg);min-height:100vh;overflow-x:hidden;
+  word-wrap:break-word;overflow-wrap:break-word;hyphens:auto}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ .gradtext{background:linear-gradient(92deg,var(--g1),var(--g2),var(--g3));
+  -webkit-background-clip:text;background-clip:text;color:transparent}}
+#progress{position:fixed;top:0;left:0;height:5px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+  border-radius:0 3px 3px 0}
+header.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:var(--bar);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(8px)}
+.bar .ttl{flex:1;text-align:center;font-size:clamp(14px,3.4vw,19px);font-weight:bold;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:none;font:inherit;font-weight:bold;font-size:17px;padding:8px 16px;
+  border-radius:999px;border:2px solid var(--accent);background:var(--card);
+  color:var(--accent);cursor:pointer;transition:box-shadow .25s}
+.iconbtn:hover{box-shadow:0 0 14px var(--glow)}
+.iconbtn.theme{font-size:19px;padding:8px 13px}
+nav.menu{position:fixed;top:0;right:-320px;width:280px;max-width:86vw;height:100%;
+  z-index:70;background:var(--card);border-left:1px solid var(--border);
+  padding:70px 18px 18px;overflow-y:auto;transition:right .3s}
+nav.menu.open{right:0}
+nav.menu a{display:block;padding:10px 12px;margin:6px 0;border-radius:12px;
+  color:var(--txt);text-decoration:none;border:1px solid var(--border)}
+nav.menu a:hover{border-color:var(--accent);color:var(--accent)}
+#menubg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;opacity:0;
+  pointer-events:none;transition:opacity .3s}
+#menubg.on{opacity:1;pointer-events:auto}
+main{max-width:860px;margin:0 auto;padding:22px 14px 120px}
+section.card{background:var(--card);border:1px solid var(--border);border-radius:22px;
+  padding:clamp(16px,4vw,30px);margin:26px 0;box-shadow:0 6px 26px var(--shadow)}
+.badge{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);margin-bottom:10px}
+h1.cover{font-size:clamp(26px,7vw,44px);text-align:center;margin:24px 0 8px}
+h2{font-size:clamp(20px,4.6vw,28px);margin:4px 0 14px}
+h2::after{content:"";display:block;height:2px;margin-top:8px;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),transparent)}
+p{margin:10px 0;text-align:justify}
+p.lead{font-size:1.12em}
+ul{margin:10px 0 10px 22px}
+li{margin:6px 0}
+p.warn,.shout{background:var(--callbg);border:1px solid var(--accent);border-radius:14px;
+  padding:12px 14px;margin:14px 0}
+.shout{font-weight:bold;font-size:1.1em;text-align:center}
+figure.fig{margin:16px 0;padding:12px;border:1px dashed var(--border);border-radius:16px}
+.figcap{font-size:.9em;color:var(--txt2);margin-bottom:6px}
+.figcap.sub{margin:6px 0 0;text-align:center}
+.figsvg{width:100%;height:auto;display:block}
+.fb{fill:none;stroke:var(--accent);stroke-width:2}
+.fp{fill:var(--chip);stroke:var(--accent);stroke-width:1.6}
+.fa{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+text{fill:var(--txt);font-family:Georgia,serif}
+text.ft{font-size:19px;text-anchor:middle;font-weight:bold}
+text.ft1{font-size:24px;text-anchor:middle;font-weight:bold}
+text.ft2{font-size:18px;text-anchor:middle}
+text.ft3{font-size:14px;text-anchor:middle;fill:var(--txt2)}
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;margin:14px 0}
+table.ptable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12px,3vw,15px)}
+.ptable th{background:var(--chip);color:var(--accent);padding:9px 8px;text-align:left}
+.ptable td{padding:9px 8px;border-top:1px solid var(--border);vertical-align:top}
+.ptable td,.ptable th{word-break:break-word;overflow-wrap:anywhere}
+footer{max-width:860px;margin:0 auto;padding:26px 14px 40px;text-align:center;color:var(--txt2)}
+.badgever{display:inline-block;border:1px solid var(--border);border-radius:999px;
+  padding:5px 14px;font-size:13px}
+/* --- quiz (как в исходнике) --- */
+#quiz .qcard{background:var(--card2);border:1px solid var(--border);border-radius:18px;
+  padding:16px;margin:14px 0}
+.qbar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin:8px 0 12px}
+.qbar>i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));transition:width .4s}
+.qmeta{font-size:.92em;color:var(--txt2);margin-bottom:6px}
+.qtitle{font-size:clamp(17px,4.2vw,22px);margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:clamp(14px,3.6vw,17px);
+  margin:9px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--border);
+  background:var(--chip);color:var(--txt);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.opt b{color:var(--accent);margin-right:8px}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:#37c26e;background:rgba(55,194,110,.14)}
+.opt.bad{border-color:#e05555;background:rgba(224,85,85,.13)}
+.opt[disabled]{cursor:default}
+.qexplain{display:none;border-left:3px solid var(--accent);padding:8px 12px;margin:12px 0;
+  color:var(--txt2)}
+.qnav{display:flex;gap:10px;margin-top:12px}
+.qbtn{font:inherit;font-weight:bold;padding:10px 22px;border-radius:999px;cursor:pointer;
+  border:2px solid var(--accent);background:transparent;color:var(--accent)}
+.qbtn.solid{background:var(--accent);color:var(--btnTxt)}
+.qname{display:flex;gap:10px;margin:12px 0}
+.qname input{flex:1;font:inherit;padding:11px 14px;border-radius:14px;border:2px solid var(--border);
+  background:var(--chip);color:var(--txt);min-width:0}
+.resbig{font-size:clamp(30px,9vw,54px);text-align:center;margin:10px 0}
+#quiz .qcard{position:relative}
+.opt.ok{animation:okpulse 1.1s ease}
+@keyframes okpulse{0%{box-shadow:0 0 0 0 rgba(55,194,110,.55)}70%{box-shadow:0 0 0 18px rgba(55,194,110,0)}100%{box-shadow:0 0 0 0 rgba(55,194,110,0)}}
+.gflash{position:absolute;inset:-2px;border-radius:18px;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%,rgba(55,194,110,.4),rgba(55,194,110,0) 65%);
+  animation:gflash .9s ease forwards}
+@keyframes gflash{from{opacity:.95;transform:scale(.55)}to{opacity:0;transform:scale(1.12)}}
+.confetti{position:fixed;pointer-events:none;z-index:90;border-radius:50%}
+/* --- навигация и тост --- */
+#navbtns{position:fixed;right:14px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:55}
+#navbtns button{width:48px;height:48px;border-radius:50%;font-size:20px;border:2px solid var(--accent);
+  background:var(--card);color:var(--accent);cursor:pointer;box-shadow:0 4px 14px var(--shadow)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:var(--card);color:var(--accent);border:1px solid var(--accent);border-radius:999px;
+  padding:9px 22px;font-weight:bold;opacity:0;pointer-events:none;transition:all .35s;z-index:80;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* --- темы --- */
+:root{--g1:#e8b429;--g2:#f0a37c;--g3:#d16ba5}
+body.t-neon{--bg:radial-gradient(1200px 600px at 85% -10%,rgba(236,72,153,.16),transparent 60%),
+  radial-gradient(900px 500px at -10% 110%,rgba(34,211,238,.14),transparent 60%),
+  radial-gradient(700px 700px at 50% 50%,rgba(139,92,246,.10),transparent 70%),
+  linear-gradient(160deg,#0b0f2b,#151037 55%,#0b0f2b);
+ --bar:rgba(11,15,43,.82);--card:rgba(20,24,58,.88);--card2:rgba(26,30,70,.9);
+ --chip:rgba(122,140,255,.10);--border:#2c3266;--txt:#eef1ff;--txt2:#a9b2e6;
+ --g1:#22d3ee;--g2:#8b5cf6;--g3:#ec4899;--accent:#67e8f9;--glow:rgba(103,232,249,.35);
+ --callbg:rgba(103,232,249,.08);--btnTxt:#081226;--shadow:rgba(0,0,10,.5)}
+body.t-day{--bg:radial-gradient(1100px 600px at 90% -10%,rgba(255,215,130,.35),transparent 60%),
+  radial-gradient(900px 500px at -10% 110%,rgba(255,170,220,.28),transparent 60%),
+  linear-gradient(160deg,#fff8ec,#ffeef6 60%,#f2f6ff);
+ --bar:rgba(255,252,244,.85);--card:rgba(255,255,255,.86);--card2:rgba(255,255,255,.95);
+ --chip:rgba(212,160,40,.10);--border:#e5d4b8;--txt:#3a3226;--txt2:#7a6c54;
+ --g1:#e8a413;--g2:#e879a0;--g3:#7c5ce0;--accent:#b47a10;--glow:rgba(232,164,19,.30);
+ --callbg:rgba(232,164,19,.10);--btnTxt:#fff;--shadow:rgba(120,90,30,.16)}
+body.t-night{--bg:radial-gradient(1100px 600px at 90% -10%,rgba(90,120,255,.12),transparent 60%),
+  linear-gradient(160deg,#0d1224,#111a33 60%,#0d1224);
+ --bar:rgba(13,18,36,.85);--card:rgba(18,26,51,.9);--card2:rgba(24,34,64,.92);
+ --chip:rgba(120,150,255,.09);--border:#26314f;--txt:#e7ecff;--txt2:#9fb0d8;
+ --g1:#8fb4ff;--g2:#a78bfa;--g3:#5eead4;--accent:#8fb4ff;--glow:rgba(143,180,255,.30);
+ --callbg:rgba(143,180,255,.09);--btnTxt:#0d1224;--shadow:rgba(0,0,20,.5)}
+body.t-gold{--bg:radial-gradient(1100px 600px at 85% -10%,rgba(232,180,41,.20),transparent 60%),
+  linear-gradient(160deg,#171310,#241c12 60%,#171310);
+ --bar:rgba(23,19,16,.85);--card:rgba(33,27,20,.9);--card2:rgba(43,34,24,.92);
+ --chip:rgba(232,180,41,.10);--border:#4a3a1f;--txt:#f3e9d2;--txt2:#c4b28a;
+ --g1:#f5c542;--g2:#e8964a;--g3:#f5e0a3;--accent:#f0b73f;--glow:rgba(240,183,63,.35);
+ --callbg:rgba(240,183,63,.10);--btnTxt:#221806;--shadow:rgba(0,0,0,.5)}
+body.t-forest{--bg:radial-gradient(1100px 600px at 88% -10%,rgba(120,200,140,.16),transparent 60%),
+  linear-gradient(160deg,#0f1a12,#14231a 60%,#0f1a12);
+ --bar:rgba(15,26,18,.85);--card:rgba(20,34,24,.9);--card2:rgba(26,44,31,.92);
+ --chip:rgba(124,224,120,.09);--border:#2b4531;--txt:#e9f5ec;--txt2:#a3c3ae;
+ --g1:#7ce0a0;--g2:#4fd0a8;--g3:#d7e97c;--accent:#8fe6a6;--glow:rgba(143,230,166,.30);
+ --callbg:rgba(143,230,166,.09);--btnTxt:#0f1a12;--shadow:rgba(0,0,10,.5)}
+/* градиентный скроллбар */
+@supports (scrollbar-color:red){
+ *{scrollbar-color:var(--g2) transparent}
+ ::-webkit-scrollbar{width:10px;height:10px}
+ ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--g1),var(--g2),var(--g3));border-radius:99px}
+ ::-webkit-scrollbar-track{background:transparent}}
+@media (max-width:560px){
+ .iconbtn{padding:7px 12px;font-size:15px}
+ section.card{border-radius:16px;padding:14px 12px}
+ main{padding:14px 9px 130px}}
+</style>
+</head>
+<body class="t-neon">
+<div id="progress"></div>
+<header class="bar"><button class="iconbtn" id="menuBtn" aria-label="Меню">☰ Меню</button><div class="ttl gradtext">Деепричастие — виртуальный тур</div><button class="iconbtn theme" id="themeBtn" aria-label="Сменить тему">🎨</button></header>
+<nav class="menu" id="menu"><a href="#sec1">Зал 0 — Добро пожаловать в музей деепричастия</a><a href="#sec2">Зал 1 — Что такое деепричастие</a><a href="#sec3">Зал 2 — Вопросы деепричастия</a><a href="#sec4">Зал 3 — Как образуются деепричастия</a><a href="#sec5">Зал 4 — Совершенный и несовершенный вид</a><a href="#sec6">Зал 5 — Особые слова и исключения</a><a href="#sec7">Зал 6 — Деепричастный оборот</a><a href="#sec8">Зал 7 — Пунктуация: витрина знаков</a><a href="#sec9">Зал 8 — НЕ с деепричастиями</a><a href="#sec10">Зал 9 — Деепричастие и причастие</a><a href="#sec11">Зал 10 — Роль в предложении</a><a href="#sec12">Зал 11 — Типичные ошибки</a><a href="#sec13">Зал 12 — Хронология: история термина</a><a href="#sec15">Зал 13 — Экзамен</a></nav>
+<div id="menubg"></div>
+<main>
+<h1 class="cover gradtext">Деепричастие — виртуальный тур</h1>
+<p class="lead" style="text-align:center">Музей особой формы глагола: четырнадцать залов, двадцать рисунков и один экзамен в финале.</p><section class="card" id="sec1"><span class="badge">Зал 0</span><h2 class="gradtext">Добро пожаловать в музей деепричастия</h2>
+<p class="lead">Вы стоите у входа в виртуальный тур, посвящённый самой гибкой форме глагола.
+Здесь деепричастие выступает сразу в двух ролях: ходит на цыпочках рядом с глаголом
+и улыбается по-наречному — никогда не изменяется.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 1</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">Основное действие (глагол)</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">+ Добавочное действие (деепричастие)</text></svg><figcaption class="figcap sub">Деепричастие всегда сопровождает главное действие</figcaption></figure>
+<p>Тур состоит из залов: сначала знакомимся с определением и вопросами, затем смотрим,
+как деепричастия образуются, учимся ставить запятые и в финале — экзамен.
+Нажмите «☰ Меню», чтобы перескакивать между залами.</p></section><section class="card" id="sec2"><span class="badge">Зал 1</span><h2 class="gradtext">Что такое деепричастие</h2>
+<p><b>Деепричастие</b> — особая форма глагола, которая обозначает добавочное действие при основном
+действии, выраженном глаголом. Читая книгу, я пью чай: читая — добавочное действие, пью — основное.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 2</figcaption><svg viewBox="0 0 520 110" class="figsvg"><rect x="20" y="18" width="480" height="74" rx="20" class="fp"/><text x="260" y="50" class="ft1">что делая?  что сделав?  как?</text><text x="260" y="79" class="ft3">вопросы деепричастия</text></svg><figcaption class="figcap sub">На эти вопросы отвечает деепричастие</figcaption></figure>
+<p>Деепричастие совмещает признаки двух «родственников»: от глагола ему достались вид,
+залог и способность управлять словами, а от наречия — неизменяемость и роль обстоятельства.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 3</figcaption><svg viewBox="0 0 520 120" class="figsvg"><rect x="20" y="26" width="147" height="68" rx="18" class="fp"/><text x="93" y="55" class="ft2">глагол</text><text x="93" y="79" class="ft3">читать</text><rect x="187" y="26" width="147" height="68" rx="18" class="fp"/><text x="260" y="55" class="ft2">деепричастие</text><text x="260" y="79" class="ft3">читая</text><rect x="353" y="26" width="147" height="68" rx="18" class="fp"/><text x="427" y="55" class="ft2">наречие</text><text x="427" y="79" class="ft3">внимательно</text></svg><figcaption class="figcap sub">Родня: глагол → деепричастие → наречие</figcaption></figure>
+<ul><li>изменяемых форм у деепричастия нет: ни времени, ни числа, ни рода;</li>
+<li>зато есть вид — несовершенный и совершенный;</li>
+<li>в предложении деепричастие обычно работает обстоятельством.</li></ul></section><section class="card" id="sec3"><span class="badge">Зал 2</span><h2 class="gradtext">Вопросы деепричастия</h2>
+<p>Деепричастие несовершенного вида отвечает на вопрос <b>«что делая?»</b>, совершенного —
+<b>«что сделав?»</b>. Как обстоятельство оно может отвечать и на вопросы <b>«как?», «каким образом?»</b>.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 7</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">Несовершенный вид: «что делая?»</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">Совершенный вид: «что сделав?»</text></svg><figcaption class="figcap sub">Два вида деепричастий</figcaption></figure>
+<p>Примеры: рисовать → <b>что делая?</b> — рисуя; нарисовать → <b>что сделав?</b> — нарисовав;
+идти, напевая → <b>как?</b> — напевая.</p></section><section class="card" id="sec4"><span class="badge">Зал 3</span><h2 class="gradtext">Как образуются деепричастия</h2>
+<p>Деепричастия несовершенного вида образуются от основы настоящего времени глагола
+с помощью суффиксов <b>-а(-я)</b>: читают → читая, смеются → смеясь.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 4</figcaption><svg viewBox="0 0 520 262" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">читать → чита́я</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">слышать → слы́ша</text><path d="M260.0 160 L260.0 178 M253.0 169 L260.0 178 L267.0 169" class="fa"/><rect x="30" y="184" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="211.0" class="ft">говорить → говоря́</text></svg><figcaption class="figcap sub">Деепричастия несовершенного вида: суффиксы -а(-я)</figcaption></figure>
+<p>Деепричастия совершенного вида образуются от основы прошедшего (или будущего) времени
+с помощью суффиксов <b>-в, -вши, -ши</b>: прочитал → прочитав, встретиться → встретившись, принести → принеся.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 5</figcaption><svg viewBox="0 0 520 262" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">прочитать → прочита́в</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">улыбнуться → улыбну́вшись</text><path d="M260.0 160 L260.0 178 M253.0 169 L260.0 178 L267.0 169" class="fa"/><rect x="30" y="184" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="211.0" class="ft">принести → принеся́</text></svg><figcaption class="figcap sub">Деепричастия совершенного вида: суффиксы -в(-вши), -ши</figcaption></figure>
+<figure class="fig"><figcaption class="figcap">Рисунок 6</figcaption><svg viewBox="0 0 520 120" class="figsvg"><rect x="20" y="26" width="147" height="68" rx="18" class="fp"/><text x="93" y="55" class="ft2">-а, -я</text><text x="93" y="79" class="ft3">несов. вид</text><rect x="187" y="26" width="147" height="68" rx="18" class="fp"/><text x="260" y="55" class="ft2">-в, -вши</text><text x="260" y="79" class="ft3">сов. вид</text><rect x="353" y="26" width="147" height="68" rx="18" class="fp"/><text x="427" y="55" class="ft2">-ши</text><text x="427" y="79" class="ft3">сов. вид</text></svg><figcaption class="figcap sub">Суффиксы — визитная карточка деепричастия</figcaption></figure>
+<p class="warn">Не от всех глаголов образуются деепричастия: например, у глаголов «бить», «вать»-группы
+(писать без «писав»? — наоборот, «писать» → «писав» не употребляется), а также у форм будущего времени
+с чередованиями — деепричастия либо нет, либо оно редко.</p></section><section class="card" id="sec5"><span class="badge">Зал 4</span><h2 class="gradtext">Совершенный и несовершенный вид</h2>
+<p>Вид показывает, завершено ли добавочное действие относительно основного.</p>
+<ul><li><b>Несовершенный вид</b>: добавочное действие происходит одновременно с основным.
+Он читал, посмеиваясь. — читал и посмеивался одновременно.</li>
+<li><b>Совершенный вид</b>: добавочное действие предшествует основному или завершается вместе с ним.
+Прочитав книгу, он уснул. — сначала прочитал, потом уснул.</li></ul>
+</section><section class="card" id="sec6"><span class="badge">Зал 5</span><h2 class="gradtext">Особые слова и исключения</h2>
+<p>Несколько деепричастий давно перестали чувствовать связь с глаголом и ведут себя как наречия:
+<b>нехотя</b> (неохотно), <b>сидя</b> (в сидячем положении), <b>стоя</b>, <b>лёжа</b>, <b>шутя</b>,
+<b>молча</b>. Запятыми они обычно не выделяются: он шёл нехотя.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 8</figcaption><svg viewBox="0 0 520 262" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">шёл, нехотя оглядываясь</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">говорил, не умолкая</text><path d="M260.0 160 L260.0 178 M253.0 169 L260.0 178 L267.0 169" class="fa"/><rect x="30" y="184" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="211.0" class="ft">шагал, невзирая на дождь</text></svg><figcaption class="figcap sub">Особые слова: нехотя, не умолкая, невзирая</figcaption></figure>
+<p>Существуют и устойчивые обороты-фразеологизмы с деепричастиями: <b>спустя рукава</b>,
+<b>сломя голову</b>, <b>битый час</b>, <b>валять дурака</b>. Они запятыми не выделяются:
+он работал спустя рукава.</p></section><section class="card" id="sec7"><span class="badge">Зал 6</span><h2 class="gradtext">Деепричастный оборот</h2>
+<p><b>Деепричастный оборот</b> — это деепричастие с зависимыми от него словами.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 9</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">Деепричастие</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">+ зависимые слова</text></svg><figcaption class="figcap sub">Состав деепричастного оборота</figcaption></figure>
+<p>Оборот может стоять до или после главного действия, но всегда отделён запятыми (кроме фразеологизмов).</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 10</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">Пётр шёл,</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">размахивая руками.</text></svg><figcaption class="figcap sub">Оборот стоит после главного действия</figcaption></figure>
+<figure class="fig"><figcaption class="figcap">Рисунок 11</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">Размахивая руками,</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">Пётр шёл по бульвару.</text></svg><figcaption class="figcap sub">Оборот стоит перед главным действием</figcaption></figure>
+<figure class="fig"><figcaption class="figcap">Рисунок 12</figcaption><svg viewBox="0 0 520 120" class="figsvg"><rect x="20" y="26" width="230" height="68" rx="18" class="fp"/><text x="135" y="55" class="ft2">запятая</text><text x="135" y="79" class="ft3">слева</text><rect x="270" y="26" width="230" height="68" rx="18" class="fp"/><text x="385" y="55" class="ft2">запятая</text><text x="385" y="79" class="ft3">справа</text></svg><figcaption class="figcap sub">Оборот выделяется запятыми с двух сторон</figcaption></figure></section><section class="card" id="sec8"><span class="badge">Зал 7</span><h2 class="gradtext">Пунктуация: витрина знаков</h2>
+<p>В этом зале — витрина запятых. Деепричастный оборот выделяется запятыми с двух сторон,
+где бы он ни стоял. Одиночное деепричастие тоже обычно выделяется.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 13</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">Он читал не поднимая глаз — ошибка</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">Он читал, не поднимая глаз — верно</text></svg><figcaption class="figcap sub">Витрина: запятая возвращает порядок</figcaption></figure>
+<div class="tblwrap"><table class="ptable">
+<tr><th>Знак</th><th>Где работает</th><th>Пример</th></tr>
+<tr><td>, ,</td><td>оборот в середине предложения</td><td>Он, улыбаясь, кивнул.</td></tr>
+<tr><td>, ,</td><td>оборот в начале предложения</td><td>Улыбаясь, он кивнул.</td></tr>
+<tr><td>,</td><td>оборот в конце предложения</td><td>Он кивнул, улыбаясь.</td></tr>
+<tr><td>без знака</td><td>фразеологизм или особое слово</td><td>Работал спустя рукава.</td></tr>
+</table></div>
+<p class="warn">Если два деепричастных оборота соединены союзом «и», запятая между ними
+не ставится, а оба оборота выделяются по общим правилам.</p></section><section class="card" id="sec9"><span class="badge">Зал 8</span><h2 class="gradtext">НЕ с деепричастиями</h2>
+<p>С деепричастиями частица <b>НЕ</b> пишется раздельно: не думая, не спеша, не читая.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 14</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">не + деепричастие = раздельно</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">не считая, не думая, не спеша</text></svg><figcaption class="figcap sub">НЕ с деепричастиями пишется раздельно</figcaption></figure>
+<p>Исключение — деепричастия, которые без НЕ не употребляются: негодуя, недоумевая,
+ненавидя, невзирая, несмотря на.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 15</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">негодуя, недоумевая, ненавидя</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">без НЕ не употребляются → слитно</text></svg><figcaption class="figcap sub">Слова, которые без НЕ не употребляются</figcaption></figure></section><section class="card" id="sec10"><span class="badge">Зал 9</span><h2 class="gradtext">Деепричастие и причастие</h2>
+<p>Эти формы глагола часто путают. Различаем по вопросам и по роли в предложении.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 16</figcaption><svg viewBox="0 0 520 120" class="figsvg"><rect x="20" y="26" width="230" height="68" rx="18" class="fp"/><text x="135" y="55" class="ft2">деепричастие</text><text x="135" y="79" class="ft3">что делая?</text><rect x="270" y="26" width="230" height="68" rx="18" class="fp"/><text x="385" y="55" class="ft2">причастие</text><text x="385" y="79" class="ft3">какой?</text></svg><figcaption class="figcap sub">Деепричастие и причастие: разные вопросы</figcaption></figure>
+<ul><li><b>Причастие</b> отвечает на вопросы «какой?» и работает определением: бегущий мальчик.</li>
+<li><b>Деепричастие</b> отвечает на вопросы «что делая? что сделав?» и работает обстоятельством: бежал, спотыкаясь.</li></ul>
+<p>Подсказка: причастие согласуется с существительным, деепричастие — никогда не изменяется.</p></section><section class="card" id="sec11"><span class="badge">Зал 10</span><h2 class="gradtext">Роль в предложении</h2>
+<p>Деепричастие и оборот в предложении — обстоятельство. Они относятся к сказуемому и должны
+соотноситься с подлежащим: одно и то же лицо (или предмет) совершает и основное, и добавочное действие.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 17</figcaption><svg viewBox="0 0 520 186" class="figsvg"><rect x="130" y="26" width="260" height="50" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">Добавочное действие</text><path d="M260 76 L260 110" class="fa"/><rect x="16" y="110" width="488" height="50" rx="14" class="fp"/><text x="260" y="135.0" class="ft2">при глаголе-сказуемом</text></svg><figcaption class="figcap sub">Деепричастие — второстепенное действие</figcaption></figure>
+<figure class="fig"><figcaption class="figcap">Рисунок 18</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">Улыбаясь, солнце грел — ошибка</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">Улыбаясь, кот грелся — верно</text></svg><figcaption class="figcap sub">Деепричастие относится к подлежащему</figcaption></figure>
+<p class="warn">Классическая ошибка: «Подъезжая к станции, у меня слетела шляпа».
+Шляпа не может подъезжать к станции. Правильно: «Подъезжая к станции, я потерял шляпу».</p></section><section class="card" id="sec12"><span class="badge">Зал 11</span><h2 class="gradtext">Типичные ошибки</h2>
+<ul><li>Оборот оторван от подлежащего — «подъезжая к станции, у меня…».</li>
+<li>Оборот поставлен после союза «и» так, что его можно отнести к разным подлежащим.</li>
+<li>Деепричастие совершенного вида сочетается с несовершенным глаголом без причины:
+«прочитав, он читал дальше» — порядок действий запутан.</li>
+<li>Деепричастие употреблено там, где у глагола вообще нет такой формы: «беречь → берегя» (разговорное).</li></ul>
+</section><section class="card" id="sec13"><span class="badge">Зал 12</span><h2 class="gradtext">Хронология: история термина</h2>
+<p>Термин «деепричастие» ввёл <b>Мелетий Смотрицкий</b> в «Грамматике» 1619 года.
+Михаил Ломоносов в «Российской грамматике» (1755) закрепил его в системе частей речи,
+а в XX веке наука окончательно признала деепричастие гибридной формой глагола.</p>
+<figure class="fig"><figcaption class="figcap">Рисунок 19</figcaption><svg viewBox="0 0 520 120" class="figsvg"><rect x="20" y="26" width="147" height="68" rx="18" class="fp"/><text x="93" y="55" class="ft2">1619</text><text x="93" y="79" class="ft3">Смотрицкий</text><rect x="187" y="26" width="147" height="68" rx="18" class="fp"/><text x="260" y="55" class="ft2">1755</text><text x="260" y="79" class="ft3">Ломоносов</text><rect x="353" y="26" width="147" height="68" rx="18" class="fp"/><text x="427" y="55" class="ft2">XX век</text><text x="427" y="79" class="ft3">наука</text></svg><figcaption class="figcap sub">Хронология: три вехи</figcaption></figure>
+<figure class="fig"><figcaption class="figcap">Рисунок 20</figcaption><svg viewBox="0 0 520 182" class="figsvg"><rect x="30" y="24" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="51.0" class="ft">М. Смотрицкий. «Грамматика». 1619 год</text><path d="M260.0 80 L260.0 98 M253.0 89 L260.0 98 L267.0 89" class="fa"/><rect x="30" y="104" width="460" height="54" rx="14" class="fb"/><text x="260.0" y="131.0" class="ft">ввёл термин «деепричастие»</text></svg><figcaption class="figcap sub">Рождение термина</figcaption></figure>
+<div class="tblwrap"><table class="ptable">
+<tr><th>Год</th><th>Событие</th></tr>
+<tr><td>1619</td><td>Мелетий Смотрицкий вводит термин «деепричастие»</td></tr>
+<tr><td>1755</td><td>Ломоносов включает деепричастие в систему частей речи</td></tr>
+<tr><td>XX век</td><td>Деепричастие окончательно осмыслено как особая форма глагола</td></tr>
+</table></div></section><section class="card" id="sec15"><span class="badge">Зал 13</span><h2 class="gradtext">Экзамен</h2>
+<div class="shout">Залы пройдены — проверьте себя!</div>
+<div id="quiz"></div></section>
+</main>
+<footer><span class="badgever">Деепричастие — виртуальный тур · версия 1006</span></footer>
+<div id="toast" role="status"></div>
+<div id="navbtns"><button id="upBtn" aria-label="Вверх">▲</button><button id="dnBtn" aria-label="Вниз">▼</button></div>
+<script>window.QUIZ_DATA=[{"q": "Что такое деепричастие?", "a": ["особая форма глагола, обозначающая добавочное действие при основном", "самостоятельная часть речи, равная глаголу", "имя существительное с предлогом", "название предмета без признака действия"], "c": 0, "e": "Деепричастие — особая форма глагола: называет добавочное действие, сочетая признаки глагола и наречия."}, {"q": "На какие вопросы отвечает деепричастие?", "a": ["что делает? что сделает?", "что делая? что сделав?", "какой? какая? какое?", "кто? что?"], "c": 1, "e": "Несовершенный вид — «что делая?», совершенный — «что сделав?»; как обстоятельство — ещё «как? каким образом?»."}, {"q": "Каким членом предложения чаще всего бывает деепричастие?", "a": ["подлежащим", "дополнением", "обстоятельством", "определением"], "c": 2, "e": "От наречия деепричастие унаследовало неизменяемость и роль обстоятельства."}, {"q": "Какие суффиксы образуют деепричастия несовершенного вида?", "a": ["-в, -вши", "-ши", "-а(-я)", "-л"], "c": 2, "e": "Читают → читая, смеются → смеясь: основа настоящего времени плюс -а(-я)."}, {"q": "Какие суффиксы — у деепричастий совершенного вида?", "a": ["-а(-я)", "-в(-вши), -ши", "-ть", "-ущ(-ющ)"], "c": 1, "e": "Прочитал → прочитав, встретиться → встретившись, принести → принеся."}, {"q": "От какого слова зависит деепричастие?", "a": ["от существительного", "от глагола-сказуемого", "от прилагательного", "от наречия"], "c": 1, "e": "Деепричастие обозначает добавочное действие при основном, поэтому зависит от глагола-сказуемого."}, {"q": "Чем деепричастие отличается от причастия?", "a": ["ничем, это одно и то же", "деепричастие отвечает на «что делая?» и не изменяется, причастие — на «какой?» и изменяется", "деепричастие изменяется по родам", "причастие не связано с глаголом"], "c": 1, "e": "Причастие работает определением и согласуется с существительным, деепричастие — обстоятельство и неизменяемо."}, {"q": "Как на письме выделяется деепричастный оборот?", "a": ["выделяется запятыми с двух сторон", "не выделяется никогда", "выделяется тире с двух сторон", "выделяется скобками"], "c": 0, "e": "Оборот выделяется запятыми с двух сторон, где бы он ни стоял в предложении."}, {"q": "Когда деепричастный оборот НЕ выделяется запятыми?", "a": ["если стоит в начале предложения", "если стал фразеологизмом", "если стоит в конце предложения", "если состоит из двух слов"], "c": 1, "e": "Фразеологизмы вроде «спустя рукава», «сломя голову» запятыми не выделяются."}, {"q": "Найдите деепричастие среди слов:", "a": ["нечего", "нехотя", "не хочет", "неплохо"], "c": 1, "e": "«Нехотя» — особое деепричастие, употребляется как наречие «неохотно»; «не хочет» — глагол, «нечего» и «неплохо» — не деепричастия."}, {"q": "Что такое деепричастный оборот?", "a": ["деепричастие с зависимыми словами", "деепричастие с глаголом-опорой", "глагол с существительным", "особая часть речи"], "c": 0, "e": "Оборот = деепричастие + зависимые от него слова."}, {"q": "Кто ввёл термин «деепричастие»?", "a": ["М. В. Ломоносов", "Мелетий Смотрицкий", "В. В. Виноградов", "А. С. Пушкин"], "c": 1, "e": "Мелетий Смотрицкий ввёл термин в «Грамматике» 1619 года; Ломоносов позже закрепил его в системе частей речи."}];</script>
+<script>
+(function(){
+"use strict";
+var THEMES=["neon","day","night","gold","forest"],NAMES={neon:"неоновая",day:"дневная",night:"ночная",gold:"золотая",forest:"лесная"};
+function setTheme(t){document.body.className="t-"+t;try{localStorage.setItem("deetTheme",t)}catch(e){}
+ var toast=document.getElementById("toast");toast.textContent=NAMES[t]||t;toast.classList.add("on");
+ clearTimeout(toast._tm);toast._tm=setTimeout(function(){toast.classList.remove("on")},2200);}
+var saved=null;try{saved=localStorage.getItem("deetTheme")}catch(e){}
+setTheme(THEMES.indexOf(saved)>-1?saved:"neon");
+document.getElementById("themeBtn").addEventListener("click",function(){
+ var cur=document.body.className.replace("t-","");
+ setTheme(THEMES[(THEMES.indexOf(cur)+1)%THEMES.length]);});
+/* меню */
+var menu=document.getElementById("menu"),mbg=document.getElementById("menubg");
+function menuToggle(on){menu.classList.toggle("open",on);mbg.classList.toggle("on",on);}
+document.getElementById("menuBtn").addEventListener("click",function(){menuToggle(!menu.classList.contains("open"))});
+mbg.addEventListener("click",function(){menuToggle(false)});
+menu.addEventListener("click",function(e){if(e.target.tagName==="A")menuToggle(false)});
+/* прогресс */
+window.addEventListener("scroll",function(){
+ var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ document.getElementById("progress").style.width=(p*100)+"%";},{passive:true});
+/* стрелки */
+document.getElementById("upBtn").onclick=function(){scrollBy({top:-Math.max(300,innerHeight*.8),behavior:"smooth"})};
+document.getElementById("dnBtn").onclick=function(){scrollBy({top:Math.max(300,innerHeight*.8),behavior:"smooth"})};
+/* ================= ТЕСТ (как в исходнике) ================= */
+var QUIZ=window.QUIZ_DATA,P=1,NAME="",score=0,cur=0,answered=false;
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function saveRating(){
+ var list=[];try{list=JSON.parse(localStorage.getItem("deetRating")||"[]")}catch(e){}
+ list.push({name:NAME||"Аноним",score:score,total:QUIZ.length,
+  pct:Math.round(score/QUIZ.length*100),date:new Date().toLocaleDateString("ru-RU")});
+ list.sort(function(a,b){return b.score-a.score||b.pct-a.pct});
+ try{localStorage.setItem("deetRating",JSON.stringify(list.slice(0,10)))}catch(e){}}
+function ratingHtml(){
+ var list=[];try{list=JSON.parse(localStorage.getItem("deetRating")||"[]")}catch(e){}
+ if(!list.length)return "<p class='qmeta'>Рейтинг пока пуст — пройдите тест первым!</p>";
+ var med=["\uD83E\uDD47","\uD83E\uDD48","\uD83E\uDD49"],rows="";
+ list.forEach(function(r,i){
+  rows+="<tr><td>"+(med[i]||(i+1))+"</td><td>"+esc(r.name)+"</td><td>"+r.score+" / "+r.total+"</td><td>"+r.pct+"%</td><td>"+esc(r.date)+"</td></tr>";});
+ return "<div class='tblwrap'><table class='ptable'><tr><th>Место</th><th>Имя</th><th>Результат</th><th>Точность</th><th>Дата</th></tr>"+rows+"</table></div>";}
+function verdict(){
+ var p=score/QUIZ.length;
+ if(p===1)return "Блестяще! Деепричастие берёт шляпу и кланяется.";
+ if(p>=.75)return "Отличный результат! Залы музея вы знаете почти наизусть.";
+ if(p>=.5)return "Неплохо! Но пара залов всё-таки ускользнула — загляните снова.";
+ return "Тур стоит пройти ещё раз: деепричастие ждёт вас с запятыми наперевес.";}
+function startScreen(){
+ el("quiz").innerHTML="<div class='qcard'><h3 class='qtitle'>Тест: 12 вопросов о деепричастии</h3>"+
+  "<p class='qmeta'>По одному вопросу за раз. За каждый верный ответ — балл. Клавиши 1–4 выбирают ответ, Enter — «Дальше».</p>"+
+  "<div class='qname'><input id='pname' maxlength='24' placeholder='Ваше имя для таблицы рейтинга'></div>"+
+  "<div class='qnav'><button class='qbtn solid' id='goBtn'>Начать тест</button></div></div>";
+ el("goBtn").onclick=function(){NAME=(el("pname").value||"").trim();score=0;cur=0;showQ();};}
+function showQ(){
+ answered=false;var q=QUIZ[cur],letters=["А","Б","В","Г"],h="";
+ h+="<div class='qcard'><div class='qbar'><i style='width:"+Math.round(cur/QUIZ.length*100)+"%'></i></div>"+
+  "<div class='qmeta'>Вопрос "+(cur+1)+" из "+QUIZ.length+" • Баллов: "+score+"</div>"+
+  "<h3 class='qtitle gradtext'>"+(cur+1)+". "+esc(q.q)+"</h3>";
+ q.a.forEach(function(o,i){h+="<button class='opt' data-i='"+i+"'><b>"+letters[i]+"</b>"+esc(o)+"</button>";});
+ h+="<div class='qexplain' id='qexp'></div><div class='qnav'><button class='qbtn solid' id='nextBtn' style='display:none'>"+(cur===QUIZ.length-1?"К результату":"Дальше →")+"</button></div></div>";
+ el("quiz").innerHTML=h;
+ Array.prototype.forEach.call(el("quiz").querySelectorAll(".opt"),function(btn){
+  btn.onclick=function(){pick(parseInt(btn.dataset.i,10))};});
+ el("nextBtn").onclick=function(){cur++;cur<QUIZ.length?showQ():finish();};}
+function celebrate(btn){
+ var r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var colors=["#37c26e","#7cf07c","#2e9e5b","#a8e6a1","#1f8a4c","#66d98a"];
+ for(var k=0;k<26;k++){
+  var s=document.createElement("span");s.className="confetti";
+  var sz=4+Math.random()*7;
+  s.style.width=sz+"px";s.style.height=sz+"px";
+  s.style.left=(cx-sz/2)+"px";s.style.top=(cy-sz/2)+"px";
+  s.style.background=colors[k%colors.length];
+  if(k%3===0)s.style.borderRadius="2px";
+  document.body.appendChild(s);
+  var ang=Math.random()*Math.PI*2,d=60+Math.random()*140;
+  var dx=Math.cos(ang)*d,dy=Math.sin(ang)*d-40,sp=s;
+  s.animate([{transform:"translate(0,0) scale(1)",opacity:1},
+   {transform:"translate("+dx+"px,"+dy+"px) scale(.3) rotate("+(Math.random()*360)+"deg)",opacity:0}],
+   {duration:700+Math.random()*600,easing:"cubic-bezier(.2,.7,.3,1)"})
+   .onfinish=function(){sp.remove()};}
+ var card=el("quiz").querySelector(".qcard");
+ if(card){var f=document.createElement("div");f.className="gflash";
+  card.appendChild(f);setTimeout(function(){f.remove()},950);}}
+function pick(i){
+ if(answered)return;answered=true;var q=QUIZ[cur];
+ var opts=el("quiz").querySelectorAll(".opt");
+ Array.prototype.forEach.call(opts,function(b,j){
+  b.disabled=true;if(j===q.c)b.classList.add("ok");else if(j===i)b.classList.add("bad");});
+ if(i===q.c){score++;celebrate(opts[q.c]);}
+ var ex=el("qexp");ex.textContent=q.e;ex.style.display="block";
+ var meta=el("quiz").querySelector(".qmeta");
+ meta.textContent="Вопрос "+(cur+1)+" из "+QUIZ.length+" • Баллов: "+score;
+ el("quiz").querySelector(".qbar>i").style.width=Math.round((cur+1)/QUIZ.length*100)+"%";
+ el("nextBtn").style.display="inline-block";}
+function finish(){
+ saveRating();var p=Math.round(score/QUIZ.length*100);
+ el("quiz").innerHTML="<div class='qcard'><h3 class='qtitle'>Тест пройден"+(NAME?", "+esc(NAME)+"!":"!")+"</h3>"+
+  "<div class='resbig gradtext'>"+score+" / "+QUIZ.length+"</div>"+
+  "<p class='qmeta' style='text-align:center'>Точность: "+p+"% • "+verdict()+"</p>"+
+  "<div class='qnav'><button class='qbtn solid' id='againBtn'>Пройти ещё раз</button>"+
+  "<button class='qbtn' id='rateBtn'>Смотреть таблицу рейтинга</button></div></div>"+
+  "<div id='ratebox'></div>";
+ el("againBtn").onclick=startScreen;
+ el("rateBtn").onclick=function(){el("ratebox").innerHTML="<div class='qcard'><h3 class='qtitle'>Таблица рейтинга</h3>"+ratingHtml()+
+  "<div class='qnav'><button class='qbtn' id='clrBtn'>Очистить таблицу</button></div></div>";
+  el("clrBtn").onclick=function(){try{localStorage.removeItem("deetRating")}catch(e){}el("rateBtn").click()};};}
+document.addEventListener("keydown",function(e){
+ if(!el("quiz")||!el("quiz").innerHTML)return;
+ if(["1","2","3","4"].indexOf(e.key)>-1){
+  var b=el("quiz").querySelector(".opt[data-i='"+(parseInt(e.key,10)-1)+"']");
+  if(b&&!answered)b.click();}
+ if(e.key==="Enter"){var nb=el("nextBtn");if(nb&&nb.style.display!=="none")nb.click();
+  else if(el("goBtn")&&document.activeElement===el("pname"))el("goBtn").click();}});
+startScreen();
+})();
+</script>
+</body>
+</html>
