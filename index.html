@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Библиотека туров</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #1a1611;
+    color: #f0e6d2;
+    font-family: Georgia, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-size: 28px;
+    color: #d4af37;
+    text-align: center;
+    margin: 0 0 6px;
+  }
+  .subtitle {
+    font-size: 15px;
+    color: #b0a68c;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .card {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+    margin-bottom: 14px;
+    padding: 18px 20px;
+    background: #241f18;
+    border: 1px solid #4a3f2a;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #f0e6d2;
+    transition: transform .15s, border-color .15s;
+  }
+  .card:hover, .card:active {
+    transform: scale(1.02);
+    border-color: #d4af37;
+  }
+  .card b {
+    display: block;
+    font-size: 18px;
+    color: #e8c96a;
+    margin-bottom: 4px;
+  }
+  .card span {
+    font-size: 14px;
+    color: #b0a68c;
+  }
+</style>
+</head>
+<body>
+  <h1>Виртуальные туры</h1>
+  <p class="subtitle">ОГБПОУ «Томский аграрный колледж»</p>
+
+  <a class="card" href="tour-kolledzh.html">
+    <b>История Томского аграрного колледжа</b>
+    <span>Основные этапы, личности и научно-практическая деятельность</span>
+  </a>
+
+  <a class="card" href="deeprichastie.html">
+    <b>Деепричастие</b>
+    <span>Виртуальный тур по теме «Деепричастие»</span>
+  </a>
+
+  <a class="card" href="kredit.html">
+    <b>Кредит на образование</b>
+    <span>Виртуальный тур о кредитовании образования</span>
+  </a>
+
+  <a class="card" href="hruschev.html">
+    <b>Никита Хрущёв</b>
+    <span>Виртуальный тур об исторической личности</span>
+  </a>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
