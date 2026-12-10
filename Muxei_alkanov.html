@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алканы — виртуальный музей химии</title>
+<style>
+:root{
+  --bg:#1c1712; --panel:#241d16; --card:#2b2318; --line:#3d3125;
+  --gold:#d9a441; --gold-soft:#c8b48a; --text:#e8dfcf; --muted:#a89a83;
+}
+body.light{
+  --bg:#f4ecdd; --panel:#fbf5e9; --card:#fffaf0; --line:#d8c9a8;
+  --gold:#a06a1c; --gold-soft:#8a6a3a; --text:#33291c; --muted:#7a6a50;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.75;transition:background .3s,color .3s}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:400}
+h1{font-size:2.6em;color:var(--gold)}
+h2{font-size:2em;color:var(--gold);margin:8px 0 18px}
+h3{font-size:1.25em;color:var(--gold);margin:26px 0 10px}
+p{margin:12px 0}
+em{color:var(--gold-soft)}
+b,strong{color:var(--gold)}
+a{color:var(--gold)}
+.muted{color:var(--muted)}
+/* кнопки управления — раскладка как в музее грамматики */
+#menuBtn{position:fixed;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));z-index:110;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--gold);font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);opacity:.75;transition:opacity .3s}
+#menuBtn:hover{opacity:1}
+.arrows{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;opacity:.55;transition:opacity .25s ease}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--gold);font-size:17px;cursor:pointer;touch-action:manipulation;user-select:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.arrows button:hover{opacity:1}
+#themeFab{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--panel);color:var(--gold);font-size:20px;cursor:pointer;opacity:.55;transition:opacity .25s}
+#themeFab:hover{opacity:1}
+/* навигация */
+#nav{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:80}
+#nav.open{display:block}
+#navBox{position:absolute;right:0;top:0;bottom:0;width:min(320px,85vw);background:var(--panel);
+  padding:26px 24px;overflow-y:auto;box-shadow:-6px 0 24px rgba(0,0,0,.5)}
+#navBox h4{color:var(--gold);font-size:.8em;letter-spacing:.18em;text-transform:uppercase;margin:18px 0 8px}
+#navBox a{display:block;color:var(--text);text-decoration:none;padding:5px 0;border-bottom:1px dotted var(--line)}
+#navBox a:hover{color:var(--gold)}
+#navClose{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--gold);font-size:22px;cursor:pointer}
+/* шапка */
+header{text-align:center;padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:.8em}
+.sub{color:var(--gold-soft);margin:10px auto 14px;max-width:560px}
+.tags span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 12px;margin:4px;color:var(--muted);font-size:.85em}
+.badge{margin-top:16px;color:var(--muted)}
+/* залы */
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.cat{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78em}
+.dots{text-align:center;color:var(--muted);letter-spacing:.6em;padding:6px 0 26px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.98em}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{color:var(--gold);font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:.8em;background:var(--panel)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.quote{border-left:3px solid var(--gold);padding:14px 18px;margin:22px 0;background:var(--card);font-style:italic}
+.quote .src{display:block;font-style:normal;color:var(--muted);font-size:.88em;margin-top:8px}
+.sign{background:var(--card);border:1px solid var(--line);padding:26px 18px;text-align:center;margin:22px 0}
+.sign .big{color:var(--gold);font-size:1.5em}
+.sign .cap{color:var(--muted);font-size:.9em;margin-top:10px}
+.formula{background:var(--card);border:1px solid var(--line);padding:16px;text-align:center;color:var(--gold);font-size:1.15em;margin:16px 0}
+ul{margin:12px 0 12px 22px}
+li{margin:7px 0}
+/* тест */
+#testIntro,#testBox,#testResult,#testTable{margin-top:14px}
+input[type=text]{background:var(--card);border:1px solid var(--line);color:var(--text);
+  padding:10px 14px;border-radius:6px;font-family:inherit;font-size:1em;width:70%}
+button.act{background:var(--gold);color:#241d16;border:none;padding:10px 22px;border-radius:6px;
+  font-family:inherit;font-size:1em;cursor:pointer;margin:8px 6px 0 0}
+button.act.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.qnum{color:var(--muted);font-size:.85em;letter-spacing:.12em;text-transform:uppercase}
+.qtext{font-size:1.15em;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+  color:var(--text);padding:11px 14px;border-radius:6px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:1em}
+.opt:hover{border-color:var(--gold)}
+.opt.pick{border-color:var(--gold);color:var(--gold)}
+.score-line{font-size:1.3em;color:var(--gold)}
+table.rate td,table.rate th{text-align:center}
+/* галерея */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px}
+.card .lab{color:var(--muted);font-size:.75em;letter-spacing:.16em;text-transform:uppercase}
+.card .ex{color:var(--gold);margin:8px 0 8px;font-size:1.05em}
+.card .note{color:var(--muted);font-size:.9em}
+/* модальное окно */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:90}
+#modal.open{display:flex}
+#modalBox{background:var(--panel);border:1px solid var(--line);padding:26px;max-width:420px;border-radius:8px}
+footer{padding:34px 0;color:var(--muted);font-size:.9em;text-align:center}
+@media(max-width:600px){h1{font-size:2em}h2{font-size:1.5em}}
+</style>
+</head>
+<body>
+
+<button id="menuBtn" title="Навигация" aria-label="Меню">☰</button>
+<div class="arrows">
+  <button type="button" id="navDown" title="Вниз" aria-label="Вниз">▼</button>
+  <button type="button" id="navUp" title="Наверх" aria-label="Наверх">▲</button>
+</div>
+<button id="themeFab" title="Сменить витрину" aria-label="Сменить витрину">◑</button>
+
+<!-- NAV SECTION -->
+<div id="nav"><div id="navBox">
+  <button id="navClose">✕</button>
+  <h4>Экспозиция</h4>
+  <a href="#intro">Введение</a>
+  <a href="#hall1">Зал 1 · Что такое алканы</a>
+  <a href="#hall2">Зал 2 · Гомологический ряд</a>
+  <a href="#hall3">Зал 3 · Строение и изомерия</a>
+  <a href="#hall4">Зал 4 · Физические свойства</a>
+  <a href="#hall5">Зал 5 · Химические свойства</a>
+  <a href="#hall6">Зал 6 · Получение</a>
+  <a href="#hall7">Зал 7 · Применение</a>
+  <a href="#hall8">Зал 8 · История ряда</a>
+  <a href="#hall9">Зал 9 · План характеристики</a>
+  <a href="#test">Тест и рейтинг</a>
+  <h4>Дополнительно</h4>
+  <a href="#concl">Заключение</a>
+  <a href="#chrono">Хронология</a>
+  <a href="#gallery">Галерея</a>
+  <a href="#lit">Литература</a>
+  <a href="#" id="navDown">↓ Вниз по залам</a>
+  <h4>Оформление</h4>
+  <a href="#" id="navTheme">🌙 Тёмная витрина</a>
+</div></div>
+<!-- END NAV SECTION -->
+
+<!-- HEADER SECTION -->
+<header><div class="wrap">
+  <div class="kicker">Проект по химии · виртуальная экспозиция</div>
+  <h1>Алканы</h1>
+  <p class="sub">предельные углеводороды: гомологический ряд C<sub>n</sub>H<sub>2n+2</sub> от метана до нонана, свойства и применение</p>
+  <div class="tags"><span>ряд</span><span>строение</span><span>свойства</span><span>применение</span></div>
+  <div class="badge">Проект «Музей алканов» · 2026<br>Выполнил: ____________ · Руководитель: ____________</div>
+</div></header>
+<!-- END HEADER SECTION -->
+
+<div class="wrap">
+<!-- MAIN SECTION -->
+<div class="cat">Экспозиция</div>
+
+<section id="intro">
+<h2>Введение</h2>
+<p>В работе разобран самый известный гомологический ряд органической химии — алканы: как они устроены, почему растут температуры кипения, как идут реакции замещения и где каждое соединение находит применение. Материал собран в виртуальный музей: восемь залов, тест, хронология и галерея экспонатов.</p>
+<h3>Цель проекта</h3>
+<p>Разобраться, что такое алканы, выстроить ряд от метана до нонана с формулами и структурными формулами и систематизировать применение каждого соединения — от бытовой газовой плиты до эталонов октановой шкалы.</p>
+<h3>Задачи</h3>
+<ul>
+<li>дать определение алканов и показать их место среди углеводородов;</li>
+<li>выстроить гомологический ряд с формулами, названиями и структурными формулами;</li>
+<li>сопоставить физические свойства: агрегатное состояние, температуры кипения;</li>
+<li>разобрать ключевые реакции: горение, галогенирование, крекинг, изомеризация;</li>
+<li>систематизировать применение каждого алкана — топливо, растворители, сырьё нефтехимии, эталоны;</li>
+<li>проследить историю изучения и промышленного освоения алканов.</li>
+</ul>
+<h3>Материалы и методы</h3>
+<p>Источники — школьный учебник химии (10 класс), справочник Н. Л. Глинки, классическая «Органическая химия» А. М. Бутлерова и труды К. Шорлеммера. Примеры двух видов: учебные и из повседневной практики (зажигалка, холодильник, бензоколонка). Записи реакций приведены в современной номенклатуре.</p>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="hall1">
+<div class="cat">Зал 1 · определение</div>
+<h2>Зал 1. Что такое алканы</h2>
+<p>Алканы — предельные (насыщенные) углеводороды: соединения углерода и водорода, в молекулах которых атомы связаны только одинарными связями σ-типа. Общая формула ряда — C<sub>n</sub>H<sub>2n+2</sub>, где n ≥ 1.</p>
+<p>В молекуле алкана каждый атом углерода находится в состоянии sp³-гибридизации; углы между связями близки к 109°28′. Другие названия ряда — <b>парафины</b> (от лат. <em>parum affinis</em> — «мало сродства»): эти вещества химически инертны к большинству реагентов.</p>
+<div class="sign"><div class="big">Метан: CH<sub>4</sub> — тетраэдр · все связи одинарные</div>
+<div class="cap">Рис. 1. Простейший представитель ряда: атом углерода в центре тетраэдра, четыре атома водорода — в вершинах.</div></div>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="hall2">
+<div class="cat">Зал 2 · гомология</div>
+<h2>Зал 2. Гомологический ряд</h2>
+<p>Соседние члены ряда — гомологи: похожи по строению и свойствам, различаются на одну и более групп CH<sub>2</sub>.</p>
+<div class="tbl"><table>
+<tr><th>Формула</th><th>Название</th><th>Структурная формула</th><th>Агрегатное состояние</th></tr>
+<tr><td>CH<sub>4</sub></td><td>метан</td><td>CH<sub>4</sub></td><td>газ</td></tr>
+<tr><td>C<sub>2</sub>H<sub>6</sub></td><td>этан</td><td>CH<sub>3</sub>–CH<sub>3</sub></td><td>газ</td></tr>
+<tr><td>C<sub>3</sub>H<sub>8</sub></td><td>пропан</td><td>CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>3</sub></td><td>газ</td></tr>
+<tr><td>C<sub>4</sub>H<sub>10</sub></td><td>бутан</td><td>CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub></td><td>газ</td></tr>
+<tr><td>C<sub>5</sub>H<sub>12</sub></td><td>пентан</td><td>CH<sub>3</sub>–(CH<sub>2</sub>)<sub>3</sub>–CH<sub>3</sub></td><td>жидкость</td></tr>
+<tr><td>C<sub>6</sub>H<sub>14</sub></td><td>гексан</td><td>CH<sub>3</sub>–(CH<sub>2</sub>)<sub>4</sub>–CH<sub>3</sub></td><td>жидкость</td></tr>
+<tr><td>C<sub>7</sub>H<sub>16</sub></td><td>гептан</td><td>CH<sub>3</sub>–(CH<sub>2</sub>)<sub>5</sub>–CH<sub>3</sub></td><td>жидкость</td></tr>
+<tr><td>C<sub>8</sub>H<sub>18</sub></td><td>октан</td><td>CH<sub>3</sub>–(CH<sub>2</sub>)<sub>6</sub>–CH<sub>3</sub></td><td>жидкость</td></tr>
+<tr><td>C<sub>9</sub>H<sub>20</sub></td><td>нонан</td><td>CH<sub>3</sub>–(CH<sub>2</sub>)<sub>7</sub>–CH<sub>3</sub></td><td>жидкость</td></tr>
+</table></div>
+<p>Названия строятся по греческим числительным (мет- — один, эт- — два, проп- — три…) с суффиксом <b>-ан</b>. Первые четыре члена ряда при обычных условиях — газы, с пентана — жидкости, а при дальнейшем росте цепи (начиная примерно с C<sub>17</sub>) — твёрдые вещества (парафин).</p>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="hall3">
+<div class="cat">Зал 3 · изомерия</div>
+<h2>Зал 3. Строение и изомерия</h2>
+<p>Для алканов характерна <b>изомерия углеродного скелета</b>: с четырёх атомов углерода появляются разветвлённые изомеры. Бутан существует в двух формах — н-бутан и изобутан (2-метилпропан); у пентана изомеров три, а число изомеров растёт с длиной цепи стремительно: у декана их уже 75.</p>
+<p>Ветвление снижает силы межмолекулярного притяжения: изомеры кипят при более низких температурах, чем прямые цепи. Например, н-октан кипит при +125,7 °C, а изооктан — при +99 °C.</p>
+<div class="formula">н-бутан: CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub> &nbsp;·&nbsp; изобутан: CH<sub>3</sub>–CH(CH<sub>3</sub>)–CH<sub>3</sub></div>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="hall4">
+<div class="cat">Зал 4 · свойства</div>
+<h2>Зал 4. Физические свойства</h2>
+<div class="tbl"><table>
+<tr><th>Алкан</th><th>Ткип, °C</th><th>Состояние</th><th>Заметка</th></tr>
+<tr><td>метан</td><td>−161,5</td><td>газ</td><td>главный компонент природного газа</td></tr>
+<tr><td>этан</td><td>−88,6</td><td>газ</td><td>сырьё пиролиза</td></tr>
+<tr><td>пропан</td><td>−42</td><td>газ</td><td>легко сжижается под давлением</td></tr>
+<tr><td>бутан</td><td>−0,5</td><td>газ</td><td>наполнитель зажигалок</td></tr>
+<tr><td>пентан</td><td>+36</td><td>жидкость</td><td>начало бензиновой фракции</td></tr>
+<tr><td>гексан</td><td>+68</td><td>жидкость</td><td>растворитель масел</td></tr>
+<tr><td>гептан</td><td>+98</td><td>жидкость</td><td>эталон нуля октановой шкалы</td></tr>
+<tr><td>октан</td><td>+125,7</td><td>жидкость</td><td>основа автомобильных бензинов</td></tr>
+<tr><td>нонан</td><td>+150,8</td><td>жидкость</td><td>компонент керосиновых фракций</td></tr>
+</table></div>
+<p>Закономерность: температуры кипения растут с длиной цепи (растут силы Ван-дер-Ваальса), но у разветвлённых изомеров они ниже, чем у прямых. Все алканы легче воды, в воде практически не растворяются, но хорошо растворяют жиры и сами растворяются в органических растворителях.</p>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="hall5">
+<div class="cat">Зал 5 · реакции</div>
+<h2>Зал 5. Химические свойства</h2>
+<p>Алканы — рекордсмены по химической инертности: прочные одинарные связи C–C и C–H, неполярность молекул. Основные реакции идут по радикальному механизму или с разрывом цепи.</p>
+<h3>Реакции замещения</h3>
+<div class="formula">CH<sub>4</sub> + Cl<sub>2</sub> <span style="color:var(--muted)">—hv→</span> CH<sub>3</sub>Cl + HCl</div>
+<p class="muted">Рис. 2. Галогенирование на свету: замещение идёт по цепному радикальному механизму, водород последовательно заменяется на хлор вплоть до четырёххлористого углерода.</p>
+<div class="formula">C<sub>6</sub>H<sub>14</sub> + HNO<sub>3</sub> <span style="color:var(--muted)">—t, p→</span> C<sub>6</sub>H<sub>11</sub>NO<sub>2</sub> + H<sub>2</sub>O</div>
+<p class="muted">Рис. 3. Нитрование по Коновалову: реакция открыта М. И. Коноваловым в 1888 году, идёт при разбавленной кислоте и повышенном давлении.</p>
+<h3>Реакции разложения</h3>
+<div class="formula">CH<sub>4</sub> <span style="color:var(--muted)">—t&gt;1000 °C→</span> C + 2H<sub>2</sub></div>
+<div class="formula">C<sub>8</sub>H<sub>18</sub> <span style="color:var(--muted)">—крекинг→</span> C<sub>4</sub>H<sub>10</sub> + C<sub>4</sub>H<sub>8</sub></div>
+<h3>Реакции окисления</h3>
+<div class="formula">CH<sub>4</sub> + 2O<sub>2</sub> <span style="color:var(--muted)">—t→</span> CO<sub>2</sub> + 2H<sub>2</sub>O</div>
+<div class="formula">2CH<sub>4</sub> + O<sub>2</sub> <span style="color:var(--muted)">—t, кат→</span> 2CH<sub>3</sub>OH</div>
+<p>Изомеризация (алканы → разветвлённые изомеры, катализаторы AlCl<sub>3</sub>) важна для нефтепереработки: так получают высокооктановые компоненты бензина.</p>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="hall6">
+<div class="cat">Зал 6 · синтез</div>
+<h2>Зал 6. Получение</h2>
+<h3>Промышленные способы</h3>
+<ul>
+<li><b>Перегонка нефти</b> — алканы уже содержатся в нефти и разделяются по фракциям: газовые, бензиновая (C<sub>5</sub>–C<sub>10</sub>), керосиновая (C<sub>9</sub>–C<sub>16</sub>), газойлевая.</li>
+<li><b>Крекинг</b> — расщепление длинных цепей на более короткие; термический и каталитический.</li>
+<li><b>Гидрирование углей</b> — превращение твёрдого топлива в жидкие углеводороды под давлением водорода.</li>
+<li><b>Синтез из СО и Н<sub>2</sub></b> (синтез-газ) — метод Фишера–Тропша.</li>
+</ul>
+<h3>Лабораторные способы</h3>
+<div class="formula">Al<sub>4</sub>C<sub>3</sub> + 12H<sub>2</sub>O → 4Al(OH)<sub>3</sub> + 3CH<sub>4</sub>↑</div>
+<div class="formula">CH<sub>3</sub>COONa + NaOH <span style="color:var(--muted)">—t→</span> CH<sub>4</sub>↑ + Na<sub>2</sub>CO<sub>3</sub></div>
+<div class="formula">2CH<sub>3</sub>Cl + 2Na <span style="color:var(--muted)">—реакция Вюрца→</span> C<sub>2</sub>H<sub>6</sub> + 2NaCl</div>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="hall7">
+<div class="cat">Зал 7 · главное</div>
+<h2>Зал 7. Применение</h2>
+<p>Центральный зал экспозиции: здесь собраны «профессии» каждого члена ряда — от кухонной горелки до эталонных шкал топлива.</p>
+<div class="tbl"><table>
+<tr><th>Алкан</th><th>Применение</th><th>Пример из жизни</th></tr>
+<tr><td>метан</td><td>бытовое и автомобильное топливо (КПГ), сырьё для водорода, метанола, ацетилена, сажи</td><td>газовая плита, голубое пламя котла</td></tr>
+<tr><td>этан</td><td>пиролиз → этилен → полиэтилен, этанол</td><td>пакеты и плёнки из полиэтилена</td></tr>
+<tr><td>пропан</td><td>сжиженный газ для плит, отопления, автозаправок; пропилен; хладагент R-290</td><td>туристическая горелка, баллон на даче</td></tr>
+<tr><td>бутан</td><td>зажигалки, газовые баллоны, пропан-бутановая смесь; хладагент R-600a; изобутан для изооктана</td><td>зажигалка и современный холодильник</td></tr>
+<tr><td>пентан</td><td>компонент бензина, растворитель, вспениватель пенопластов (изопентан)</td><td>лёгкий лабораторный растворитель</td></tr>
+<tr><td>гексан</td><td>растворитель жиров и масел, экстракция растительных масел; компонент бензина</td><td>подсолнечное масло «без отжима»</td></tr>
+<tr><td>гептан</td><td>эталон нуля октановой шкалы, растворитель, стандарт хроматографии</td><td>нижняя отметка октанового числа</td></tr>
+<tr><td>октан</td><td>основа бензинов; изооктан — эталон 100 октановых единиц; растворитель</td><td>бензин АИ-95 на колонке</td></tr>
+<tr><td>нонан</td><td>компонент керосина и дизтоплива, растворитель, эталон цетановой шкалы (отрицательный)</td><td>керосин авиационных двигателей</td></tr>
+</table></div>
+<p>Общая закономерность: лёгкие алканы (C<sub>1</sub>–C<sub>4</sub>) — топливо и сырьё нефтехимии, средние (C<sub>5</sub>–C<sub>9</sub>) — основа бензинов, керосина и растворителей. Практически все в первую очередь идут на сжигание как топливо.</p>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="hall8">
+<div class="cat">Зал 8 · история</div>
+<h2>Зал 8. История ряда</h2>
+<p>Метан горел задолго до химии как науки: «вечные огни» на выходах газа и болотные «блуждающие огоньки» известны с античности. Систематическое изучение парафинов началось в XIX веке: Карл Шорлеммер, работая в Манчестере, установил первую точную формулу алканов и показал, что весь ряд связан общей формулой.</p>
+<p>Александр Бутлеров в 1860-е годы заложил теорию строения, без которой изомерия алканов осталась бы загадкой. Метод Вюрца (1855) дал первый инструмент удлинения цепи. В XX веке крекинг и риформинг превратили алканы в главный источник моторных топлив, а октановая шкала (н-гептан = 0, изооктан = 100) стала международным эталоном.</p>
+<div class="quote">«Нефть не топливо. Топить можно и ассигнациями».
+<span class="src">Д. И. Менделеев — о ценности нефти как химического сырья, а не просто топлива</span></div>
+<div class="dots">· · ·</div>
+</section>
+
+<div class="cat">Экспонаты описаны — проверьте себя!</div>
+<section id="hall9">
+<div class="cat">Зал 9 · лаборатория</div>
+<h2>Зал 9. План характеристики алкана</h2>
+<p>В любом настоящем музее у каждого экспоната есть паспорт. Здесь такой паспорт — это план характеристики: восемь пунктов, по которым можно описать любой алкан — от метана до нонана и дальше. Идите сверху вниз, как по маршрутному листу.</p>
+
+<div class="card">
+<h3>План характеристики</h3>
+<ol>
+  <li><b>Молекулярная формула.</b> Подставить число атомов углерода в общую формулу <b>C<sub>n</sub>H<sub>2n+2</sub></b> и найти молярную массу: M = 14n + 2 г/моль.</li>
+  <li><b>Строение.</b> Все атомы углерода в sp³-гибридизации, связи одинарные σ-типа, валентный угол близок к 109°28′; метан — тетраэдр.</li>
+  <li><b>Место в гомологическом ряду.</b> Назвать ближайших соседей — гомологи отличаются на группу CH<sub>2</sub>.</li>
+  <li><b>Изомерия.</b> Указать вид изомерии (углеродного скелета) и посчитать число изомеров; у первых трёх алканов изомеров нет.</li>
+  <li><b>Физические свойства.</b> Агрегатное состояние, температуры кипения и плавления, плотность, растворимость в воде (практически нерастворимы, легче воды).</li>
+  <li><b>Химические свойства.</b> Горение; замещение на свету (галогенирование); нитрование по Коновалову; крекинг; изомеризация (для C<sub>4</sub> и выше); дегидрирование.</li>
+  <li><b>Получение.</b> Промышленное (переработка нефти и газа) и лабораторное (гидролиз карбида алюминия для метана, сплавление ацетата натрия со щёлочью, реакция Вюрца).</li>
+  <li><b>Применение.</b> Топливо, растворитель, сырьё нефтехимии, эталоны октановой шкалы.</li>
+</ol>
+</div>
+
+<div class="sign"><div class="big">Образец разбора: метан CH<sub>4</sub></div>
+<div class="cap">Формула CH<sub>4</sub>, M = 16 г/моль · sp³, тетраэдр, 109°28′ · гомологи: нет старших и младших в пределах ряда до C<sub>2</sub>H<sub>6</sub> · изомеров нет · газ, T<sub>кип</sub> = −161 °C · горит до CO<sub>2</sub> и H<sub>2</sub>O, галогенируется на свету, нитруется разбавленной HNO<sub>3</sub> · получают из природного газа и гидролизом карбида алюминия · топливо и сырьё химии.</div></div>
+
+<div class="note"><b>Паспорт для тренировки.</b> Возьмите бутан: четыре атома углерода, M = 58 г/моль, два изомера — н-бутан и изобутан, газ с T<sub>кип</sub> = −0,5 °C, зажигалки и пропан-бутановая смесь. Заполните по плану остальные пункты сами — и экспонат готов к показу.</div>
+
+<div class="dots">· · ·</div>
+</section>
+
+<section id="test">
+<h2>Тест по экспозиции</h2>
+<p>Двенадцать вопросов по всем залам. Результат попадёт в таблицу рейтинга; на каждый вопрос можно ответить один раз — к экспонату, как в настоящем музее, не возвращаются.</p>
+<div id="testIntro">
+<h3>Проверьте свою память об алканах</h3>
+<p class="muted">Каждый верный ответ — один балл. В конце вы увидите результат и оценку, а имя попадёт в таблицу рейтинга.</p>
+<p>Ваше имя: <input type="text" id="playerName" placeholder="Например, Витя"></p>
+<button class="act" id="btnStart">Начать тест</button>
+</div>
+<div id="testBox" style="display:none">
+  <div class="qnum" id="qNum"></div>
+  <div class="qtext" id="qText"></div>
+  <div id="qOpts"></div>
+  <button class="act" id="btnNext" style="display:none">Дальше →</button>
+</div>
+<div id="testResult" style="display:none">
+  <h3>Результат</h3>
+  <p class="score-line" id="scoreLine"></p>
+  <p id="verdict" class="muted"></p>
+  <button class="act" id="btnAgain">Пройти ещё раз</button>
+  <button class="act ghost" id="btnToTable">Смотреть таблицу рейтинга</button>
+</div>
+<div id="testTable">
+<h3>Таблица рейтинга</h3>
+<div class="tbl"><table class="rate"><thead><tr><th>Место</th><th>Имя</th><th>Результат</th><th>Точность</th><th>Дата</th></tr></thead><tbody id="rateBody"></tbody></table></div>
+<p class="muted" id="rateEmpty">Результатов пока нет. Пройдите тест, и ваше имя появится в таблице.</p>
+<button class="act ghost" id="btnClear">Очистить таблицу</button>
+</div>
+</section>
+
+<div class="cat">Дополнительно</div>
+<section id="concl">
+<h2>Заключение</h2>
+<p>Алканы — предельные углеводороды с общей формулой C<sub>n</sub>H<sub>2n+2</sub> и одинарными σ-связями. Ключевые сведения сводятся к нескольким пунктам: ряд от CH<sub>4</sub> до C<sub>9</sub>H<sub>20</sub> и дальше построен по шагу CH<sub>2</sub>; изомерия углеродного скелета начинается с бутана; температуры кипения растут с длиной цепи и падают у разветвлённых изомеров; реакции идут в основном по радикальному механизму (замещение, крекинг, горение).</p>
+<p>Самым содержательным оказалось применение: один и тот же ряд «работает» и в зажигалке, и в холодильнике, и на бензоколонке, а н-гептан и изооктан задают саму шкалу качества бензина. Экспонаты галереи собраны отдельными карточками, поэтому новые примеры можно добавлять в любой зал, не меняя остальное.</p>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="chrono">
+<div class="cat">Приложение 1</div>
+<h2>Хронология: ключевые вехи алканов</h2>
+<div class="tbl"><table>
+<tr><th>Годы</th><th>Событие</th></tr>
+<tr><td>Античность</td><td>«Вечные огни» на выходах природного газа и болотные огоньки — метан известен до химии как науки.</td></tr>
+<tr><td>1776</td><td>Алессандро Вольта собирает болотный газ и изучает его горение — первое исследование метана.</td></tr>
+<tr><td>1855</td><td>Реакция Вюрца: первый способ удлинения углеродной цепи из галогенопроизводных.</td></tr>
+<tr><td>1860-е</td><td>К. Шорлеммер устанавливает точные формулы парафинов; А. М. Бутлеров создаёт теорию строения.</td></tr>
+<tr><td>1888</td><td>М. И. Коновалов открывает нитрование алканов разбавленной азотной кислотой.</td></tr>
+<tr><td>1913</td><td>Начало промышленного термического крекинга нефти.</td></tr>
+<tr><td>1927</td><td>Принятие октановой шкалы: н-гептан = 0, изооктан = 100.</td></tr>
+<tr><td>XXI в.</td><td>Алканы — база нефтехимии; перспективы: метан как компонент водородной энергетики и ракетного топлива.</td></tr>
+</table></div>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="gallery">
+<div class="cat">Приложение 2</div>
+<h2>Галерея. Экспонаты ряда</h2>
+<p>Карточки-экспонаты сгруппированы по темам залов; каждую можно вынести на доску или в презентацию как отдельный слайд.</p>
+<div class="gal">
+<div class="card"><div class="lab">Экспонат 1 · Зал 1</div><div class="ex">Метан: CH<sub>4</sub> — тетраэдр, углы 109°28′</div><div class="note">Стартовый экспонат: простейшая модель sp³-гибридизации.</div></div>
+<div class="card"><div class="lab">Экспонат 2 · Зал 2</div><div class="ex">CH<sub>4</sub> → C<sub>2</sub>H<sub>6</sub> → … → C<sub>9</sub>H<sub>20</sub></div><div class="note">Плакат ряда: каждый шаг — плюс одна группа CH<sub>2</sub>.</div></div>
+<div class="card"><div class="lab">Экспонат 3 · Зал 3</div><div class="ex">н-бутан ↔ изобутан</div><div class="note">Минимальная пара изомеров: разветвление начинается с четырёх атомов углерода.</div></div>
+<div class="card"><div class="lab">Экспонат 4 · Зал 5</div><div class="ex">CH<sub>4</sub> + Cl<sub>2</sub> —hv→ CH<sub>3</sub>Cl + HCl</div><div class="note">Витрина радикального замещения: свет, а не тепло, запускает цепную реакцию.</div></div>
+<div class="card"><div class="lab">Экспонат 5 · Зал 7</div><div class="ex">зажигалка → плита → холодильник → бензоколонка</div><div class="note">Бытовой маршрут алканов: C<sub>4</sub>, C<sub>1</sub>, C<sub>4</sub> (R-600a), C<sub>5</sub>–C<sub>9</sub>.</div></div>
+<div class="card"><div class="lab">Экспонат 6 · Зал 8</div><div class="ex">н-гептан = 0 · изооктан = 100</div><div class="note">Документированный эталон: пара, задающая октановую шкалу топлив.</div></div>
+</div>
+<div class="dots">· · ·</div>
+</section>
+
+<section id="lit">
+<div class="cat">Приложение 3</div>
+<h2>Список литературы и источников</h2>
+<ol style="margin-left:22px">
+<li>Учебник химии для 10 класса (О. С. Габриелян и др.) — раздел «Предельные углеводороды».</li>
+<li>Глинка Н. Л. «Общая химия» — общие сведения об углеводородах.</li>
+<li>Бутлеров А. М. «О химическом строении вещества» (1861) — теория строения органических соединений.</li>
+<li>Шорлеммер К. «Происхождение и разработка номенклатуры и классификации органических соединений» — история парафинов.</li>
+<li>Коновалов М. И. — классические работы о нитровании алканов (1888).</li>
+<li>Менделеев Д. И. «Проблемы развития нефтяной промышленности» — нефть как сырьё.</li>
+<li>Справочник «Химия» под ред. Н. Е. Акулова — физические свойства алканов.</li>
+<li>ГОСТ Р 51105-97 «Топлива для двигателей внутреннего сгорания. Неэтилированный бензин» — октановая шкала.</li>
+</ol>
+<!-- END MAIN SECTION -->
+</div>
+
+<!-- FOOTER SECTION -->
+<footer>Проект «Музей алканов» · экспозиция из восьми залов · 2026</footer>
+<!-- END FOOTER SECTION -->
+
+<!-- MODAL -->
+<div id="modal"><div id="modalBox">
+<p>Очистить таблицу рейтинга? Это действие нельзя отменить.</p>
+<button class="act" id="btnYes">Да, очистить</button>
+<button class="act ghost" id="btnNo">Отмена</button>
+</div></div>
+
+<script>
+var Q = [
+ ["Какое соединение открывает гомологический ряд алканов?","CH<sub>4</sub>","C<sub>2</sub>H<sub>6</sub>","C<sub>3</sub>H<sub>8</sub>","CH<sub>4</sub>"],
+ ["Общая формула алканов:","C<sub>n</sub>H<sub>2n+2</sub>","C<sub>n</sub>H<sub>2n</sub>","C<sub>n</sub>H<sub>2n−2</sub>","C<sub>n</sub>H<sub>2n+2</sub>"],
+ ["Сколько атомов водорода в молекуле нонана?","20","18","22","20"],
+ ["Первый алкан, являющийся жидкостью при обычных условиях:","пентан","бутан","гексан","пентан"],
+ ["С какого алкана начинается изомерия углеродного скелета?","с бутана","с пропана","с пентана","с бутана"],
+ ["Эталон нуля октановой шкалы:","н-гептан","н-октан","изооктан","н-гептан"],
+ ["Эталон ста октановых единиц:","изооктан","н-гептан","н-нонан","изооктан"],
+ ["Механизм реакции метана с хлором на свету:","цепной радикальный","ионный обмен","электрофильное присоединение","цепной радикальный"],
+ ["Растворитель для экстракции растительных масел:","гексан","метан","бутан","гексан"],
+ ["Хладагент R-600a — это:","изобутан","пропан","метан","изобутан"],
+ ["Реакция Al<sub>4</sub>C<sub>3</sub> с водой даёт:","метан","этан","ацетилен","метан"],
+ ["Условие реакции нитрования алканов (реакция Коновалова):","t и давление","свет","электролиз","t и давление"]
+];
+var qi=-1, pick=-1, score=0;
+function $(id){return document.getElementById(id)}
+function esc(s){return s}
+// навигация
+$('menuBtn').onclick=function(){$('nav').classList.add('open')};
+$('navClose').onclick=function(){$('nav').classList.remove('open')};
+$('nav').onclick=function(e){if(e.target.id==='nav'){$('nav').classList.remove('open')}};
+document.querySelectorAll('#navBox a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(){$('nav').classList.remove('open')});
+});
+$('navDown').onclick=function(e){e.preventDefault();$('nav').classList.remove('open');window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
+// тема
+function setTheme(dark){
+  document.body.classList.toggle('light',!dark);
+  
+  $('navTheme').textContent=(dark?'🌙':'☀️')+(dark?' Тёмная витрина':' Светлая витрина');
+  try{localStorage.setItem('alkanesTheme',dark?'dark':'light')}catch(e){}
+}
+var dark0=true; try{dark0=localStorage.getItem('alkanesTheme')!=='light'}catch(e){}
+setTheme(dark0);
+$('themeFab').onclick=function(){setTheme(document.body.classList.contains('light'))};
+$('navTheme').onclick=function(e){e.preventDefault();setTheme(document.body.classList.contains('light'))};
+// скролл
+$('navUp').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+
+// тест
+function shuffleOpts(i){ // детерминированное перемешивание: у каждого вопроса свой порядок
+  var opts=Q[i].slice(0,4);
+  var seed=(i*97+13)%101;
+  for(var k=opts.length-1;k>0;k--){
+    seed=(seed*31+k*7)%1024;
+    var j=seed%(k+1);
+    var t=opts[k];opts[k]=opts[j];opts[j]=t;
+  }
+  return opts;
+}
+function startTest(){
+  var n=$('playerName').value.trim();
+  if(!n){$('playerName').style.borderColor='var(--gold)';$('playerName').focus();return}
+  qi=-1;score=0;
+  $('testIntro').style.display='none';
+  $('testResult').style.display='none';
+  $('testBox').style.display='block';
+  nextQ();
+}
+function nextQ(){
+  qi++;pick=-1;
+  if(qi>=Q.length){finish();return}
+  $('qNum').textContent='Вопрос '+(qi+1)+' из '+Q.length;
+  $('qText').innerHTML=Q[qi][0];
+  var box=$('qOpts');box.innerHTML='';
+  shuffleOpts(qi).forEach(function(o,k){
+    var b=document.createElement('button');
+    b.className='opt';b.innerHTML=o;
+    b.onclick=function(){
+      pick=k;
+      box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('pick')});
+      b.classList.add('pick');
+      $('btnNext').style.display='inline-block';
+    };
+    box.appendChild(b);
+  });
+  $('btnNext').style.display='none';
+}
+function finish(){
+  $('testBox').style.display='none';
+  $('testResult').style.display='block';
+  var pct=Math.round(score/Q.length*100);
+  $('scoreLine').textContent='Верно: '+score+' из '+Q.length+' ('+pct+'%)';
+  var v;
+  if(pct>=90)v='Отлично — экспозиция освоена полностью!';
+  else if(pct>=70)v='Хорошо — вернитесь к тем залам, где сомневались.';
+  else if(pct>=50)v='Удовлетворительно — экскурсию стоит пройти ещё раз.';
+  else v='Экскурсия не удалась: начните залы заново.';
+  $('verdict').textContent=v;
+  var name=$('playerName').value.trim();
+  var arr=[];
+  try{arr=JSON.parse(localStorage.getItem('alkanesRating')||'[]')}catch(e){arr=[]}
+  arr.push({name:name,score:score,total:Q.length,pct:pct,
+    date:new Date().toLocaleDateString('ru-RU')+' '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});
+  arr.sort(function(a,b){return b.score-a.score || a.name.localeCompare(b.name)});
+  try{localStorage.setItem('alkanesRating',JSON.stringify(arr))}catch(e){}
+  renderTable();
+}
+function renderTable(){
+  var arr=[];
+  try{arr=JSON.parse(localStorage.getItem('alkanesRating')||'[]')}catch(e){arr=[]}
+  var b=$('rateBody');b.innerHTML='';
+  $('rateEmpty').style.display=arr.length?'none':'block';
+  arr.forEach(function(r,i){
+    var tr=document.createElement('tr');
+    [String(i+1),r.name,r.score+' / '+r.total,r.pct+'%',r.date].forEach(function(c){
+      var td=document.createElement('td');td.textContent=c;tr.appendChild(td);
+    });
+    b.appendChild(tr);
+  });
+}
+$('btnStart').onclick=startTest;
+$('btnNext').onclick=function(){
+  if(shuffleOpts(qi)[pick]===Q[qi][4]){score++}
+  nextQ();
+};
+$('btnAgain').onclick=function(){
+  $('testResult').style.display='none';
+  $('testIntro').style.display='block';
+};
+$('btnToTable').onclick=function(){
+  $('testResult').style.display='none';
+  $('testIntro').style.display='block';
+  document.getElementById('testTable').scrollIntoView({behavior:'smooth'});
+};
+$('btnClear').onclick=function(){$('modal').classList.add('open')};
+$('btnNo').onclick=function(){$('modal').classList.remove('open')};
+$('btnYes').onclick=function(){
+  try{localStorage.removeItem('alkanesRating')}catch(e){}
+  renderTable();$('modal').classList.remove('open');
+};
+renderTable();
+
+// Автоскрытие плавающих кнопок при прокрутке вниз (как в музее грамматики)
+(function(){
+  var fab=document.getElementById('themeFab'), ar=document.querySelector('.arrows');
+  var lastY=window.scrollY;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY, hide=y>lastY&&y>300;
+    if(Math.abs(y-lastY)>2)lastY=y;
+    [fab,ar].forEach(function(el){
+      if(!el)return;
+      el.style.transition='opacity .25s ease';
+      el.style.opacity=hide?'0':'';
+      el.style.pointerEvents=hide?'none':'';
+    });
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
