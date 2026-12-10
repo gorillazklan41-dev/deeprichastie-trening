@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Причастие — виртуальный музей грамматики</title>
+<style>
+:root{
+  --bg:#f3ead9; --panel:#faf3e4; --panel2:#f0e5cd;
+  --ink:#4a3a20; --muted:#8a744e;
+  --gold:#a97b1f; --gold2:#8a6416;
+  --line:rgba(122,90,30,.30);
+  --fab-bg:#f7efdd;
+  --row:rgba(122,90,30,.05);
+  --ok:#4e7d3a; --bad:#a84234;
+  --texture:rgba(60,40,10,.03);
+}
+html[data-theme="dark"]{
+  --bg:#171210; --panel:rgba(255,255,255,.04); --panel2:rgba(255,255,255,.07);
+  --ink:#d9c8a4; --muted:#9a8a6b;
+  --gold:#e2bd72; --gold2:#c9a24b;
+  --line:rgba(226,189,114,.24);
+  --fab-bg:#241d15;
+  --row:rgba(255,255,255,.035);
+  --ok:#8fbf77; --bad:#d97b6c;
+  --texture:rgba(255,255,255,.018);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:Georgia,"PT Serif","Times New Roman",serif;
+  background:
+    radial-gradient(1100px 550px at 18% -8%, rgba(226,189,114,.07), transparent 60%),
+    repeating-linear-gradient(45deg, transparent 0 7px, var(--texture) 7px 8px),
+    var(--bg);
+  transition:background .4s,color .4s;
+  min-height:100vh;
+}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;
+  background:linear-gradient(90deg,var(--gold2),var(--gold))}
+main{max-width:840px;margin:0 auto;padding:0 22px 70px}
+section{padding-top:8px}
+p{line-height:1.75;margin:.9rem 0}
+.kicker{color:var(--gold2);text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;margin:2.6rem 0 .2rem}
+h2{color:var(--gold);font-weight:600;font-size:2rem;margin:.3rem 0 1rem;line-height:1.25}
+h3{color:var(--gold);font-weight:600;font-size:1.25rem;margin:1.6rem 0 .6rem}
+em{font-style:italic}
+b{color:var(--gold)}
+.divider{text-align:center;color:var(--gold);letter-spacing:1.1em;margin:3.2rem 0;font-size:1.1rem;user-select:none}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:1.2rem 1.4rem;margin:1.2rem 0}
+.quote{border-left:3px solid var(--gold);background:var(--panel);padding:1.1rem 1.3rem;margin:1.4rem 0;border-radius:0 8px 8px 0}
+.quote p{font-style:italic;font-size:1.12rem;margin:0 0 .5rem}
+.quote .src{font-style:normal;color:var(--muted);font-size:.92rem;margin:0}
+.tblwrap{overflow-x:auto;margin:1.4rem 0}
+.tbl{width:100%;border-collapse:collapse;font-size:1rem;min-width:520px}
+.tbl th{text-align:left;padding:.85rem .9rem;border:1px solid var(--line);color:var(--gold);
+  text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:600;background:var(--panel2)}
+.tbl td{padding:.85rem .9rem;border:1px solid var(--line);vertical-align:top;line-height:1.6}
+.tbl tbody tr:nth-child(odd) td{background:var(--row)}
+.diagram{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin:1.8rem 0}
+.node{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.9rem 1.2rem;text-align:center;min-width:160px}
+.node .lbl{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+.node .val{color:var(--gold);font-size:1.08rem}
+.op{font-size:1.7rem;color:var(--gold)}
+.figcap{color:var(--muted);font-size:.92rem;text-align:center;margin:.5rem 0 1.8rem;font-style:italic}
+.plan{margin:1rem 0 1rem 1.2rem;line-height:1.8}
+.chrono{border-left:2px solid var(--gold2);padding:.15rem 0 .15rem 1.2rem;margin:1.2rem 0}
+.chrono .yr{color:var(--gold);font-weight:600;margin:.2rem 0}
+.exp-card{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:1.1rem 1.3rem;margin:1rem 0}
+.exp-card .tag{color:var(--gold2);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;margin-bottom:.4rem}
+.exp-card .body{color:var(--gold);font-size:1.1rem}
+ol.lit{margin:.8rem 0;padding-left:1.4rem;line-height:1.8}
+ul.tasks{margin:.6rem 0;padding-left:1.3rem;line-height:1.8}
+.fill{display:inline-block;min-width:190px;border-bottom:1px solid var(--line);height:1em}
+.hero{text-align:center;padding:4.2rem 22px 2.4rem;max-width:900px;margin:0 auto}
+.hero .kicker{margin-top:0}
+.hero h1{color:var(--gold);font-size:4rem;margin:.4rem 0;letter-spacing:.02em;font-weight:600}
+.hero .subtitle{font-size:1.25rem;margin:.4rem auto;max-width:640px}
+.hero .tags{color:var(--muted);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem}
+.titlecard{border:1px solid var(--line);background:var(--panel);border-radius:10px;
+  display:inline-block;padding:1.2rem 2.2rem;margin-top:1.6rem;text-align:center;min-width:300px}
+.titlecard p{margin:.45rem 0}
+.titlecard .name{color:var(--gold);letter-spacing:.06em}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:1.6rem 20px 2.2rem;font-size:.92rem}
+.fab{position:fixed;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold2);
+  background:var(--fab-bg);color:var(--gold);font-size:1.25rem;cursor:pointer;z-index:70;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.30)}
+#navToggle{top:18px;right:18px}
+#themeFab{bottom:22px;left:18px}
+#upBtn{bottom:22px;right:18px}
+#downBtn{bottom:86px;right:18px}
+.fab{transition:opacity .45s,transform .45s}
+.fab.dim{opacity:0;pointer-events:none;transform:scale(.85)}
+#sideNav{position:fixed;top:0;right:0;height:100%;width:300px;max-width:86vw;z-index:95;
+  background:var(--bg2,#0f0c0a);background:var(--panel);backdrop-filter:blur(6px);
+  border-left:1px solid var(--line);padding:1.4rem 1.5rem 2rem;overflow-y:auto;
+  transform:translateX(105%);transition:transform .35s ease}
+#sideNav.open{transform:translateX(0)}
+#sideNav h4{color:var(--gold2);text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;margin:1.4rem 0 .5rem}
+#sideNav h4:first-of-type{margin-top:2.6rem}
+#sideNav a,#sideNav button.navlink{display:block;color:var(--ink);text-decoration:none;
+  padding:.42rem .5rem;border-radius:6px;font-size:.98rem;background:none;border:none;
+  font-family:inherit;cursor:pointer;text-align:left;width:100%}
+#sideNav a:hover,#sideNav button.navlink:hover{background:var(--panel2);color:var(--gold)}
+#sideNav a.active{color:var(--gold);font-weight:600}
+#navClose{position:absolute;top:14px;right:14px;background:none;border:1px solid var(--line);
+  color:var(--gold);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+#navOverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:85}
+#navOverlay.show{opacity:1;pointer-events:auto}
+.btn{padding:.65rem 1.4rem;border:1px solid var(--gold2);background:var(--panel2);color:var(--gold);
+  border-radius:8px;cursor:pointer;font-family:inherit;font-size:1rem;margin:.3rem .4rem .3rem 0}
+.btn:hover{background:var(--panel);border-color:var(--gold)}
+input#playerName{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+  border-radius:6px;padding:.5rem .7rem;font-family:inherit;font-size:1rem;width:180px}
+.qprogress{height:6px;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:.8rem 0 1.2rem}
+#qbar{height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .3s}
+.opt{display:block;width:100%;text-align:left;padding:.8rem 1rem;margin:.55rem 0;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;
+  cursor:pointer;font-family:inherit;font-size:1rem;line-height:1.5}
+.opt:hover{border-color:var(--gold)}
+.opt.correct{border-color:var(--ok);background:rgba(127,176,105,.14);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:rgba(194,91,78,.14);color:var(--bad)}
+.opt:disabled{cursor:default}
+.qmeta{color:var(--muted);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+#modalWrap{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#modalWrap.show{display:flex}
+.modal-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.6rem 1.8rem;max-width:360px;margin:20px}
+.modal-card p{margin-top:0}
+@media(max-width:620px){
+  .hero h1{font-size:2.7rem}
+  h2{font-size:1.55rem}
+  .hero .subtitle{font-size:1.08rem}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button class="fab" id="navToggle" aria-label="Меню">☰</button>
+<button class="fab" id="themeFab" aria-label="Сменить витрину">🌙</button>
+<button class="fab" id="upBtn" aria-label="Наверх">▲</button>
+<button class="fab" id="downBtn" aria-label="Вниз">▼</button>
+
+<div id="navOverlay"></div>
+<nav id="sideNav">
+  <button id="navClose" aria-label="Закрыть">✕</button>
+  <h4>Экспозиция</h4>
+  <a href="#intro">Введение</a>
+  <a href="#hall1">Зал 1 · Что такое причастие</a>
+  <a href="#hall2">Зал 2 · Образование причастий</a>
+  <a href="#hall3">Зал 3 · Морфологические признаки</a>
+  <a href="#hall4">Зал 4 · Полные и краткие формы</a>
+  <a href="#hall5">Зал 5 · Н и НН</a>
+  <a href="#hall6">Зал 6 · НЕ с причастиями</a>
+  <a href="#hall7">Зал 7 · Причастие и деепричастие</a>
+  <a href="#hall8">Зал 8 · История причастия</a>
+  <a href="#test">Тест и рейтинг</a>
+  <h4>Дополнительно</h4>
+  <a href="#conclusion">Заключение</a>
+  <a href="#chronology">Хронология</a>
+  <a href="#gallery">Галерея</a>
+  <a href="#literature">Литература</a>
+  <a href="#" id="toBottom">↓ Вниз по залам</a>
+  <h4>Оформление</h4>
+  <button class="navlink" id="themeToggle">🌙 Тёмная витрина</button>
+</nav>
+
+<header class="hero">
+  <p class="kicker">Проект по русскому языку · виртуальная экспозиция</p>
+  <h1>Причастие</h1>
+  <p class="subtitle">особая форма глагола: признаки предмета по действию, суффиксы и история</p>
+  <p class="tags">образование · орфография · история</p>
+  <div class="titlecard">
+    <p class="name">Проект «Музей причастия»</p>
+    <p>2026</p>
+    <p>Выполнил: <span class="fill"></span></p>
+    <p>Руководитель: <span class="fill"></span></p>
+  </div>
+</header>
+
+<main>
+
+<section id="intro">
+  <p class="kicker">Экспозиция</p>
+  <h2>Введение</h2>
+  <p>В работе разобрана особая форма глагола — причастие: что она обозначает, как образуется, какие признаки глагола и прилагательного в себе соединяет, как пишется и как сложилась исторически. Материал собран в виртуальный музей: восемь залов, тест, хронология и галерея экспонатов.</p>
+  <h3>Цель проекта</h3>
+  <p>Разобраться, что такое причастие, как оно образуется от глаголов разных видов и спряжений, когда пишется Н и НН, и оформить материал как путеводитель по теме.</p>
+  <h3>Задачи</h3>
+  <ul class="tasks">
+    <li>дать определение причастия и отличить его от деепричастия и отглагольного прилагательного;</li>
+    <li>систематизировать способы образования: действительные и страдательные, время, спряжение, суффиксы;</li>
+    <li>собрать правила правописания: полные и краткие формы, Н и НН, слитное и раздельное НЕ;</li>
+    <li>разобрать типичные ошибки и приёмы самопроверки;</li>
+    <li>проследить историю причастия: от кратких форм древнерусского языка до современной нормы.</li>
+  </ul>
+  <h3>Материалы и методы</h3>
+  <p>Источники — школьный учебник русского языка (7 класс), справочник Д. Э. Розенталя, работы В. В. Виноградова и А. А. Потебни, портал «Грамота.ру» и статьи историков языка. Примеры двух видов: учебные и авторские, а также документированные цитаты Ломоносова и Розенталя. Цитаты помечены отдельно; Ломоносов приведён в современной орфографии.</p>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="hall1">
+  <p class="kicker">Зал 1 · определение</p>
+  <h2>Зал 1. Что такое причастие</h2>
+  <p>Причастие — особая форма глагола, которая обозначает признак предмета по действию и отвечает на вопросы: <em>какой? какая? какое? какие?</em></p>
+  <p>Оно соединяет признаки двух частей речи. От глагола причастию достаются вид, время и способность управлять зависимыми словами; от прилагательного — род, число, падеж и роль определения в предложении.</p>
+  <div class="diagram">
+    <div class="node"><div class="lbl">Глагол: действие</div><div class="val">читать, прочитанный</div></div>
+    <div class="op">+</div>
+    <div class="node"><div class="lbl">Прилагательное: признак</div><div class="val">красный, читающий</div></div>
+    <div class="op">=</div>
+    <div class="node"><div class="lbl">Причастие</div><div class="val">читающий, прочитанный</div></div>
+  </div>
+  <p class="figcap">Рис. 1. Причастие — «гибрид» глагола и прилагательного: действие, согласованное с предметом.</p>
+  <p>В словосочетании «читающий мальчик» причастие указывает на признак предмета, возникший из его действия: мальчик такой, который читает. Проверка проста: подставляем «который» — «мальчик, который читает». Смысл сохранён — перед нами причастие.</p>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="hall2">
+  <p class="kicker">Зал 2 · морфемика и спряжение</p>
+  <h2>Зал 2. Образование причастий</h2>
+  <p>Причастия образуются от глаголов с помощью суффиксов. Набор суффикса зависит от трёх вещей: действительное или страдательное, время (настоящее или прошедшее) и спряжение глагола.</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Разряд и время</th><th>Спряжение / основа</th><th>Суффиксы</th><th>Примеры</th></tr></thead>
+    <tbody>
+      <tr><td>Действительные, наст. время</td><td>I спряжение</td><td>-ущ- / -ющ-</td><td>читать → читающий, рисовать → рисующий</td></tr>
+      <tr><td>Действительные, наст. время</td><td>II спряжение</td><td>-ащ- / -ящ-</td><td>дышать → дышащий, строить → строящий</td></tr>
+      <tr><td>Действительные, прош. время</td><td>основа прош. вр.</td><td>-вш- / -ш-</td><td>читать → читавший, нести → нёсший</td></tr>
+      <tr><td>Страдательные, наст. время</td><td>I спряжение</td><td>-ем- / -ом-</td><td>читать → читаемый, вести → ведомый</td></tr>
+      <tr><td>Страдательные, наст. время</td><td>II спряжение</td><td>-им-</td><td>любить → любимый, видеть → видимый</td></tr>
+      <tr><td>Страдательные, прош. время</td><td>основа прош. вр.</td><td>-нн- / -енн- / -т-</td><td>прочитать → прочитанный, принести → принесённый, мыть → мытый</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Подводные камни</h3>
+  <ul class="tasks">
+    <li>Глаголы I спряжения дают суффиксы -ущ-/-ющ- и -ем-/-ом-, II спряжения — -ащ-/-ящ- и -им-. Перепутать легко: пишем <em>клеящий</em>, правильно — <em>клеящий</em>? Нет: «клеить» — II спряжение, и верно «клеящий»; а вот «колющий» — от «колоть», I спряжения.</li>
+    <li>От глаголов «беречь», «печь», «стеречь» действительные причастия прошедшего времени образуются с усечением: бережёт → бёрегший (разг.) — литературная норма здесь неустойчива, принято обходить.</li>
+    <li>Страдательные причастия образуются только от переходных глаголов: «улыбаться» страдательного причастия не имеет.</li>
+    <li>Формы на -щий от прошедшего времени («живший» vs «жил + щий») — тени старой системы, об этом в зале 8.</li>
+  </ul>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="hall3">
+  <p class="kicker">Зал 3 · признаки</p>
+  <h2>Зал 3. Морфологические признаки</h2>
+  <p>У причастия два набора признаков: глагольный и прилагательный — именно поэтому его и называют «гибридной» формой.</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Признак</th><th>Группа</th><th>Комментарий</th></tr></thead>
+    <tbody>
+      <tr><td>Вид (несов./сов.)</td><td>глагольный</td><td><em>читающий</em> — что делающий? <em>прочитавший</em> — что сделавший?</td></tr>
+      <tr><td>Время (наст./прош.)</td><td>глагольный</td><td>у причастия нет будущего времени</td></tr>
+      <tr><td>Возвратность</td><td>глагольный</td><td>умывающийся, научившийся</td></tr>
+      <tr><td>Переходность</td><td>глагольный</td><td>унаследована от глагола; важна для страдательных форм</td></tr>
+      <tr><td>Род, число, падеж</td><td>прилагательный</td><td>согласуется с существительным: читающая, читающего…</td></tr>
+      <tr><td>Роль в предложении</td><td>прилагательный</td><td>определение; краткая форма — сказуемое</td></tr>
+    </tbody>
+  </table></div>
+  <h3>План морфологического разбора</h3>
+  <div class="plan">
+    <p><b>I.</b> Часть речи. Общее значение (признак предмета по действию).</p>
+    <p><b>II.</b> Морфологические признаки: вид; возвратность; переходность; неизменяемость.</p>
+    <p><b>III.</b> Синтаксическая роль: обстоятельство.</p>
+  </div>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="hall4">
+  <p class="kicker">Зал 4 · формы</p>
+  <h2>Зал 4. Полные и краткие формы</h2>
+  <p>Полные причастия изменяются как прилагательные и в предложении чаще всего бывают определением. Краткие формы образуются, как правило, от страдательных причастий (действительные краткие ушли из языка) и выполняют роль сказуемого.</p>
+  <div class="diagram">
+    <div class="node"><div class="lbl">Полная форма</div><div class="val">Задача решённая.</div><div class="lbl">определение</div></div>
+    <div class="op">→</div>
+    <div class="node"><div class="lbl">Краткая форма</div><div class="val">Задача решена.</div><div class="lbl">сказуемое</div></div>
+  </div>
+  <p class="figcap">Рис. 2. Полное причастие описывает постоянный признак, краткое — состояние в момент речи.</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Полная форма</th><th>Краткие формы</th><th>Сравнение</th></tr></thead>
+    <tbody>
+      <tr><td>прочитанная книга</td><td>книга прочитана, прочитаны, прочитано</td><td>«прочитанная книга» — какая?; «книга прочитана» — что о ней сообщается?</td></tr>
+      <tr><td>потерянный ключ</td><td>ключ потерян, потеряна, потеряно</td><td>краткая форма не склоняется</td></tr>
+    </tbody>
+  </table></div>
+  <p>Запятая между кратким причастием-сказуемым и подлежащим не ставится, тире — только по общим правилам тире между подлежащим и сказуемым. Краткие причастия никогда не пишутся с двумя Н: об этом — следующий зал.</p>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="hall5">
+  <p class="kicker">Зал 5 · орфография</p>
+  <h2>Зал 5. Н и НН в причастиях и прилагательных</h2>
+  <p>Правило читается по трём вопросам: есть ли приставка? есть ли зависимое слово? от какого глагола образовано слово?</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Ситуация</th><th>Пишем</th><th>Примеры</th></tr></thead>
+    <tbody>
+      <tr><td>Полное страдательное причастие с приставкой (кроме НЕ-)</td><td>НН</td><td>прочитанный, покрашенный, сделанный</td></tr>
+      <tr><td>Причастие с зависимым словом</td><td>НН</td><td>крашенный (кем?) краской пол</td></tr>
+      <tr><td>Образовано от глагола совершенного вида</td><td>НН</td><td>решённый, купленный, брошенный</td></tr>
+      <tr><td>Отглагольное прилагательное от глагола несов. вида, без приставки и зависимых слов</td><td>Н</td><td>крашеный пол, стираное бельё, кошеный луг</td></tr>
+      <tr><td>Краткая форма причастия</td><td>Н (всегда одна)</td><td>задача решена, поле засеяно</td></tr>
+      <tr><td>Краткое отглагольное прилагательное</td><td>как в полной форме</td><td>девочка воспитанна (воспитанная), но: дети воспитаны родителями (причастие)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Слова-исключения на НН нужно запомнить: стеклянный, оловянный, деревянный, невиданный, неслыханный, нежданный, негаданный, желанный, священный, медленный, чеканный (но: чеканый).</p>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="hall6">
+  <p class="kicker">Зал 6 · орфография</p>
+  <h2>Зал 6. НЕ с причастиями</h2>
+  <p>С полными причастиями НЕ пишется раздельно, если есть зависимое слово или противопоставление: <em>не прочитанная мной книга</em>, <em>не решённая, а списанная задача</em>.</p>
+  <p>Слитно НЕ пишется, когда зависимых слов нет и причастие можно заменить словом с близким значением: <em>непрочитанная книга = новая книга</em>; <em>непрошедшее испытание</em>.</p>
+  <p>С краткими причастиями НЕ пишется всегда раздельно: <em>задача не решена</em>.</p>
+  <p>Проверка: если у причастия есть зависимые слова — раздельно; если нет — смотрим на смысл и возможность замены синонимом.</p>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="hall7">
+  <p class="kicker">Зал 7 · различение</p>
+  <h2>Зал 7. Причастие и деепричастие: как не перепутать</h2>
+  <p>Оба слова образованы от глагола, и в этих парах чаще всего путаются. Различие — в функции.</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Параметр</th><th>Причастие</th><th>Деепричастие</th></tr></thead>
+    <tbody>
+      <tr><td>Вопрос</td><td>какой? какая? какое?</td><td>что делая? что сделав?</td></tr>
+      <tr><td>Значение</td><td>признак предмета по действию</td><td>добавочное действие</td></tr>
+      <tr><td>Изменяется?</td><td>да: по родам, числам, падежам (полная форма)</td><td>нет, неизменяемая форма</td></tr>
+      <tr><td>Роль в предложении</td><td>определение (краткая форма — сказуемое)</td><td>обстоятельство</td></tr>
+      <tr><td>Суффиксы</td><td>-ущ/-ющ, -ащ/-ящ, -вш, -ш, -ем/-им, -нн/-енн, -т + окончания</td><td>-а/-я, -в, -вши, -ши</td></tr>
+      <tr><td>Пример</td><td>читающий мальчик</td><td>читая, он делал пометки</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Причастие и отглагольное прилагательное</h3>
+  <p>Второй классический водораздел. Причастие называет действие, совершаемое или совершённое предметом; отглагольное прилагательное — постоянный признак, к действию уже не сводимый.</p>
+  <p>«Висячие серьги — висящие провода»: в первой паре — постоянный признак предмета, во второй — актуальное действие.</p>
+  <div class="quote">
+    <p>«Висячие серьги — висящие провода».</p>
+    <p class="src">Д. Э. Розенталь, «Справочник по правописанию и литературной правке» — пара-подсказка о различении</p>
+  </div>
+  <ul class="tasks">
+    <li>сушёные грибы (постоянный признак) — высушенные на солнце грибы (причастие: приставка + зависимое слово);</li>
+    <li>названый брат (прилагательное) — названный в честь деда (причастие);</li>
+    <li>приём: зависимое слово или приставка (кроме НЕ-) — почти всегда причастие, значит НН.</li>
+  </ul>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="hall8">
+  <p class="kicker">Зал 8 · история</p>
+  <h2>Зал 8. История причастия</h2>
+  <p>Причастие — старожил русской грамматики. В праславянскую эпоху у причастий были краткие и полные формы, и обе согласовывались с именем. Краткие действительные причастия («идя», «неся») постепенно утратили согласование и дали начало деепричастию; полные сохранили склонение — и продолжили жизнь причастий.</p>
+  <p>Краткие страдательные причастия («побежден», «сотворено») остались в языке до сих пор и превратились в живую систему кратких форм: решена, прочитано, сделаны.</p>
+  <div class="quote">
+    <p>«Сии глагольные имена служат к сокращению человеческого слова, вмещая в себе силу имени и глагола».</p>
+    <p class="src">М. В. Ломоносов — о причастиях, «Российская грамматика», 1755 (современная орфография)</p>
+  </div>
+  <p class="figcap">Рис. 3. Ломоносов видел в причастии «сжатую» конструкцию: одна форма заменяет целое придаточное — «который читает» = «читающий».</p>
+  <p>Сам термин «причастие» — буквальный перевод греческого метохе («соучастие») — закрепил Мелетий Смотрицкий в «Грамматике» 1619 года, по которой позже учился Ломоносов. Столь же буквальна судьба кратких действительных форм: они «соучаствовали» в образовании деепричастия — а само деепричастие, как показано в музее-соседе, оформилось к XVII–XVIII векам.</p>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="test">
+  <p class="kicker">Залы пройдены — проверьте себя!</p>
+  <h2>Тест по экспозиции</h2>
+  <p>Двенадцать вопросов по всей экспозиции. Результат попадёт в таблицу рейтинга; на каждый вопрос можно ответить один раз — к экспонату, как в настоящем музее, не возвращаются.</p>
+  <div class="panel">
+    <h3>Проверьте свою память о причастии</h3>
+    <p>Каждый верный ответ — один балл. В конце вы увидите свой результат и оценку, а имя попадёт в таблицу рейтинга.</p>
+    <div id="testIntro">
+      <p><label>Ваше имя: <input id="playerName" maxlength="24" value="Гость"></label></p>
+      <button class="btn" id="startBtn">Начать тест</button>
+    </div>
+    <div id="quiz" hidden>
+      <p class="qmeta" id="qCounter"></p>
+      <div class="qprogress"><div id="qbar"></div></div>
+      <p id="qText" style="font-size:1.15rem"></p>
+      <div id="qOpts"></div>
+      <button class="btn" id="nextBtn" hidden>Дальше →</button>
+    </div>
+    <div id="resultBox" hidden>
+      <h3>Результат</h3>
+      <p id="resultText"></p>
+      <button class="btn" id="againBtn">Пройти ещё раз</button>
+      <button class="btn" id="toRatingBtn">Смотреть таблицу рейтинга</button>
+    </div>
+  </div>
+  <div id="ratingWrap">
+    <h3>Таблица рейтинга</h3>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Место</th><th>Имя</th><th>Результат</th><th>Точность</th><th>Дата</th></tr></thead>
+      <tbody id="ratingBody"></tbody>
+    </table></div>
+    <p id="ratingEmpty">Результатов пока нет. Пройдите тест, и ваше имя появится в таблице.</p>
+    <button class="btn" id="clearBtn">Очистить таблицу</button>
+  </div>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="conclusion">
+  <p class="kicker">Дополнительно</p>
+  <h2>Заключение</h2>
+  <p>Причастие соединяет признаки глагола (вид, время, способность управлять зависимыми словами) и прилагательного (род, число, падеж, роль определения). Ключевые сведения о форме сводятся к нескольким пунктам: причастие называет признак предмета по действию; действительные образуются суффиксами -ущ/-ющ, -ащ/-ящ (наст. время) и -вш/-ш (прош. время), страдательные — -ем/-ом/-им (наст. время) и -нн/-енн/-т (прош. время); краткие формы есть у страдательных причастий и выступают сказуемым; НН пишется при приставке, зависимом слове или глаголе совершенного вида.</p>
+  <p>Самым содержательным разделом оказалось различение причастия и отглагольного прилагательного: пара Розенталя «висячие серьги — висящие провода» проверяется одним вопросом — называет ли слово актуальное действие.</p>
+  <p>Экспонаты галереи собраны отдельными карточками, поэтому новые примеры и цитаты можно добавлять в любой зал, не меняя остальное.</p>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="chronology">
+  <p class="kicker">Приложение 1</p>
+  <h2>Хронология: ключевые вехи причастия</h2>
+  <div class="chrono"><p class="yr">праславянская эпоха</p><p>У причастий есть краткая и полная формы; обе согласуются с именем по роду и числу.</p></div>
+  <div class="chrono"><p class="yr">IX–XI вв.</p><p>В древнерусских текстах причастия употребляются свободно; краткие действительные формы начинают терять согласование.</p></div>
+  <div class="chrono"><p class="yr">XI–XIV вв.</p><p>Из кратких действительных причастий складывается деепричастие; полные причастия сохраняют склонение.</p></div>
+  <div class="chrono"><p class="yr">1619</p><p>«Грамматика» Мелетия Смотрицкого: закреплён термин «причастие» (калька с греческого «соучастие»).</p></div>
+  <div class="chrono"><p class="yr">1755</p><p>«Российская грамматика» М. В. Ломоносова: причастие в системе глагольных форм; о причастии — «вмещая в себе силу имени и глагола».</p></div>
+  <div class="chrono"><p class="yr">XIX в.</p><p>Ф. Ф. Фортунатов и А. А. Потебня обсуждают статус причастия: часть речи или «глагольно-именное слово».</p></div>
+  <div class="chrono"><p class="yr">1956</p><p>«Правила русской орфографии и пунктуации»: закреплена современная норма написания Н и НН.</p></div>
+  <div class="chrono"><p class="yr">наши дни</p><p>Книжные страдательные формы на -омый/-имый остаются признаком официального стиля; зона активного размывания — граница «причастие / отглагольное прилагательное».</p></div>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="gallery">
+  <p class="kicker">Приложение 2</p>
+  <h2>Галерея. Экспонаты причастия</h2>
+  <p>Карточки-экспонаты сгруппированы по тем же темам, что и залы; каждую можно вынести на доску или в презентацию как отдельный слайд.</p>
+  <div class="exp-card"><p class="tag">Экспонат 1 · Зал 1</p><p class="body">Читающий мальчик — мальчик, который читает.</p><p>Стартовый пример: признак по действию и проверка через «который».</p></div>
+  <div class="exp-card"><p class="tag">Экспонат 2 · Зал 2</p><p class="body">читающий — дышащий — читавший — читаемый — видимый — прочитанный — несомый</p><p>Плакат суффиксов: три набора для действительных, три для страдательных.</p></div>
+  <div class="exp-card"><p class="tag">Экспонат 3 · Зал 4</p><p class="body">книга прочитана · поле засеяно · письма отправлены</p><p>Витрина кратких форм: только страдательные, роль сказуемого, одна Н.</p></div>
+  <div class="exp-card"><p class="tag">Экспонат 4 · Зал 5</p><p class="body">крашеный пол — крашенный маслом пол — покрашенный пол</p><p>Учебная тройка для правила Н и НН: прилагательное, причастие с зависимым словом, причастие с приставкой.</p></div>
+  <div class="exp-card"><p class="tag">Экспонат 5 · Зал 7</p><p class="body">Висячие серьги — висящие провода.</p><p>Документированная пара Д. Э. Розенталя: различение причастия и отглагольного прилагательного.</p></div>
+  <div class="exp-card"><p class="tag">Экспонат 6 · Зал 8</p><p class="body">Сии глагольные имена служат к сокращению человеческого слова, вмещая в себе силу имени и глагола.</p><p>Документированная цитата: М. В. Ломоносов, «Российская грамматика», 1755.</p></div>
+</section>
+
+<div class="divider">· · ·</div>
+
+<section id="literature">
+  <p class="kicker">Приложение 3</p>
+  <h2>Список литературы и источников</h2>
+  <ol class="lit">
+    <li>Розенталь Д. Э. «Справочник по правописанию и литературной правке» — разделы о причастии, Н и НН.</li>
+    <li>Виноградов В. В. «Русский язык: грамматическое учение о слове» — о статусе причастия в системе частей речи.</li>
+    <li>Учебник русского языка для 7 класса (Т. А. Ладыженская и др.) — раздел «Причастие».</li>
+    <li>Справочно-информационный портал «Грамота.ру» (разделы «Словари и справочники», «Ответы на вопросы») — правила и исключения.</li>
+    <li>М. В. Ломоносов. «Российская грамматика» (1755) — цитата о «силе имени и глагола».</li>
+    <li>М. Смотрицкий. «Грамматика» (1619) — закрепление термина «причастие».</li>
+    <li>Статьи по исторической грамматике русского языка (А. А. Потебня и др.) — о кратких и полных причастиях и происхождении деепричастия.</li>
+    <li>Валгина Н. С. «Синтаксис современного русского языка» — об оборотах с причастиями.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>Проект «Музей причастия» · экспозиция из восьми залов · 2026</footer>
+
+<div id="navOverlay"></div>
+
+<div id="modalWrap">
+  <div class="modal-card">
+    <p id="modalText">Очистить таблицу рейтинга? Это действие нельзя отменить.</p>
+    <button class="btn" id="modalOk">Да, очистить</button>
+    <button class="btn" id="modalCancel">Отмена</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var d=document;
+  function $(id){return d.getElementById(id);}
+
+  /* ---- progress bar ---- */
+  var progress=$('progress');
+  function onScroll(){
+    var h=d.documentElement, max=h.scrollHeight-h.clientHeight;
+    progress.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    $('upBtn').style.display=h.scrollTop>400?'flex':'none';
+    $('downBtn').style.display=h.scrollTop>h.scrollHeight-h.clientHeight-400?'none':'flex';
+  }
+  d.addEventListener('scroll',onScroll); onScroll();
+  $('upBtn').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  $('downBtn').addEventListener('click',function(){window.scrollTo({top:d.documentElement.scrollHeight,behavior:'smooth'});});
+  $('toBottom').addEventListener('click',function(e){e.preventDefault();closeNav();window.scrollTo({top:d.documentElement.scrollHeight,behavior:'smooth'});});
+
+  /* ---- side nav ---- */
+  var nav=$('sideNav'),ov=$('navOverlay');
+  function openNav(){nav.classList.add('open');ov.classList.add('show');}
+  function closeNav(){nav.classList.remove('open');ov.classList.remove('show');}
+  $('navToggle').addEventListener('click',openNav);
+  $('navClose').addEventListener('click',closeNav);
+  ov.addEventListener('click',closeNav);
+  d.querySelectorAll('#sideNav a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){closeNav();});
+  });
+
+  /* active link highlight */
+  var ids=['intro','hall1','hall2','hall3','hall4','hall5','hall6','hall7','hall8','test','conclusion','chronology','gallery','literature'];
+  var links={};
+  d.querySelectorAll('#sideNav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  function highlight(){
+    var cur='', y=window.scrollY+120;
+    ids.forEach(function(id){var el=$(id); if(el&&el.offsetTop<=y)cur=id;});
+    ids.forEach(function(id){if(links[id])links[id].classList.toggle('active',id===cur);});
+  }
+  d.addEventListener('scroll',highlight); highlight();
+
+  /* ---- авто-скрытие кнопок управления ---- */
+  var fabs=[$('navToggle'),$('downBtn'),$('upBtn'),$('themeFab')];
+  var idleTimer=null,lastY=window.scrollY;
+  function fabsShow(){fabs.forEach(function(b){if(b)b.classList.remove('dim');});}
+  function fabsHide(){
+    if(nav.classList.contains('open'))return;
+    fabs.forEach(function(b){if(b)b.classList.add('dim');});
+  }
+  function bump(){
+    fabsShow();
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(fabsHide,2500);
+  }
+  ['pointerdown','wheel','keydown'].forEach(function(ev){
+    d.addEventListener(ev,bump,{passive:true});
+  });
+  d.addEventListener('scroll',function(){
+    var y=d.documentElement.scrollTop;
+    if(y>lastY+8&&y>80&&!nav.classList.contains('open')){
+      fabsHide();clearTimeout(idleTimer);lastY=y;
+    }else if(y<lastY-8){
+      bump();lastY=y;
+    }else{lastY=y;}
+  });
+  $('navToggle').addEventListener('click',bump);
+  $('themeFab').addEventListener('click',bump);
+  var _closeNav=closeNav;
+  closeNav=function(){_closeNav();bump();};
+  bump();
+
+  /* ---- theme ---- */
+  function applyTheme(t){
+    d.documentElement.setAttribute('data-theme',t);
+    $('themeToggle').textContent = t==='dark' ? '☀️ Светлая витрина' : '🌙 Тёмная витрина';
+    $('themeFab').textContent = t==='dark' ? '☀️' : '🌙';
+    try{localStorage.setItem('prichastie_theme',t);}catch(e){}
+  }
+  var saved='light';
+  try{saved=localStorage.getItem('prichastie_theme')||'light';}catch(e){}
+  applyTheme(saved);
+  function flip(){applyTheme(d.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');}
+  $('themeToggle').addEventListener('click',function(){flip();closeNav();});
+  $('themeFab').addEventListener('click',flip);
+
+  /* ---- modal ---- */
+  var mw=$('modalWrap'),modalOk=null;
+  function showModal(text,onOk){
+    $('modalText').textContent=text; modalOk=onOk; mw.classList.add('show');
+  }
+  $('modalOk').addEventListener('click',function(){mw.classList.remove('show'); if(modalOk)modalOk();});
+  $('modalCancel').addEventListener('click',function(){mw.classList.remove('show');});
+  mw.addEventListener('click',function(e){if(e.target===mw)mw.classList.remove('show');});
+
+  /* ---- test ---- */
+  var QUESTIONS=[
+    {q:'Что такое причастие?',o:['Особая форма глагола, обозначающая признак предмета по действию','Особая форма глагола, обозначающая добавочное действие','Самостоятельная часть речи, называющая предмет','Служебная часть речи'],a:0},
+    {q:'Какие суффиксы у действительных причастий настоящего времени I спряжения?',o:['-ущ-/-ющ-','-ащ-/-ящ-','-вш-/-ш-','-ем-/-ом-'],a:0},
+    {q:'Какие суффиксы у страдательных причастий прошедшего времени?',o:['-нн-/-енн-/-т-','-ущ-/-ющ-','-а/-я','-вши/-ши'],a:0},
+    {q:'Причастие «клеящий» образовано от глагола…',o:['клеить — II спряжения','клеить — I спряжения','клеить — страдательного залога','клеить — причастие не образуется'],a:0},
+    {q:'Сколько Н пишется в полном страдательном причастии с приставкой?',o:['две (НН)','одна','ни одной','зависит от спряжения'],a:0},
+    {q:'Сколько Н пишется в краткой форме причастия?',o:['одна','две','ни одной','две, если есть зависимое слово'],a:0},
+    {q:'«Крашеный пол» — это…',o:['отглагольное прилагательное','страдательное причастие','деепричастие','краткое причастие'],a:0},
+    {q:'Как пишется НЕ с кратким причастием?',o:['всегда раздельно','всегда слитно','слитно, если нет зависимых слов','раздельно, только при противопоставлении'],a:0},
+    {q:'Каким членом предложения обычно бывает полное причастие?',o:['определением','обстоятельством','подлежащим','дополнением'],a:0},
+    {q:'Есть ли у причастия будущее время?',o:['нет','да, простое','да, составное','только у страдательных'],a:0},
+    {q:'Какая пара помогает различить причастие и отглагольное прилагательное по Розенталю?',o:['висячие серьги — висящие провода','читая книгу — читающий мальчик','стеклянный — деревянный','идущий человек — идя по улице'],a:0},
+    {q:'Кто закрепил термин «причастие»?',o:['Мелетий Смотрицкий в «Грамматике» 1619 года','М. В. Ломоносов в 1755 году','Ф. Ф. Фортунатов в XIX веке','В. В. Виноградов в XX веке'],a:0}
+  ];
+  function shuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+
+  var order=[],qi=0,score=0,answered=false,optsOrder=[];
+  var quiz=$('quiz'),intro=$('testIntro'),res=$('resultBox');
+
+  $('startBtn').addEventListener('click',function(){
+    order=shuffle(QUESTIONS.map(function(_,i){return i;}));
+    qi=0;score=0;
+    intro.hidden=true;res.hidden=true;quiz.hidden=false;
+    renderQ();
+  });
+  $('againBtn').addEventListener('click',function(){
+    res.hidden=true;intro.hidden=false;quiz.hidden=true;
+    $('startBtn').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('toRatingBtn').addEventListener('click',function(){
+    $('ratingWrap').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  function renderQ(){
+    answered=false;
+    var q=QUESTIONS[order[qi]];
+    $('qCounter').textContent='Вопрос '+(qi+1)+' из '+QUESTIONS.length;
+    $('qbar').style.width=(qi/QUESTIONS.length*100)+'%';
+    $('qText').textContent=q.q;
+    var box=$('qOpts');box.innerHTML='';
+    optsOrder=shuffle(q.o.map(function(_,i){return i;}));
+    optsOrder.forEach(function(oi){
+      var b=d.createElement('button');
+      b.className='opt';b.type='button';b.textContent=q.o[oi];
+      b.addEventListener('click',function(){answer(b,oi);});
+      box.appendChild(b);
+    });
+    $('nextBtn').hidden=true;
+    $('nextBtn').textContent=(qi===QUESTIONS.length-1)?'Показать результат':'Дальше →';
+  }
+  function answer(btn,oi){
+    if(answered)return; answered=true;
+    var q=QUESTIONS[order[qi]];
+    var opts=$('qOpts').querySelectorAll('.opt');
+    opts.forEach(function(b,i){b.disabled=true;});
+    if(oi===q.a){score++;btn.classList.add('correct');}
+    else{btn.classList.add('wrong');opts[q.a].classList.add('correct');}
+    $('qbar').style.width=((qi+1)/QUESTIONS.length*100)+'%';
+    $('nextBtn').hidden=false;
+  }
+  $('nextBtn').addEventListener('click',function(){
+    if(qi<QUESTIONS.length-1){qi++;renderQ();}
+    else finish();
+  });
+  function finish(){
+    quiz.hidden=true;
+    var pct=Math.round(score/QUESTIONS.length*100);
+    var mark=score>=11?'5':(score>=9?'4':(score>=7?'3':'2'));
+    $('resultText').textContent='Верных ответов: '+score+' из '+QUESTIONS.length+' ('+pct+'%). Оценка: '+mark+'.';
+    saveRating(mark);
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function saveRating(mark){
+    var name=($('playerName').value||'Гость').trim()||'Гость';
+    var list=[];
+    try{list=JSON.parse(localStorage.getItem('prichastie_rating')||'[]');}catch(e){list=[];}
+    list.push({name:name,score:score,total:QUESTIONS.length,mark:mark,
+      acc:Math.round(score/QUESTIONS.length*100)+'%',
+      date:new Date().toLocaleDateString('ru-RU')});
+    try{localStorage.setItem('prichastie_rating',JSON.stringify(list));}catch(e){}
+    renderRating();
+  }
+  function renderRating(){
+    var list=[];
+    try{list=JSON.parse(localStorage.getItem('prichastie_rating')||'[]');}catch(e){list=[];}
+    list.sort(function(a,b){return b.score-a.score;});
+    var tb=$('ratingBody');tb.innerHTML='';
+    $('ratingEmpty').style.display=list.length?'none':'block';
+    list.forEach(function(r,i){
+      var tr=d.createElement('tr');
+      [String(i+1),r.name,r.score+' из '+r.total+' (оценка '+r.mark+')',r.acc,r.date].forEach(function(v){
+        var td=d.createElement('td');td.textContent=v;tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+  $('clearBtn').addEventListener('click',function(){
+    showModal('Очистить таблицу рейтинга? Это действие нельзя отменить.',function(){
+      try{localStorage.removeItem('prichastie_rating');}catch(e){}
+      renderRating();
+    });
+  });
+  renderRating();
+})();
+</script>
+</body>
+</html>
