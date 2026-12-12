@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#141210">
+<meta name="description" content="Виртуальный тур по истории Томского аграрного колледжа: 1901–2026, залы экспозиции, личности, наука и практика, тест.">
+<title>Вводные слова и предложения — виртуальный музей</title>
+<style>
+:root{--bg:#141210;--gold:#c9a24b;--txt:#ecd9a8;--dim:#9a917f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--txt);font-family:'Georgia','Times New Roman',serif;line-height:1.65}
+#menuBtn{position:fixed;top:14px;right:14px;z-index:110;width:44px;height:44px;border-radius:50%;background:rgba(20,18,16,.8);border:1px solid #4a4335;color:var(--gold);font-size:20px;cursor:pointer;transition:opacity .3s}
+#menuBtn:hover{background:#2a2620;opacity:1}
+#menuPanel{position:fixed;top:0;right:-330px;width:300px;max-width:85vw;height:100vh;z-index:100;background:rgba(20,18,16,.98);border-left:1px solid #3a3428;padding:64px 20px 20px;transition:right .3s ease;overflow-y:auto}
+#menuPanel.open{right:0}
+#menuPanel h4{color:var(--gold);font-family:Arial,sans-serif;font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:14px 0 6px}
+#menuPanel a{display:block;color:var(--dim);text-decoration:none;font-family:Arial,sans-serif;font-size:14px;padding:8px 10px;border-radius:6px}
+#menuPanel a:hover{color:var(--gold);background:#2a2620}
+#menuShade{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.4);display:none}
+#menuShade.open{display:block}
+section{padding:46px 8vw 60px;max-width:1200px;margin:0 auto}
+.cover{max-width:none;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,#2c2620 0%,#141210 70%);padding:40px}
+.cover-org{color:var(--gold);letter-spacing:.25em;font-size:13px;text-transform:uppercase;margin-bottom:26px;font-family:Arial,sans-serif}
+.cover h1{font-size:clamp(30px,5vw,56px);font-weight:400;letter-spacing:.04em;margin-bottom:14px}
+.cover-sub{color:var(--dim);font-style:italic;font-size:clamp(15px,2vw,21px);margin-bottom:34px}
+.cover-meta{color:var(--dim);font-family:Arial,sans-serif;font-size:13px;line-height:2}
+/* Приглашение к тесту */
+.hall-cta{max-width:780px;margin:36px auto 4px;text-align:center;padding:30px 24px;
+  background:linear-gradient(160deg,rgba(201,162,75,.16),rgba(201,162,75,.04));
+  border:1px solid #6e5a2a;border-radius:14px}
+.hall-cta .cta-t{color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-size:24px}
+.hall-cta .cta-s{color:var(--dim);font-family:Arial,sans-serif;font-size:14px;margin:8px 0 18px}
+body.day .hall-cta{background:linear-gradient(160deg,rgba(141,111,46,.1),rgba(141,111,46,.03));border-color:#c9b98a}
+h2{color:var(--gold);font-weight:400;font-size:clamp(22px,3vw,32px);letter-spacing:.03em;margin-bottom:28px;border-bottom:1px solid #3a3428;padding-bottom:14px}
+h3{color:var(--txt);font-weight:400;font-size:20px;margin:30px 0 12px}
+p{margin:0 0 16px;font-size:16.5px;text-align:justify}
+ul{margin:0 0 18px 22px}li{margin-bottom:9px}
+.ph{margin:26px auto;max-width:720px}
+.ph img{width:100%;display:block;border:1px solid #3d382f;box-shadow:0 14px 40px rgba(0,0,0,.55);cursor:zoom-in;transition:transform .35s}
+.ph img:hover{transform:scale(1.015)}
+figcaption{color:var(--dim);font-family:Arial,sans-serif;font-size:13px;padding:10px 4px;text-align:center;font-style:italic}
+.badge{color:#8d8471;font-style:normal;font-size:11px;border:1px solid #4a4335;padding:1px 7px;border-radius:10px;margin-left:6px}
+.timeline{border-left:2px solid var(--gold);margin:0 auto;max-width:640px;padding-left:28px}
+.tl-item{position:relative;margin-bottom:22px}
+.tl-item::before{content:'';position:absolute;left:-40px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(201,162,75,.45)}
+.tl-year{color:var(--gold);font-size:21px}
+.tl-ev{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.gph{margin:0}
+.gal-block{margin-bottom:46px}
+.gal-block h3{margin:34px 0 18px}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,7,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+#lb img{max-width:92vw;max-height:82vh;border:1px solid #4a4335}
+#lb .cap{color:var(--dim);font-family:Arial,sans-serif;font-size:14px;margin-top:14px;text-align:center;max-width:800px}
+#lb .x{position:absolute;top:16px;right:26px;color:var(--txt);font-size:34px;cursor:pointer;font-family:Arial}
+.arrows{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;opacity:.55;transition:opacity .25s ease}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid #4a4335;background:#221e19;color:var(--gold);font-size:17px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.arrows button:hover{background:#332d24}
+.foot{color:#6e6553;font-family:Arial,sans-serif;font-size:12px;text-align:center;padding:26px 0 96px}
+/* ===== Креативный слой ===== */
+/* Текстура-фон с лёгкой виньеткой */
+body{background:
+  radial-gradient(ellipse at 50% -10%,rgba(201,162,75,.10),transparent 55%),
+  radial-gradient(ellipse at 90% 100%,rgba(201,162,75,.06),transparent 45%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px),
+  var(--bg);
+  background-attachment:fixed}
+/* Полоса прогресса чтения */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,#8d6f2e,var(--gold),#f0d99a);
+  box-shadow:0 0 12px rgba(201,162,75,.7);transition:width .15s linear}
+/* Обложка: глубина, золотая рамка, сияние */
+.cover{background:
+  radial-gradient(ellipse at 50% 25%,#3a3226 0%,#1a1712 55%,#100e0b 100%)}
+.cover::before{content:'';position:absolute;inset:26px;border:1px solid rgba(201,162,75,.35);
+  border-radius:6px;pointer-events:none;
+  box-shadow:inset 0 0 60px rgba(201,162,75,.06)}
+.cover::after{content:'✦  ✦  ✦';position:absolute;bottom:52px;left:0;right:0;
+  text-align:center;color:var(--gold);font-size:15px;letter-spacing:1.2em;opacity:.7}
+.cover h1{text-shadow:0 0 34px rgba(201,162,75,.35);animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{text-shadow:0 0 26px rgba(201,162,75,.25)}
+  50%{text-shadow:0 0 46px rgba(201,162,75,.55)}}
+.cover-org{position:relative}
+.cover-org::before,.cover-org::after{content:'❧';color:var(--gold);margin:0 12px;opacity:.8}
+/* Заголовки секций: орнамент вместо линии */
+h2{border-bottom:none;position:relative;padding-bottom:22px;text-align:left}
+h2::after{content:'';position:absolute;left:0;bottom:8px;height:2px;width:120px;
+  background:linear-gradient(90deg,var(--gold),transparent)}
+h2::before{content:'❦';position:absolute;right:0;bottom:0;color:var(--gold);
+  font-size:20px;opacity:.55}
+h3{position:relative;padding-left:0}
+h3::before{content:none}
+/* Фотографии: паспарту и подъём при наведении */
+.ph{position:relative;padding:10px;overflow:hidden;background:linear-gradient(160deg,#211d17,#191612);
+  border:1px solid #3d382f;border-radius:4px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ph::before{content:'';position:absolute;inset:5px;border:1px solid rgba(201,162,75,.28);
+  border-radius:2px;pointer-events:none}
+.ph::after{content:'⌜⌝';position:absolute;top:9px;left:10px;color:var(--gold);
+  opacity:.5;font-size:12px;letter-spacing:2px}
+.ph img{border:none;box-shadow:none}
+.ph:hover img{transform:scale(1.02)}
+.ph:hover{transform:translateY(-4px);
+  box-shadow:0 20px 44px rgba(0,0,0,.65),0 0 0 1px rgba(201,162,75,.35)}
+.ph{transition:transform .4s,box-shadow .4s}
+.ph img{transition:transform .5s}
+figcaption{position:relative}
+figcaption::before{content:'—';color:var(--gold);margin-right:6px}
+.badge{color:var(--gold);border-color:#6e5a2a;background:rgba(201,162,75,.08)}
+/* Плавное появление блоков при прокрутке */
+.reveal{opacity:0;transition:opacity 1s ease}
+.reveal.vis{opacity:1}
+/* Галерея: лёгкий наклон рамок чередой */
+.gal-block .gph:nth-child(odd) .ph{transform:rotate(-.6deg)}
+.gal-block .gph:nth-child(even) .ph{transform:rotate(.6deg)}
+.gal-block .gph:hover .ph{transform:rotate(0) translateY(-4px)}
+/* Меню и кнопки: благороднее */
+#menuBtn{background:rgba(20,18,16,.65);backdrop-filter:blur(6px)}
+#menuBtn:hover{box-shadow:0 0 18px rgba(201,162,75,.35)}
+#menuPanel{background:linear-gradient(180deg,#1c1813 0%,#141210 100%)}
+#menuPanel a{transition:all .25s}
+#menuPanel a:hover{padding-left:16px}
+.arrows button{background:rgba(34,30,25,.75);backdrop-filter:blur(4px)}
+.arrows button:hover{box-shadow:0 0 14px rgba(201,162,75,.4)}
+/* Выделение текста золотом */
+::selection{background:transparent !important;color:inherit !important}
+html,body{overflow-x:hidden}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+#playerName{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important;pointer-events:auto!important;cursor:text!important}
+/* Скроллбар в цветах темы */
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#141210}
+::-webkit-scrollbar-thumb{background:#3a3428;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#57503e}
+/* ===== Слой интерактива ===== */
+section.hall, .cover{position:relative}
+.cover{overflow:hidden}
+/* Подсказка-тост */
+#toast{position:fixed;bottom:76px;left:50%;z-index:120;
+  transform:translateX(-50%) translateY(10px);
+  background:#2a2620;color:#ecd9a8;border:1px solid #6e5a2a;border-radius:10px;
+  padding:10px 20px;font-family:Arial,sans-serif;font-size:13px;
+  opacity:0;pointer-events:none;transition:all .35s;max-width:82vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.day #toast{background:#faf5ea;color:#4a4338;border-color:#c9b98a}
+/* ===== Тест по экспозиции ===== */
+.quiz-card{max-width:780px;margin:28px auto 0;background:linear-gradient(160deg,#241f18,#171410);
+  border:1px solid #6e5a2a;border-radius:14px;padding:32px 36px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+body.day .quiz-card{background:linear-gradient(160deg,#fdf8ee,#f0e8d6);border-color:#c9b98a}
+.quiz-head{color:var(--gold);font-size:21px;font-family:'Playfair Display',Georgia,serif;margin:0 0 10px}
+.quiz-card p{color:var(--dim);font-size:15px;margin:0 0 18px}
+#playerName{width:100%;max-width:320px;display:block;margin:0 0 16px;padding:11px 16px;border-radius:8px;
+  border:1px solid #6e5a2a;background:rgba(0,0,0,.25);color:var(--txt);font-size:15px;outline:none;transition:border .25s}
+#playerName:focus{border-color:var(--gold)}
+body.day #playerName{background:rgba(255,255,255,.6)}
+.quiz-btn{border:1px solid #6e5a2a;background:rgba(201,162,75,.14);color:var(--gold);
+  border-radius:999px;padding:10px 30px;cursor:pointer;font-family:Arial,sans-serif;
+  font-size:14px;letter-spacing:1px;transition:all .25s}
+.quiz-btn:hover{background:rgba(201,162,75,.3)}
+.quiz-btn.ghost{background:none}
+.quiz-progress{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.quiz-bar{flex:1;height:5px;border-radius:3px;background:rgba(201,162,75,.18);overflow:hidden}
+.quiz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8d6f2e,var(--gold));transition:width .4s}
+.quiz-progress span{color:var(--dim);font-family:Arial,sans-serif;font-size:12.5px;white-space:nowrap}
+.quiz-q{color:var(--txt);font-size:19px;line-height:1.5;margin:0 0 20px;font-weight:600}
+#quizOpts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 17px;border-radius:10px;
+  border:1px solid #4a4232;background:rgba(255,255,255,.03);color:var(--txt);font-size:15.5px;
+  cursor:pointer;transition:all .22s;font-family:'Playfair Display',Georgia,serif;line-height:1.4}
+body.day .opt{border-color:#c9b98a;background:rgba(255,255,255,.5)}
+.opt:hover:not(:disabled){border-color:var(--gold);background:rgba(201,162,75,.1);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt b{color:var(--gold);font-weight:400;flex:none}
+.opt.right{border-color:#4e7d43;background:rgba(78,125,67,.14);opacity:1}
+.opt.right b,.opt.right::after{}
+.opt.wrong{border-color:#a4553d;background:rgba(164,85,61,.13);opacity:1}
+.quiz-card,.quiz-card *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.quiz-card input,.quiz-card textarea{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+.quiz-exp{margin-top:16px;padding:13px 17px;border-radius:8px;
+  background:#30281c;pointer-events:none;color:var(--dim);font-size:14.5px;line-height:1.55}
+.quiz-exp b{color:var(--gold);font-weight:400}
+.quiz-next-row{margin-top:18px;text-align:right}
+.quiz-score{font-size:42px;color:var(--gold);margin:6px 0 2px;font-family:'Playfair Display',Georgia,serif}
+.quiz-verdict{color:var(--txt);font-size:17px;line-height:1.5}
+.quiz-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+/* Таблица рейтинга */
+.lb-card{max-width:780px;margin:26px auto 0;background:linear-gradient(160deg,#241f18,#171410);
+  border:1px solid #6e5a2a;border-radius:14px;padding:28px 32px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+body.day .lb-card{background:linear-gradient(160deg,#fdf8ee,#f0e8d6);border-color:#c9b98a}
+.lb-card h3{color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-size:20px;
+  border:none;padding:0;margin:0 0 14px;font-weight:400}
+.lb-card h3::before{content:none}
+.lb-wrap{overflow-x:auto}
+#lbTable{width:100%;border-collapse:collapse;font-size:14.5px}
+#lbTable th{text-align:left;padding:9px 12px;color:var(--gold);font-family:Arial,sans-serif;
+  font-size:12px;letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid #6e5a2a}
+#lbTable td{padding:9px 12px;color:var(--txt);border-bottom:1px solid rgba(110,90,42,.35)}
+#lbTable .medal{-webkit-text-fill-color:initial;color:var(--gold);font-size:16px}
+body.day #lbTable .medal{color:#8d6f2e}
+#lbTable .num{width:44px;color:var(--dim);font-family:Arial,sans-serif}
+#lbTable .pts{color:var(--gold);white-space:nowrap}
+#lbTable .pct{color:var(--dim);font-family:Arial,sans-serif;font-size:13px}
+#lbTable .dat{color:var(--dim);font-family:Arial,sans-serif;font-size:12.5px;white-space:nowrap}
+.lb-empty{color:var(--dim);font-style:italic;padding:14px 0 6px;font-size:15px}
+.lb-foot{margin-top:16px;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.lb-note{color:var(--dim);font-family:Arial,sans-serif;font-size:12px}
+@media(max-width:560px){.quiz-card,.lb-card{padding:22px 18px}.quiz-q{font-size:17px}}
+@media(max-width:560px){#lbTable{font-size:13px}#lbTable th{font-size:11px;letter-spacing:.3px}#lbTable th,#lbTable td{padding:8px 7px}#lbTable .dat{display:none}}
+/* ===== Дневной режим ===== */
+/* === Дневная тема: яркая и красочная === */
+body.day{--bg:#eef6ff;--txt:#1e293b;--dim:#5b6b7d;--gold:#f97316;
+  background:linear-gradient(180deg,#f6f8fb 0%,#eef1f5 50%,#f7f5f0 100%);
+  background-attachment:fixed}
+body.day p{color:#334155}
+body.day .cover{background:linear-gradient(180deg,#fbfaf7 0%,#f1f3f6 100%)}
+body.day .cover::before{border-color:rgba(249,115,22,.45);box-shadow:inset 0 0 60px rgba(249,115,22,.06)}
+body.day .cover h1{text-shadow:0 0 30px rgba(249,115,22,.22)}
+body.day .cover-sub,body.day .cover-meta{color:#64748b}
+body.day #menuPanel{background:linear-gradient(180deg,#fff4e6 0%,#e9f5ff 100%)}
+body.day #menuBtn{background:rgba(255,251,245,.9);border-color:#f97316}
+body.day #menuShade{background:rgba(30,58,95,.35)}
+body.day #menuPanel a:hover{background:#ffe9d6}
+body.day .ph{background:linear-gradient(180deg,#ffffff,#eef7ff);border-color:#f97316;
+  box-shadow:0 10px 30px rgba(56,120,220,.18)}
+body.day .ph::before{border-color:rgba(14,165,233,.4)}
+body.day .ph:hover{box-shadow:0 20px 44px rgba(56,120,220,.3),0 0 0 1px rgba(249,115,22,.45)}
+body.day #lb{background:rgba(255,252,248,.96)}
+body.day #lb img{border-color:#f97316}
+body.day #lb .x{color:#1e293b}
+body.day .arrows button{background:rgba(255,251,245,.9);border-color:#f97316;color:#f97316}
+body.day .quiz-exp{background:#fff3e6}
+body.day ::selection{background:transparent !important;color:inherit !important}
+body.day ::-webkit-scrollbar-track{background:#eaf3fd}
+body.day ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#f97316,#f59e0b)}
+body.day ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fb923c,#fbbf24)}
+body.day #progress{background:linear-gradient(180deg,#f97316,#f59e0b)}
+body.day .badge{color:#f97316;border-color:rgba(249,115,22,.5);background:rgba(249,115,22,.1)}
+body.day #lbTable th,body.day #lbTable td{border-color:rgba(249,115,22,.4)}
+body.day #lbTable .medal{color:#f97316}
+body.day #lbTable tr.you td{box-shadow:inset 0 0 0 40px rgba(249,115,22,.10)}
+body.day h2::before,body.day .cover-org::before,body.day .cover-org::after{color:#f97316}
+body.day figcaption,body.day .foot{color:#7c6a58}
+/* === Градиентный текст заголовков === */
+h1,h2,h3,.cover-sub,.gt,p,figcaption,.cap,#lb .cap,.foot,.cover-meta,.cover-org,.tl-year,.tl-ev,.quiz-head,.quiz-progress span,.quiz-q,.quiz-score,.quiz-verdict,.lb-empty,.lb-note,.hall-cta .cta-t,.hall-cta .cta-s,#lbTable th,#lbTable td,.opt b,.opt span,.quiz-exp b,li{
+  background:linear-gradient(115deg,#dfcfa4 0%,#d8b866 30%,#dcc684 50%,#d8b866 72%,#dfcfa4 100%);
+  background-size:100% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+/* — акценты внутри градиентного текста — */
+figcaption::before{-webkit-text-fill-color:var(--gold);color:var(--gold);background:none}
+h2::before{-webkit-text-fill-color:var(--gold)}
+.cover-org::before{-webkit-text-fill-color:#8d6f2e}
+.cover-org::after{-webkit-text-fill-color:var(--gold)}
+li::marker{-webkit-text-fill-color:initial}
+.quiz-exp{box-shadow:none}
+#lbTable tr.you td{box-shadow:inset 0 0 0 40px rgba(201,162,75,.12)}
+#menuPanel a:hover .gt{-webkit-text-fill-color:var(--gold);color:var(--gold)}
+h1{text-shadow:none;
+  filter:drop-shadow(0 0 26px rgba(201,162,75,.28))}
+h2,h3,.cover-sub{filter:drop-shadow(0 1px 6px rgba(0,0,0,.25))}
+body.day h1,body.day h2,body.day h3,body.day .cover-sub,body.day .gt,body.day p,body.day figcaption,body.day
+.cap,body.day #lb .cap,body.day .foot,body.day .cover-meta,body.day .cover-org,body.day .tl-year,body.day
+.tl-ev,body.day .quiz-head,body.day .quiz-progress span,body.day .quiz-q,body.day .quiz-score,body.day
+.quiz-verdict,body.day .lb-empty,body.day .lb-note,body.day .hall-cta .cta-t,body.day .hall-cta
+.cta-s,body.day #lbTable th,body.day #lbTable td,body.day .opt b,body.day .opt span,body.day .quiz-exp
+b,body.day li{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:#1e293b;color:#1e293b;
+}
+body.day h1{-webkit-text-fill-color:#0f172a;color:#0f172a}
+body.day h2,body.day h3,body.day .cover-sub,body.day .cover-org,body.day .tl-year{
+  -webkit-text-fill-color:#b45309;color:#b45309}
+body.day h2::before{-webkit-text-fill-color:#b45309}
+body.day .cover-org::before,body.day .cover-org::after{-webkit-text-fill-color:#b45309}
+body.day li::marker{-webkit-text-fill-color:initial}
+body.day h1{filter:drop-shadow(0 0 18px rgba(141,111,46,.18))}
+body.day h2,body.day h3,body.day .cover-sub{filter:none}
+/* === Тема 3: чёрный фон, зелёно-золотые вертикальные градиенты === */
+.green{--bg:#141210;--gold:#d4a24d;--hl:#cdf2d6;--txt:#d4ecd9;--dim:#a89f8e;
+  background:#141210;
+  background-attachment:fixed}
+body.green p{color:#cfc6b2}
+body.green .cover{background:radial-gradient(ellipse at 50% 25%,#2c2620 0%,#141210 70%)}
+body.green .cover::before{border-color:rgba(212,162,77,.4);box-shadow:inset 0 0 60px rgba(212,162,77,.06)}
+body.green #menuPanel{background:linear-gradient(180deg,#1d1a16 0%,#141210 100%)}
+body.green #menuBtn{background:rgba(20,18,16,.85);border-color:#4ade80;color:#4ade80}
+body.green #menuShade{background:rgba(8,8,6,.6)}
+body.green #menuPanel a:hover{background:rgba(74,222,128,.12)}
+body.green .ph{background:linear-gradient(180deg,#211d18,#141210);border-color:#4ade80;
+  box-shadow:0 10px 30px rgba(0,0,0,.45)}
+body.green .ph::before{border-color:rgba(74,222,128,.35)}
+body.green .ph:hover{box-shadow:0 20px 44px rgba(0,0,0,.6),0 0 0 1px rgba(74,222,128,.4),0 0 22px rgba(74,222,128,.25)}
+body.green #lb{background:rgba(10,9,7,.97)}
+body.green #lb img{border-color:#d4a24d}
+body.green #lb .x{color:#d4ecd9}
+body.green .arrows button{background:rgba(20,18,16,.85);border-color:#d4a24d;color:#d4a24d}
+body.green .hall-cta{background:linear-gradient(180deg,rgba(74,222,128,.10),rgba(212,162,77,.06));border-color:#d4a24d}
+body.green .quiz-card{background:linear-gradient(180deg,#211d18,#141210);border-color:#d4a24d}
+body.green .lb-card{background:linear-gradient(180deg,#211d18,#141210);border-color:#d4a24d}
+body.green #playerName{border-color:#d4a24d;background:rgba(0,0,0,.3)}
+body.green .opt{border-color:#4ade80;background:rgba(74,222,128,.05)}
+body.green .quiz-btn{border-color:#d4a24d;background:rgba(212,162,77,.12);color:#d4a24d}
+body.green .quiz-exp{background:#1c1914}
+body.green #toast{background:#211d18;color:#d4ecd9;border-color:#d4a24d}
+body.green ::-webkit-scrollbar-track{background:#141210}
+body.green ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#4ade80,#facc15,#d4a24d)}
+body.green ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#86efac,#fde047,#e8b45a)}
+body.green #progress{background:linear-gradient(180deg,#4ade80,#facc15,#d4a24d)}
+body.green .badge{color:#d4a24d;border-color:#d4a24d;background:rgba(212,162,77,.08)}
+body.green #lbTable .medal{color:#d4a24d}
+body.green #lbTable th,body.green #lbTable td{border-color:rgba(212,162,77,.4)}
+body.green #lbTable tr.you td{box-shadow:inset 0 0 0 40px rgba(74,222,128,.10)}
+body.green h2::before,body.green .cover-org::before,body.green .cover-org::after{color:#4ade80}
+body.green figcaption,body.green .foot{color:#8f877a}
+body.green h1{filter:drop-shadow(0 0 26px rgba(74,222,128,.35))}
+body.green ::selection{background:transparent !important;color:inherit !important}
+/* Вертикальный зелёно-золотой текст: светло-зелёный сверху, золото снизу */
+body.green h1,body.green h2,body.green h3,body.green .cover-sub,body.green .gt,body.green p,
+body.green figcaption,body.green .cap,body.green #lb .cap,body.green .foot,body.green .cover-meta,
+body.green .cover-org,body.green .tl-year,body.green .tl-ev,body.green .quiz-head,
+body.green .quiz-progress span,body.green .quiz-q,body.green .quiz-score,body.green .quiz-verdict,
+body.green .lb-empty,body.green .lb-note,body.green .hall-cta .cta-t,body.green .hall-cta .cta-s,
+body.green #lbTable th,body.green #lbTable td,body.green .opt b,body.green .opt span,
+body.green .quiz-exp b,body.green li{
+  background:linear-gradient(180deg,#a7f3a0 0%,#4ade80 28%,#facc15 55%,#d4a24d 78%,#8f5f1e 100%);
+  background-size:100% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+body.green figcaption::before{-webkit-text-fill-color:#4ade80;color:#4ade80;background:none}
+body.green h2::before{-webkit-text-fill-color:#4ade80}
+body.green .cover-org::before{-webkit-text-fill-color:#a7f3a0}
+body.green .cover-org::after{-webkit-text-fill-color:#4ade80}
+body.green li::marker{-webkit-text-fill-color:initial}
+body.green #menuPanel a:hover .gt{-webkit-text-fill-color:#4ade80;color:#4ade80}
+/* === Тема 4: золотая нива AMBER на тёмно-медовом === */
+.amber{--bg:#1a1408;--gold:#e0a63d;--hl:#f8e7b6;--txt:#f0dcae;--dim:#b3a483;
+  background:
+    radial-gradient(ellipse 55% 40% at 50% 0%,rgba(217,166,61,.22),transparent 65%),
+    radial-gradient(ellipse 50% 45% at 0% 100%,rgba(212,162,77,.10),transparent 60%),
+    radial-gradient(ellipse 50% 45% at 100% 100%,rgba(240,180,41,.10),transparent 60%),
+    linear-gradient(180deg,#221a0c 0%,#2f2312 45%,#171208 100%);
+  background-attachment:fixed}
+body.amber p{color:#e6dcc3}
+body.amber .cover{background:radial-gradient(ellipse at 50% 30%,#4a3a14 0%,#2d2311 55%,#1a1408 100%)}
+body.amber .cover::before{border-color:rgba(240,180,41,.45);box-shadow:inset 0 0 60px rgba(217,166,61,.12)}
+body.amber #menuPanel{background:linear-gradient(180deg,#2f2312 0%,#1a1408 100%)}
+body.amber #menuBtn{background:rgba(26,20,8,.85);border-color:#e0a63d;color:#e0a63d}
+body.amber #menuShade{background:rgba(15,11,4,.6)}
+body.amber #menuPanel a:hover{background:rgba(217,166,61,.25)}
+body.amber .ph{background:linear-gradient(180deg,#332712,#221a0c);border-color:#d4a24d;
+  box-shadow:0 10px 30px rgba(0,0,0,.5)}
+body.amber .ph::before{border-color:rgba(212,162,77,.35)}
+body.amber .ph:hover{box-shadow:0 20px 44px rgba(0,0,0,.6),0 0 0 1px rgba(224,166,61,.5),0 0 26px rgba(224,166,61,.35)}
+body.amber #lb{background:rgba(20,15,6,.97)}
+body.amber #lb img{border-color:#e0a63d}
+body.amber #lb .x{color:#f0dcae}
+body.amber .arrows button{background:rgba(26,20,8,.85);border-color:#e0a63d;color:#e0a63d}
+body.amber .hall-cta{background:linear-gradient(180deg,rgba(240,180,41,.12),rgba(217,166,61,.06));border-color:#e0a63d}
+body.amber .quiz-card{background:linear-gradient(180deg,#332712,#221a0c);border-color:#e0a63d}
+body.amber .lb-card{background:linear-gradient(180deg,#332712,#221a0c);border-color:#e0a63d}
+body.amber #playerName{border-color:#e0a63d;background:rgba(0,0,0,.3)}
+body.amber .opt{border-color:#d4a24d;background:rgba(212,162,77,.06)}
+body.amber .quiz-btn{border-color:#e0a63d;background:rgba(224,166,61,.12);color:#e0a63d}
+body.amber .quiz-exp{background:#2d2311}
+body.amber #toast{background:#332712;color:#f0dcae;border-color:#e0a63d}
+body.amber ::-webkit-scrollbar-track{background:#1a1408}
+body.amber ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#f5d67a,#e0a63d,#b98a2e)}
+body.amber ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fbe7a8,#f0c95e,#d4a24d)}
+body.amber #progress{background:linear-gradient(90deg,#f5d67a 0%,#e0a63d 50%,#b98a2e 100%)}
+body.amber .badge{color:#e0a63d;border-color:#e0a63d;background:rgba(224,166,61,.08)}
+body.amber #lbTable .medal{color:#eab308}
+body.amber #lbTable th,body.amber #lbTable td{border-color:rgba(224,166,61,.4)}
+body.amber #lbTable tr.you td{box-shadow:inset 0 0 0 40px rgba(224,166,61,.12)}
+body.amber h2::before,body.amber .cover-org::before,body.amber .cover-org::after{color:#e0a63d}
+body.amber figcaption,body.amber .foot{color:#a99a78}
+body.amber h1{filter:drop-shadow(0 0 10px rgba(240,180,41,.55)) drop-shadow(0 0 30px rgba(217,166,61,.45)) drop-shadow(0 0 55px rgba(212,162,77,.35))}
+body.amber ::selection{background:rgba(224,166,61,.35) !important;color:#f0dcae !important}
+/* Золотистый текст темы AMBER */
+body.amber h1,body.amber h2,body.amber h3,body.amber .cover-sub,body.amber .gt,body.amber p, body.amber figcaption,body.amber .cap,body.amber #lb .cap,body.amber .foot,body.amber .cover-meta, body.amber .cover-org,body.amber .tl-year,body.amber .tl-ev,body.amber .quiz-head, body.amber .quiz-progress span,body.amber .quiz-q,body.amber .quiz-score,body.amber .quiz-verdict, body.amber .lb-empty,body.amber .lb-note,body.amber .hall-cta .cta-t,body.amber .hall-cta .cta-s, body.amber #lbTable th,body.amber #lbTable td,body.amber .opt b,body.amber .opt span, body.amber .quiz-exp b,body.amber li{
+  background:linear-gradient(90deg,#f5d67a 0%,#e0a63d 40%,#c98f2b 75%,#f0c95e 100%);
+  background-size:100% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+body.amber figcaption::before{-webkit-text-fill-color:#eab308;color:#eab308;background:none}
+body.amber h2::before{-webkit-text-fill-color:#e0a63d}
+body.amber .cover-org::before{-webkit-text-fill-color:#facc15}
+body.amber .cover-org::after{-webkit-text-fill-color:#e0a63d}
+body.amber li::marker{-webkit-text-fill-color:initial}
+body.amber #menuPanel a:hover .gt{-webkit-text-fill-color:#e0a63d;color:#e0a63d}
+/* === Тема 5: неон — циан, фиолет и маджента на глубоком чёрном === */
+.neon{--bg:#060609;--gold:#00e5ff;--hl:#b3f0ff;--txt:#c2ecff;--dim:#8fa8bd;
+  background:
+    radial-gradient(ellipse 55% 45% at 0% 0%,rgba(0,229,255,.13),transparent 60%),
+    radial-gradient(ellipse 55% 45% at 100% 100%,rgba(255,43,214,.12),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 55%,rgba(124,77,255,.08),transparent 65%),
+    linear-gradient(180deg,#08080f 0%,#0b0b16 50%,#060609 100%);
+  background-attachment:fixed}
+body.neon p{color:#c6d4e6}
+body.neon .cover{background:radial-gradient(ellipse at 50% 28%,#191233 0%,#0c0c16 60%,#060609 100%)}
+body.neon .cover::before{border-color:rgba(0,229,255,.45);box-shadow:inset 0 0 60px rgba(255,43,214,.10)}
+body.neon #menuPanel{background:linear-gradient(180deg,#101024 0%,#060609 100%)}
+body.neon #menuBtn{background:rgba(6,6,9,.85);border-color:#00e5ff;color:#00e5ff;box-shadow:0 0 12px rgba(0,229,255,.35)}
+body.neon #menuShade{background:rgba(2,2,6,.65)}
+body.neon #menuPanel a:hover{background:rgba(0,229,255,.12)}
+body.neon .ph{background:linear-gradient(180deg,#141428,#0a0a14);border-color:#00e5ff;
+  box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 14px rgba(0,229,255,.18)}
+body.neon .ph::before{border-color:rgba(0,229,255,.35)}
+body.neon .ph:hover{box-shadow:0 20px 44px rgba(0,0,0,.65),0 0 0 1px rgba(255,43,214,.55),0 0 30px rgba(255,43,214,.3)}
+body.neon #lb{background:rgba(4,4,8,.97)}
+body.neon #lb img{border-color:#ff2bd6}
+body.neon #lb .x{color:#c2ecff}
+body.neon .arrows button{background:rgba(6,6,9,.85);border-color:#00e5ff;color:#00e5ff;box-shadow:0 0 10px rgba(0,229,255,.25)}
+body.neon .hall-cta{background:linear-gradient(180deg,rgba(0,229,255,.10),rgba(255,43,214,.06));border-color:#00e5ff}
+body.neon .quiz-card{background:linear-gradient(180deg,#141428,#0a0a14);border-color:#ff2bd6;box-shadow:0 0 18px rgba(255,43,214,.15)}
+body.neon .lb-card{background:linear-gradient(180deg,#141428,#0a0a14);border-color:#ff2bd6;box-shadow:0 0 18px rgba(255,43,214,.15)}
+body.neon #playerName{border-color:#00e5ff;background:rgba(0,0,0,.35)}
+body.neon .opt{border-color:#00e5ff;background:rgba(0,229,255,.05)}
+body.neon .quiz-btn{border-color:#ff2bd6;background:rgba(255,43,214,.12);color:#ff2bd6;box-shadow:0 0 12px rgba(255,43,214,.3)}
+body.neon .quiz-exp{background:#0e0e1c}
+body.neon #toast{background:#141428;color:#c2ecff;border-color:#00e5ff;box-shadow:0 0 16px rgba(0,229,255,.35)}
+body.neon ::-webkit-scrollbar-track{background:#060609}
+body.neon ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#00e5ff,#7c4dff,#ff2bd6);box-shadow:0 0 8px rgba(0,229,255,.5)}
+body.neon ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#7df9ff,#9d6bff,#ff7ad9)}
+body.neon #progress{background:linear-gradient(90deg,#00e5ff 0%,#7c4dff 45%,#ff2bd6 75%,#00e5ff 100%)}
+body.neon .badge{color:#00e5ff;border-color:#00e5ff;background:rgba(0,229,255,.08);box-shadow:0 0 8px rgba(0,229,255,.25)}
+body.neon #lbTable .medal{color:#facc15}
+body.neon #lbTable th,body.neon #lbTable td{border-color:rgba(0,229,255,.4)}
+body.neon #lbTable tr.you td{box-shadow:inset 0 0 0 40px rgba(0,229,255,.10)}
+body.neon h2::before,body.neon .cover-org::before,body.neon .cover-org::after{color:#00e5ff}
+body.neon figcaption,body.neon .foot{color:#7d90a8}
+body.neon h1{filter:drop-shadow(0 0 10px rgba(0,229,255,.7)) drop-shadow(0 0 28px rgba(255,43,214,.5))}
+body.neon ::selection{background:transparent !important;color:inherit !important}
+/* Неоновый текст: ледяной циан сверху, маджента снизу */
+body.neon h1,body.neon h2,body.neon h3,body.neon .cover-sub,body.neon .gt,body.neon p,
+body.neon figcaption,body.neon .cap,body.neon #lb .cap,body.neon .foot,body.neon .cover-meta,
+body.neon .cover-org,body.neon .tl-year,body.neon .tl-ev,body.neon .quiz-head,
+body.neon .quiz-progress span,body.neon .quiz-q,body.neon .quiz-score,body.neon .quiz-verdict,
+body.neon .lb-empty,body.neon .lb-note,body.neon .hall-cta .cta-t,body.neon .hall-cta .cta-s,
+body.neon #lbTable th,body.neon #lbTable td,body.neon .opt b,body.neon .opt span,
+body.neon .quiz-exp b,body.neon li{
+  background:linear-gradient(180deg,#7df9ff 0%,#00e5ff 30%,#b26bff 58%,#ff2bd6 82%,#ff7ad9 100%);
+  background-size:100% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+body.neon figcaption::before{-webkit-text-fill-color:#00e5ff;color:#00e5ff;background:none}
+body.neon h2::before{-webkit-text-fill-color:#00e5ff}
+body.neon .cover-org::before{-webkit-text-fill-color:#7df9ff}
+body.neon .cover-org::after{-webkit-text-fill-color:#ff2bd6}
+body.neon li::marker{-webkit-text-fill-color:initial}
+body.neon #menuPanel a:hover .gt{-webkit-text-fill-color:#00e5ff;color:#00e5ff}
+/* Стабильный вид: фото и текст не смещаются при прокрутке */
+.ph img{transform:none;transition:transform .35s ease}
+.ph img:hover{transform:scale(1.04)}
+#progress{transition:width .12s linear,transform .3s ease}
+/* Эффекты без смещения контента */
+@keyframes glowPulse{0%,100%{text-shadow:0 0 10px rgba(201,162,75,.16)}50%{text-shadow:0 0 20px rgba(201,162,75,.32)}}
+@keyframes glowBox{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.55)}50%{box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 18px rgba(201,162,75,.35)}}
+h1,h2,h3,.cover-title,.cover-sub{animation:glowPulse 5s ease-in-out infinite}
+.ph{animation:glowBox 7s ease-in-out infinite}
+body.day .ph{animation:glowBoxDay 7s ease-in-out infinite}
+@keyframes glowBoxDay{0%,100%{box-shadow:0 12px 30px rgba(90,110,180,.22)}50%{box-shadow:0 12px 30px rgba(90,110,180,.22),0 0 16px rgba(249,115,22,.4)}}
+@media (prefers-reduced-motion:reduce){
+  .ph,.ph img,h1,h2,h3,.cover-title,.cover-sub{animation:none}
+}
+.ver-badge{display:inline-block;margin:0 0 18px;padding:6px 16px;border:1px solid rgba(201,162,75,.45);border-radius:20px;color:var(--gold);font-size:13px;letter-spacing:.08em}
+/* ============================================================
+   ФИНАЛЬНЫЙ ПОЛИРОВОЧНЫЙ СЛОЙ — версия «как лучше уже нельзя»
+   ============================================================ */
+/* --- Тонкая типографика и ритм --- */
+p{hyphens:none;-webkit-hyphens:none;overflow-wrap:break-word}
+h2{letter-spacing:.02em;line-height:1.3}
+h3{letter-spacing:.01em}
+.cover h1{line-height:1.15}
+/* --- Обложка: кинематографичная глубина --- */
+.cover{padding:40px 6vw}
+.cover-inner{max-width:900px;position:relative;z-index:2}
+.cover::before{inset:20px;border-radius:10px}
+.ver-badge{display:inline-block;color:var(--gold);border:1px solid #6e5a2a;
+  background:rgba(201,162,75,.08);font-family:Arial,sans-serif;font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;padding:5px 14px;border-radius:999px;
+  margin-bottom:26px;opacity:.9}
+.cover-org{font-size:14px}
+.cover-sub{max-width:640px;margin-left:auto;margin-right:auto}
+.cover-meta{font-size:12.5px;letter-spacing:.04em}
+/* Клавиша-подсказка «прокрутите вниз» */
+/* --- Заголовок зала: номер-плашка над названием --- */
+section.hall h2{position:relative}
+section.hall h2::before{content:none}
+.hall-tag{display:block;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+/* --- Фотографии: музейное паспарту --- */
+.ph{padding:9px;border-radius:6px;max-width:760px}
+.ph img{border-radius:2px;filter:sepia(.06) contrast(1.02)}
+.ph:hover img{filter:sepia(.02) contrast(1.05)}
+figcaption{font-size:13.5px;letter-spacing:.02em}
+.gph .ph{max-width:none}
+/* --- Список личностей: карточки вместо голого списка --- */
+#z5 ul{list-style:none;margin:26px 0 10px;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+#z5 ul li{position:relative;margin:0;padding:18px 20px 18px 24px;font-size:15.5px;line-height:1.6;
+  background:linear-gradient(160deg,rgba(201,162,75,.07),rgba(201,162,75,.02));
+  border:1px solid rgba(110,90,42,.55);border-radius:12px;
+  transition:transform .3s,box-shadow .3s,border-color .3s}
+#z5 ul li::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  border-radius:3px;background:linear-gradient(180deg,var(--gold),rgba(201,162,75,.15))}
+#z5 ul li:hover{transform:translateY(-3px);border-color:#6e5a2a;
+  box-shadow:0 14px 30px rgba(0,0,0,.35)}
+/* --- Научные подразделы Зала 6: акцентные мини-заголовки --- */
+.h3{font-size:20px}
+#z6 .sci-h{color:var(--gold);font-size:19px;margin:34px 0 12px;padding-bottom:8px;
+  border-bottom:1px dashed rgba(110,90,42,.5);letter-spacing:.02em}
+/* --- Хронология: тоньше и элегантнее --- */
+.timeline{padding-left:34px}
+.tl-year{font-size:22px;letter-spacing:.04em;margin-bottom:3px}
+.tl-ev{color:var(--dim);font-size:15px;line-height:1.55}
+.tl-item{margin-bottom:26px;transition:transform .3s}
+.tl-item:hover{transform:translateX(4px)}
+/* --- Меню: счётчик залов и активный пункт --- */
+#menuPanel{padding:60px 20px 24px}
+#menuPanel h4{margin:20px 0 8px}
+#menuPanel a{position:relative;font-size:13.5px;padding:9px 12px 9px 12px;letter-spacing:.01em}
+#menuPanel a .gt{pointer-events:none}
+#menuPanel a.on{color:var(--gold);background:rgba(201,162,75,.12)}
+#menuPanel a.on::before{content:'';position:absolute;left:3px;top:50%;transform:translateY(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+#menuPanel .mnum{display:inline-block;min-width:34px;color:var(--gold);opacity:.75;
+  font-variant-numeric:tabular-nums;font-size:12px}
+body.day #menuPanel a.on{background:rgba(217,166,61,.18)}
+/* --- Просмотрщик: навигация, счётчик, плавный вход --- */
+#lb{backdrop-filter:blur(8px)}
+#lb.showing{animation:lbIn .35s ease}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+#lb img{animation:lbZoom .4s ease}
+@keyframes lbZoom{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:scale(1)}}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:52px;height:52px;border-radius:50%;border:1px solid #4a4335;
+  background:rgba(20,18,16,.7);color:var(--gold);font-size:22px;cursor:pointer;
+  backdrop-filter:blur(6px);transition:all .25s;display:flex;align-items:center;justify-content:center}
+#lb .nav:hover{background:#332d24;box-shadow:0 0 18px rgba(201,162,75,.35)}
+#lb .nav.prev{left:18px}
+#lb .nav.next{right:18px}
+#lb .counter{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  color:var(--dim);font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em}
+#lb .x{z-index:6;transition:transform .25s}
+#lb .x:hover{transform:rotate(90deg)}
+/* --- Кнопки теста: благороднее --- */
+.quiz-btn{font-size:13px;padding:11px 30px}
+.quiz-btn:active{transform:scale(.97)}
+.opt{border-radius:12px}
+.opt b{font-size:15px;min-width:20px}
+.opt.right{box-shadow:inset 0 0 0 1px #4e7d43}
+.opt.wrong{box-shadow:inset 0 0 0 1px #a4553d}
+/* --- Результат теста: золотая медаль-кольцо --- */
+.ring-wrap{display:flex;align-items:center;gap:26px;margin:14px 0 4px;flex-wrap:wrap}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bgc{stroke:rgba(201,162,75,.15)}
+.ring .fgc{stroke:var(--gold);transition:stroke-dashoffset 1.4s cubic-bezier(.22,.8,.3,1);
+  filter:drop-shadow(0 0 6px rgba(201,162,75,.5))}
+.ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',Georgia,serif;font-size:26px;color:var(--gold)}
+.quiz-meta{font-family:Arial,sans-serif;font-size:12.5px;color:var(--dim);letter-spacing:.04em}
+/* --- Навигационные стрелки и кнопки: чуть крупнее и мягче --- */
+.arrows button{transition:all .25s}
+.arrows button:active{transform:scale(.94)}
+/* --- Доступность и аккуратность --- */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font-family:inherit}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  .reveal{opacity:1}
+}
+@media (max-width:640px){
+  section{padding:38px 6vw 48px}
+  #lb .nav{width:44px;height:44px}
+  #z5 ul{grid-template-columns:1fr}
+  .quiz-card{padding:24px 20px}
+  .lb-card{padding:22px 18px}
+  .cover h1{font-size:clamp(28px,7.6vw,44px)}
+}
+/* --- Обложка: диапазон лет --- */
+.cover-years{font-family:'Playfair Display',Georgia,serif;color:var(--gold);
+  font-size:clamp(15px,2.2vw,20px);letter-spacing:.5em;opacity:.85;margin:18px 0 2px}
+/* --- Список задач во введении --- */
+.duties{margin:0 0 18px 0;padding:0;list-style:none;max-width:780px}
+.duties li{position:relative;padding:9px 0 9px 30px;margin:0;font-size:16px;
+  border-bottom:1px solid rgba(110,90,42,.28)}
+.duties li::before{content:'❧';position:absolute;left:4px;top:9px;color:var(--gold);font-size:13px}
+.duties li:last-child{border-bottom:none}
+/* --- Кольцо точности в денной теме --- */
+body.day .ring .bgc{stroke:rgba(141,111,46,.18)}
+body.day .ring .pct{color:#8d6f2e}
+/* --- Убираем двойное золотое обрамление у карточек теста и рейтинга --- */
+.quiz-card,.lb-card{border-radius:16px}
+/* ===== Исправления отображения (патч) ===== */
+/* Карточки личностей в Зале 5: обычная заливка вместо clip:text,
+   иначе на мобильных браузерах пропадают и фон, и текст */
+#z5 ul li{-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:initial;color:var(--txt)}
+/* Градиент оставлен только заголовкам; основной текст — сплошной цвет темы */
+body p,body figcaption,body .cap,body #lb .cap,body .foot,body .cover-meta,
+body .tl-ev,body .quiz-progress span,body .quiz-q,body .quiz-verdict,
+body .lb-empty,body .lb-note,body .hall-cta .cta-t,body .hall-cta .cta-s,
+body #lbTable th,body #lbTable td,body .opt b,body .opt span,body .quiz-exp b,body li{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:var(--txt);color:var(--txt)}
+body.day p,body.day figcaption,body.day .cap,body.day #lb .cap,body.day .foot,
+body.day .cover-meta,body.day .tl-ev,body.day .quiz-progress span,body.day .quiz-q,
+body.day .quiz-verdict,body.day .lb-empty,body.day .lb-note,
+body.day .hall-cta .cta-t,body.day .hall-cta .cta-s,
+body.day #lbTable th,body.day #lbTable td,body.day .opt b,body.day .opt span,
+body.day .quiz-exp b,body.day li{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:#1e293b;color:#1e293b}
+body.day figcaption,body.day .cap,body.day #lb .cap,body.day .foot{
+  -webkit-text-fill-color:#7c6a58;color:#7c6a58}
+body.green p,body.green figcaption,body.green .cap,body.green #lb .cap,
+body.green .foot,body.green .cover-meta,body.green .tl-ev,
+body.green .quiz-progress span,body.green .quiz-q,body.green .quiz-verdict,
+body.green .lb-empty,body.green .lb-note,body.green .hall-cta .cta-t,
+body.green .hall-cta .cta-s,body.green #lbTable th,body.green #lbTable td,
+body.green .opt b,body.green .opt span,body.green .quiz-exp b,body.green li{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:#d4ecd9;color:#d4ecd9}
+body.green figcaption,body.green .cap,body.green #lb .cap,body.green .foot{
+  -webkit-text-fill-color:#a89f8e;color:#a89f8e}
+body.amber p,body.amber figcaption,body.amber .cap,body.amber #lb .cap,
+body.amber .foot,body.amber .cover-meta,body.amber .tl-ev,
+body.amber .quiz-progress span,body.amber .quiz-q,body.amber .quiz-verdict,
+body.amber .lb-empty,body.amber .lb-note,body.amber .hall-cta .cta-t,
+body.amber .hall-cta .cta-s,body.amber #lbTable th,body.amber #lbTable td,
+body.amber .opt b,body.amber .opt span,body.amber .quiz-exp b,body.amber li{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:#f0dcae;color:#f0dcae}
+body.amber figcaption,body.amber .cap,body.amber #lb .cap,body.amber .foot{
+  -webkit-text-fill-color:#b3a483;color:#b3a483}
+body.neon p,body.neon figcaption,body.neon .cap,body.neon #lb .cap,
+body.neon .foot,body.neon .cover-meta,body.neon .tl-ev,
+body.neon .quiz-progress span,body.neon .quiz-q,body.neon .quiz-verdict,
+body.neon .lb-empty,body.neon .lb-note,body.neon .hall-cta .cta-t,
+body.neon .hall-cta .cta-s,body.neon #lbTable th,body.neon #lbTable td,
+body.neon .opt b,body.neon .opt span,body.neon .quiz-exp b,body.neon li{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:#c2ecff;color:#c2ecff}
+body.neon figcaption,body.neon .cap,body.neon #lb .cap,body.neon .foot{
+  -webkit-text-fill-color:#8fa8bd;color:#8fa8bd}
+/* Якорные переходы не прячут заголовки под плавающие кнопки */
+section[id],div[id]{scroll-margin-top:120px}
+/* ============================================================
+   СЛОЙ «ГРАДИЕНТЫ ПОВСЮДУ» — версия 855
+   ============================================================ */
+/* --- Палитры градиентов по темам --- */
+body{
+  --gtxA:linear-gradient(115deg,#f0d28e 0%,#cfa854 35%,#f0d99a 60%,#b98f3c 100%);
+  --gtxT:linear-gradient(180deg,#ecdcb0 0%,#ded1b0 55%,#c9bb94 100%);
+  --gtxD:linear-gradient(180deg,#c6ba9a 0%,#9a917f 58%,#b3a888 100%);
+  --washA:rgba(201,162,75,.055);--washB:rgba(201,162,75,0);
+  --btn1:rgba(201,162,75,.26);--btn2:rgba(201,162,75,.08);
+  --btnH1:rgba(201,162,75,.45);--btnH2:rgba(201,162,75,.2);
+  --opt1:rgba(255,255,255,.06);--opt2:rgba(0,0,0,.14);
+  --optH1:rgba(201,162,75,.18);--optH2:rgba(201,162,75,.04);
+  --ctl1:rgba(64,56,42,.95);--ctl2:rgba(22,20,16,.95);
+  --chip1:rgba(88,80,62,.92);--chip2:rgba(40,36,28,.92);
+  --exA:#3d3222;--exB:#241d12;
+  --sep1:rgba(201,162,75,.55);--sep2:rgba(201,162,75,.06);
+  --aur1:rgba(201,162,75,.08);--aur2:rgba(140,100,50,.06);
+  --lbTint:rgba(201,162,75,.07)}
+body.day{
+  --gtxA:linear-gradient(115deg,#f59e0b 0%,#b45309 40%,#ea580c 70%,#fbbf24 100%);
+  --gtxT:linear-gradient(180deg,#243b53 0%,#334155 55%,#475569 100%);
+  --gtxD:linear-gradient(180deg,#64748b 0%,#5b6b7d 55%,#7c8aa0 100%);
+  --washA:rgba(249,115,22,.07);--washB:rgba(249,115,22,0);
+  --btn1:rgba(249,115,22,.2);--btn2:rgba(249,115,22,.07);
+  --btnH1:rgba(249,115,22,.35);--btnH2:rgba(249,115,22,.15);
+  --opt1:rgba(255,255,255,.72);--opt2:rgba(255,243,224,.5);
+  --optH1:rgba(249,115,22,.16);--optH2:rgba(249,115,22,.04);
+  --ctl1:rgba(243,226,186,.96);--ctl2:rgba(235,211,158,.96);
+  --chip1:rgba(240,220,172,.95);--chip2:rgba(234,206,148,.95);
+  --exA:#f3e0b2;--exB:#ecd3a2;
+  --sep1:rgba(194,120,50,.5);--sep2:rgba(194,120,50,.05);
+  --aur1:rgba(249,115,22,.09);--aur2:rgba(56,120,220,.07);
+  --lbTint:rgba(249,115,22,.08)}
+body.green{
+  --gtxA:linear-gradient(115deg,#a7f3a0 0%,#4ade80 32%,#facc15 64%,#d4a24d 100%);
+  --gtxT:linear-gradient(180deg,#e0dcb8 0%,#d4cbb2 55%,#b8ae94 100%);
+  --gtxD:linear-gradient(180deg,#b8ae98 0%,#a29a88 58%,#8f877a 100%);
+  --washA:rgba(74,222,128,.05);--washB:rgba(74,222,128,0);
+  --btn1:rgba(74,222,128,.2);--btn2:rgba(74,222,128,.06);
+  --btnH1:rgba(74,222,128,.4);--btnH2:rgba(74,222,128,.18);
+  --opt1:rgba(255,255,255,.05);--opt2:rgba(0,0,0,.12);
+  --optH1:rgba(74,222,128,.16);--optH2:rgba(74,222,128,.04);
+  --ctl1:rgba(46,54,40,.96);--ctl2:rgba(18,20,14,.96);
+  --chip1:rgba(60,64,50,.92);--chip2:rgba(26,28,20,.92);
+  --exA:#2a2f22;--exB:#1a1d14;
+  --sep1:rgba(74,222,128,.5);--sep2:rgba(74,222,128,.05);
+  --aur1:rgba(74,222,128,.08);--aur2:rgba(212,162,77,.06);
+  --lbTint:rgba(74,222,128,.06)}
+body.amber{
+  --gtxA:linear-gradient(115deg,#f5d67a 0%,#e0a63d 38%,#c98f2b 72%,#f0c95e 100%);
+  --gtxT:linear-gradient(180deg,#ecdfb8 0%,#e2d6b8 55%,#cfc0a0 100%);
+  --gtxD:linear-gradient(180deg,#c7b791 0%,#b3a483 58%,#99885f 100%);
+  --washA:rgba(240,180,41,.06);--washB:rgba(240,180,41,0);
+  --btn1:rgba(224,166,61,.24);--btn2:rgba(224,166,61,.08);
+  --btnH1:rgba(224,166,61,.45);--btnH2:rgba(224,166,61,.2);
+  --opt1:rgba(255,255,255,.05);--opt2:rgba(0,0,0,.14);
+  --optH1:rgba(224,166,61,.18);--optH2:rgba(224,166,61,.04);
+  --ctl1:rgba(96,72,28,.96);--ctl2:rgba(28,22,10,.96);
+  --chip1:rgba(90,68,26,.92);--chip2:rgba(34,26,12,.92);
+  --exA:#42351c;--exB:#292012;
+  --sep1:rgba(224,166,61,.55);--sep2:rgba(224,166,61,.06);
+  --aur1:rgba(240,180,41,.1);--aur2:rgba(217,166,61,.06);
+  --lbTint:rgba(224,166,61,.08)}
+body.neon{
+  --gtxA:linear-gradient(115deg,#7df9ff 0%,#00e5ff 30%,#b26bff 60%,#ff2bd6 92%);
+  --gtxT:linear-gradient(180deg,#b4dcee 0%,#c9d6e8 55%,#a9bdd4 100%);
+  --gtxD:linear-gradient(180deg,#a9bdd4 0%,#8fa8bd 58%,#7d90a8 100%);
+  --washA:rgba(0,229,255,.05);--washB:rgba(0,229,255,0);
+  --btn1:rgba(255,43,214,.2);--btn2:rgba(255,43,214,.07);
+  --btnH1:rgba(255,43,214,.4);--btnH2:rgba(255,43,214,.18);
+  --opt1:rgba(255,255,255,.04);--opt2:rgba(0,0,0,.14);
+  --optH1:rgba(0,229,255,.16);--optH2:rgba(0,229,255,.04);
+  --ctl1:rgba(30,22,64,.96);--ctl2:rgba(10,10,18,.96);
+  --chip1:rgba(40,30,80,.92);--chip2:rgba(12,10,24,.92);
+  --exA:#171630;--exB:#0c0c18;
+  --sep1:rgba(0,229,255,.5);--sep2:rgba(0,229,255,.05);
+  --aur1:rgba(0,229,255,.09);--aur2:rgba(255,43,214,.08);
+  --lbTint:rgba(0,229,255,.07)}
+/* --- Живая «аврора» на фоне сайта --- */
+body::before{content:'';position:fixed;inset:-6%;z-index:-1;pointer-events:none;
+  background:radial-gradient(55% 42% at 18% 14%,var(--aur1),transparent 68%),
+             radial-gradient(48% 38% at 84% 72%,var(--aur2),transparent 70%);
+  animation:auroraDrift 30s ease-in-out infinite alternate}
+@keyframes auroraDrift{from{transform:translate3d(-1.6%,-1%,0) scale(1)}
+  to{transform:translate3d(1.8%,1.2%,0) scale(1.06)}}
+/* --- Градиентная подложка у каждого зала --- */
+section.hall{background:linear-gradient(180deg,var(--washA),var(--washB) 340px)}
+/* --- Градиентный текст: акценты и заголовки --- */
+body :is(h1),
+body.day :is(h1),
+body.green :is(h1),
+body.amber :is(h1),
+body.neon :is(h1),
+body :is(h2),
+body.day :is(h2),
+body.green :is(h2),
+body.amber :is(h2),
+body.neon :is(h2),
+body :is(h3),
+body.day :is(h3),
+body.green :is(h3),
+body.amber :is(h3),
+body.neon :is(h3),
+body :is(.cover-org),
+body.day :is(.cover-org),
+body.green :is(.cover-org),
+body.amber :is(.cover-org),
+body.neon :is(.cover-org),
+body :is(.cover-sub),
+body.day :is(.cover-sub),
+body.green :is(.cover-sub),
+body.amber :is(.cover-sub),
+body.neon :is(.cover-sub),
+body :is(.cover-years),
+body.day :is(.cover-years),
+body.green :is(.cover-years),
+body.amber :is(.cover-years),
+body.neon :is(.cover-years),
+body :is(.ver-badge),
+body.day :is(.ver-badge),
+body.green :is(.ver-badge),
+body.amber :is(.ver-badge),
+body.neon :is(.ver-badge),
+body :is(.quiz-head),
+body.day :is(.quiz-head),
+body.green :is(.quiz-head),
+body.amber :is(.quiz-head),
+body.neon :is(.quiz-head),
+body :is(.quiz-score),
+body.day :is(.quiz-score),
+body.green :is(.quiz-score),
+body.amber :is(.quiz-score),
+body.neon :is(.quiz-score),
+body :is(.ring .pct),
+body.day :is(.ring .pct),
+body.green :is(.ring .pct),
+body.amber :is(.ring .pct),
+body.neon :is(.ring .pct),
+body :is(.tl-year),
+body.day :is(.tl-year),
+body.green :is(.tl-year),
+body.amber :is(.tl-year),
+body.neon :is(.tl-year),
+body :is(.hall-cta .cta-t),
+body.day :is(.hall-cta .cta-t),
+body.green :is(.hall-cta .cta-t),
+body.amber :is(.hall-cta .cta-t),
+body.neon :is(.hall-cta .cta-t),
+body :is(#lbTable th),
+body.day :is(#lbTable th),
+body.green :is(#lbTable th),
+body.amber :is(#lbTable th),
+body.neon :is(#lbTable th),
+body :is(.opt b),
+body.day :is(.opt b),
+body.green :is(.opt b),
+body.amber :is(.opt b),
+body.neon :is(.opt b),
+body :is(.quiz-exp b),
+body.day :is(.quiz-exp b),
+body.green :is(.quiz-exp b),
+body.amber :is(.quiz-exp b),
+body.neon :is(.quiz-exp b),
+body :is(#lb .x),
+body.day :is(#lb .x),
+body.green :is(#lb .x),
+body.amber :is(#lb .x),
+body.neon :is(#lb .x){background:var(--gtxA);background-size:100% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+body :is(p),
+body.day :is(p),
+body.green :is(p),
+body.amber :is(p),
+body.neon :is(p),
+body :is(.quiz-q),
+body.day :is(.quiz-q),
+body.green :is(.quiz-q),
+body.amber :is(.quiz-q),
+body.neon :is(.quiz-q),
+body :is(.quiz-verdict),
+body.day :is(.quiz-verdict),
+body.green :is(.quiz-verdict),
+body.amber :is(.quiz-verdict),
+body.neon :is(.quiz-verdict),
+body :is(.opt span),
+body.day :is(.opt span),
+body.green :is(.opt span),
+body.amber :is(.opt span),
+body.neon :is(.opt span),
+body :is(li),
+body.day :is(li),
+body.green :is(li),
+body.amber :is(li),
+body.neon :is(li),
+body :is(#lbTable td),
+body.day :is(#lbTable td),
+body.green :is(#lbTable td),
+body.amber :is(#lbTable td),
+body.neon :is(#lbTable td){background:var(--gtxT);background-size:100% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+body :is(figcaption),
+body.day :is(figcaption),
+body.green :is(figcaption),
+body.amber :is(figcaption),
+body.neon :is(figcaption),
+body :is(.cap),
+body.day :is(.cap),
+body.green :is(.cap),
+body.amber :is(.cap),
+body.neon :is(.cap),
+body :is(#lb .cap),
+body.day :is(#lb .cap),
+body.green :is(#lb .cap),
+body.amber :is(#lb .cap),
+body.neon :is(#lb .cap),
+body :is(.foot),
+body.day :is(.foot),
+body.green :is(.foot),
+body.amber :is(.foot),
+body.neon :is(.foot),
+body :is(.cover-meta),
+body.day :is(.cover-meta),
+body.green :is(.cover-meta),
+body.amber :is(.cover-meta),
+body.neon :is(.cover-meta),
+body :is(.tl-ev),
+body.day :is(.tl-ev),
+body.green :is(.tl-ev),
+body.amber :is(.tl-ev),
+body.neon :is(.tl-ev),
+body :is(.quiz-progress span),
+body.day :is(.quiz-progress span),
+body.green :is(.quiz-progress span),
+body.amber :is(.quiz-progress span),
+body.neon :is(.quiz-progress span),
+body :is(.quiz-meta),
+body.day :is(.quiz-meta),
+body.green :is(.quiz-meta),
+body.amber :is(.quiz-meta),
+body.neon :is(.quiz-meta),
+body :is(.lb-empty),
+body.day :is(.lb-empty),
+body.green :is(.lb-empty),
+body.amber :is(.lb-empty),
+body.neon :is(.lb-empty),
+body :is(.lb-note),
+body.day :is(.lb-note),
+body.green :is(.lb-note),
+body.amber :is(.lb-note),
+body.neon :is(.lb-note),
+body :is(.hall-cta .cta-s),
+body.day :is(.hall-cta .cta-s),
+body.green :is(.hall-cta .cta-s),
+body.amber :is(.hall-cta .cta-s),
+body.neon :is(.hall-cta .cta-s),
+body :is(.hall-tag),
+body.day :is(.hall-tag),
+body.green :is(.hall-tag),
+body.amber :is(.hall-tag),
+body.neon :is(.hall-tag),
+body :is(.gt),
+body.day :is(.gt),
+body.green :is(.gt),
+body.amber :is(.gt),
+body.neon :is(.gt),
+body :is(#lb .counter),
+body.day :is(#lb .counter),
+body.green :is(#lb .counter),
+body.amber :is(#lb .counter),
+body.neon :is(#lb .counter),
+body :is(.mnum),
+body.day :is(.mnum),
+body.green :is(.mnum),
+body.amber :is(.mnum),
+body.neon :is(.mnum),
+body :is(.quiz-card p),
+body.day :is(.quiz-card p),
+body.green :is(.quiz-card p),
+body.amber :is(.quiz-card p),
+body.neon :is(.quiz-card p){background:var(--gtxD);background-size:100% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+body h2::before,
+body.day h2::before,
+body.green h2::before,
+body.amber h2::before,
+body.neon h2::before,
+body .cover-org::before,
+body.day .cover-org::before,
+body.green .cover-org::before,
+body.amber .cover-org::before,
+body.neon .cover-org::before,
+body .cover-org::after,
+body.day .cover-org::after,
+body.green .cover-org::after,
+body.amber .cover-org::after,
+body.neon .cover-org::after,
+body figcaption::before,
+body.day figcaption::before,
+body.green figcaption::before,
+body.amber figcaption::before,
+body.neon figcaption::before,
+body .duties li::before,
+body.day .duties li::before,
+body.green .duties li::before,
+body.amber .duties li::before,
+body.neon .duties li::before,
+body .cover::after,
+body.day .cover::after,
+body.green .cover::after,
+body.amber .cover::after,
+body.neon .cover::after{background:var(--gtxA);background-size:100% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+body li::marker,
+body.day li::marker,
+body.green li::marker,
+body.amber li::marker,
+body.neon li::marker{color:var(--gold);-webkit-text-fill-color:var(--gold)}
+body :is(.ver-badge),
+body.day :is(.ver-badge),
+body.green :is(.ver-badge),
+body.amber :is(.ver-badge),
+body.neon :is(.ver-badge){box-shadow:inset 0 0 0 60px var(--btn2)}
+/* --- Градиентные кнопки и переключатели --- */
+body :is(.quiz-btn),
+body.day :is(.quiz-btn),
+body.green :is(.quiz-btn),
+body.amber :is(.quiz-btn),
+body.neon :is(.quiz-btn){background:linear-gradient(135deg,var(--btn1),var(--btn2))}
+body :is(.quiz-btn:hover),
+body.day :is(.quiz-btn:hover),
+body.green :is(.quiz-btn:hover),
+body.amber :is(.quiz-btn:hover),
+body.neon :is(.quiz-btn:hover){background:linear-gradient(135deg,var(--btnH1),var(--btnH2))}
+body :is(.quiz-btn.ghost),
+body.day :is(.quiz-btn.ghost),
+body.green :is(.quiz-btn.ghost),
+body.amber :is(.quiz-btn.ghost),
+body.neon :is(.quiz-btn.ghost){background:linear-gradient(135deg,var(--btn2),rgba(0,0,0,.05))}
+body :is(.quiz-btn.ghost:hover),
+body.day :is(.quiz-btn.ghost:hover),
+body.green :is(.quiz-btn.ghost:hover),
+body.amber :is(.quiz-btn.ghost:hover),
+body.neon :is(.quiz-btn.ghost:hover){background:linear-gradient(135deg,var(--btn1),var(--btn2))}
+body :is(.opt),
+body.day :is(.opt),
+body.green :is(.opt),
+body.amber :is(.opt),
+body.neon :is(.opt){background:linear-gradient(150deg,var(--opt1),var(--opt2))}
+body :is(.opt:hover:not(:disabled)),
+body.day :is(.opt:hover:not(:disabled)),
+body.green :is(.opt:hover:not(:disabled)),
+body.amber :is(.opt:hover:not(:disabled)),
+body.neon :is(.opt:hover:not(:disabled)){background:linear-gradient(150deg,var(--optH1),var(--optH2))}
+body :is(.opt.right),
+body.day :is(.opt.right),
+body.green :is(.opt.right),
+body.amber :is(.opt.right),
+body.neon :is(.opt.right){background:linear-gradient(150deg,rgba(78,125,67,.24),rgba(78,125,67,.08))}
+body :is(.opt.wrong),
+body.day :is(.opt.wrong),
+body.green :is(.opt.wrong),
+body.amber :is(.opt.wrong),
+body.neon :is(.opt.wrong){background:linear-gradient(150deg,rgba(164,85,61,.22),rgba(164,85,61,.07))}
+body :is(#menuBtn),
+body.day :is(#menuBtn),
+body.green :is(#menuBtn),
+body.amber :is(#menuBtn),
+body.neon :is(#menuBtn),
+body :is(.arrows button),
+body.day :is(.arrows button),
+body.green :is(.arrows button),
+body.amber :is(.arrows button),
+body.neon :is(.arrows button),
+body :is(#lb .nav),
+body.day :is(#lb .nav),
+body.green :is(#lb .nav),
+body.amber :is(#lb .nav),
+body.neon :is(#lb .nav){background:linear-gradient(160deg,var(--ctl1),var(--ctl2))}
+body :is(#menuBtn:hover),
+body.day :is(#menuBtn:hover),
+body.green :is(#menuBtn:hover),
+body.amber :is(#menuBtn:hover),
+body.neon :is(#menuBtn:hover),
+body :is(.arrows button:hover),
+body.day :is(.arrows button:hover),
+body.green :is(.arrows button:hover),
+body.amber :is(.arrows button:hover),
+body.neon :is(.arrows button:hover),
+body :is(#lb .nav:hover),
+body.day :is(#lb .nav:hover),
+body.green :is(#lb .nav:hover),
+body.amber :is(#lb .nav:hover),
+body.neon :is(#lb .nav:hover){background:linear-gradient(160deg,var(--btnH1),var(--btnH2))}
+body :is(#playerName),
+body.day :is(#playerName),
+body.green :is(#playerName),
+body.amber :is(#playerName),
+body.neon :is(#playerName){background:linear-gradient(160deg,var(--btn2),rgba(0,0,0,.16))}
+/* --- Градиентные панели, плашки и подсказки --- */
+body :is(.quiz-exp),
+body.day :is(.quiz-exp),
+body.green :is(.quiz-exp),
+body.amber :is(.quiz-exp),
+body.neon :is(.quiz-exp){background:linear-gradient(150deg,var(--exA),var(--exB))}
+body :is(#toast),
+body.day :is(#toast),
+body.green :is(#toast),
+body.amber :is(#toast),
+body.neon :is(#toast){background:linear-gradient(135deg,var(--exA),var(--exB))}
+body :is(.badge),
+body.day :is(.badge),
+body.green :is(.badge),
+body.amber :is(.badge),
+body.neon :is(.badge){background:linear-gradient(135deg,var(--btn1),transparent)}
+body :is(#menuShade),
+body.day :is(#menuShade),
+body.green :is(#menuShade),
+body.amber :is(#menuShade),
+body.neon :is(#menuShade){background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.28))}
+body :is(#lb),
+body.day :is(#lb),
+body.green :is(#lb),
+body.amber :is(#lb),
+body.neon :is(#lb){background:radial-gradient(70% 55% at 50% 38%,var(--lbTint),transparent 70%),rgba(10,9,7,.95)}
+body :is(#lb img),
+body.day :is(#lb img),
+body.green :is(#lb img),
+body.amber :is(#lb img),
+body.neon :is(#lb img){border-image:linear-gradient(135deg,var(--gold),rgba(127,127,127,.35)) 1}
+/* --- Градиентные пункты и подсветка меню --- */
+body :is(#menuPanel a),
+body.day :is(#menuPanel a),
+body.green :is(#menuPanel a),
+body.amber :is(#menuPanel a),
+body.neon :is(#menuPanel a){background:linear-gradient(90deg,var(--btn2),transparent)}
+body :is(#menuPanel a:hover),
+body.day :is(#menuPanel a:hover),
+body.green :is(#menuPanel a:hover),
+body.amber :is(#menuPanel a:hover),
+body.neon :is(#menuPanel a:hover){background:linear-gradient(90deg,var(--btnH1),transparent)}
+body :is(#menuPanel a.on),
+body.day :is(#menuPanel a.on),
+body.green :is(#menuPanel a.on),
+body.amber :is(#menuPanel a.on),
+body.neon :is(#menuPanel a.on){background:linear-gradient(90deg,var(--btn1),var(--btn2))}
+/* --- Градиентные разделители и линии --- */
+/* дубль линии таймлайна удалён — остаётся только ::before */
+body .tl-item::before,
+body.day .tl-item::before,
+body.green .tl-item::before,
+body.amber .tl-item::before,
+body.neon .tl-item::before{background:radial-gradient(circle at 35% 30%,var(--hl,#f0dfae),var(--gold))}
+body :is(.duties li),
+body.day :is(.duties li),
+body.green :is(.duties li),
+body.amber :is(.duties li),
+body.neon :is(.duties li){border-bottom-color:transparent;position:relative}
+body .duties li::after,
+body.day .duties li::after,
+body.green .duties li::after,
+body.amber .duties li::after,
+body.neon .duties li::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--sep1),var(--sep2))}
+body .foot::before,
+body.day .foot::before,
+body.green .foot::before,
+body.amber .foot::before,
+body.neon .foot::before{content:'';display:block;margin:0 auto 18px;width:min(340px,62%);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+body :is(#z6 .sci-h),
+body.day :is(#z6 .sci-h),
+body.green :is(#z6 .sci-h),
+body.amber :is(#z6 .sci-h),
+body.neon :is(#z6 .sci-h){border-bottom-color:transparent}
+body #z6 .sci-h::after,
+body.day #z6 .sci-h::after,
+body.green #z6 .sci-h::after,
+body.amber #z6 .sci-h::after,
+body.neon #z6 .sci-h::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+body :is(#lbTable td),
+body.day :is(#lbTable td),
+body.green :is(#lbTable td),
+body.amber :is(#lbTable td),
+body.neon :is(#lbTable td){border-bottom-color:transparent}
+body :is(#lbTable th),
+body.day :is(#lbTable th),
+body.green :is(#lbTable th),
+body.amber :is(#lbTable th),
+body.neon :is(#lbTable th){border-bottom-color:transparent;position:relative}
+body #lbTable th::after,
+body.day #lbTable th::after,
+body.green #lbTable th::after,
+body.amber #lbTable th::after,
+body.neon #lbTable th::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--sep1),var(--sep2))}
+body :is(#lbTable tr),
+body.day :is(#lbTable tr),
+body.green :is(#lbTable tr),
+body.amber :is(#lbTable tr),
+body.neon :is(#lbTable tr){background:linear-gradient(90deg,var(--sep1),var(--sep2)) left bottom/100% 1px no-repeat}
+body :is(.quiz-bar),
+body.day :is(.quiz-bar),
+body.green :is(.quiz-bar),
+body.amber :is(.quiz-bar),
+body.neon :is(.quiz-bar){background:linear-gradient(90deg,rgba(127,127,127,.12),var(--btn2))}
+/* --- Хронология: точное выравнивание (v855) --- */
+body .timeline{border-left:none;background:none;padding-left:0}
+.timeline{position:relative;max-width:640px;margin:0 auto}
+.timeline::before{content:'';position:absolute;left:11px;top:18px;bottom:6px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--gold) 0%,var(--gold) 55%,rgba(127,127,127,.12) 100%)}
+.tl-item{position:relative;margin:0 0 26px 30px}
+.tl-item::before{position:absolute;left:-24px;top:12px;width:12px;height:12px;margin:0}
+.tl-item:hover{transform:none}
+.tl-year{line-height:1.65;margin-bottom:2px}
+.tl-ev{margin-top:2px}
+@media (max-width:480px){
+  .timeline::before{left:6.5px}
+  .tl-item{margin-left:26px}
+  .tl-item::before{left:-24px;top:12.5px;width:11px;height:11px}
+  .tl-year{font-size:20px}
+}
+
+/* ===== ТЕМА 6: Аметист (фиолет-маджента) ===== */
+body.amethyst{--bg:#0d0918;--gold:#b794f6;--gold2:#f472b6;--txt:#ddd2fb;--dim:#a99cc9;--hl:#e3d6fc;
+  --cov1:#241a3f;--cov2:#150e2b;
+  --washA:rgba(167,139,250,.06);--washB:rgba(167,139,250,0);
+  --btn1:rgba(167,139,250,.22);--btn2:rgba(167,139,250,.07);--btnH1:rgba(167,139,250,.4);--btnH2:rgba(167,139,250,.16);
+  --opt1:rgba(255,255,255,.05);--opt2:rgba(0,0,0,.14);--optH1:rgba(167,139,250,.15);--optH2:rgba(167,139,250,.04);
+  --ctl1:rgba(58,42,92,.95);--ctl2:rgba(18,12,32,.95);
+  --exA:#2c2145;--exB:#171029;
+  --sep1:rgba(167,139,250,.55);--sep2:rgba(167,139,250,.05);
+  --aur1:rgba(167,139,250,.09);--aur2:rgba(244,114,182,.08);--lbTint:rgba(167,139,250,.07);
+  --gtxA:linear-gradient(115deg,#c4b5fd 0%,#a78bfa 30%,#f472b6 66%,#fb7185 100%);
+  --gtxT:linear-gradient(180deg,#d8c8f0 0%,#d9cdf2 55%,#c0b2e0 100%);
+  --gtxD:linear-gradient(180deg,#b3a6d4 0%,#a99cc9 58%,#8f81b5 100%);
+  background:radial-gradient(ellipse 55% 45% at 0% 0%,rgba(167,139,250,.14),transparent 60%),
+    radial-gradient(ellipse 55% 45% at 100% 100%,rgba(244,114,182,.11),transparent 60%),
+    linear-gradient(180deg,#171032 0%,#1d1440 50%,#0d0918 100%);
+  background-attachment:fixed}
+body.amethyst p{color:#d6cdef}
+
+/* ===== ТЕМА 7: Лазурь (глубокий синий — циан — сирень) ===== */
+body.azure{--bg:#06101c;--gold:#38bdf8;--gold2:#818cf8;--txt:#c8e7fd;--dim:#8fb0c9;--hl:#c6e9ff;
+  --cov1:#122744;--cov2:#0a1526;
+  --washA:rgba(56,189,248,.06);--washB:rgba(56,189,248,0);
+  --btn1:rgba(56,189,248,.2);--btn2:rgba(56,189,248,.06);--btnH1:rgba(56,189,248,.38);--btnH2:rgba(56,189,248,.15);
+  --opt1:rgba(255,255,255,.05);--opt2:rgba(0,0,0,.14);--optH1:rgba(56,189,248,.14);--optH2:rgba(56,189,248,.04);
+  --ctl1:rgba(24,48,78,.95);--ctl2:rgba(8,18,32,.95);
+  --exA:#16283f;--exB:#0b1420;
+  --sep1:rgba(56,189,248,.5);--sep2:rgba(56,189,248,.05);
+  --aur1:rgba(56,189,248,.09);--aur2:rgba(129,140,248,.07);--lbTint:rgba(56,189,248,.07);
+  --gtxA:linear-gradient(115deg,#bae6fd 0%,#38bdf8 32%,#818cf8 66%,#c084fc 100%);
+  --gtxT:linear-gradient(180deg,#c4e0f4 0%,#c8dcf0 55%,#a8c2dc 100%);
+  --gtxD:linear-gradient(180deg,#a4c0d8 0%,#8fb0c9 58%,#7b98b5 100%);
+  background:radial-gradient(ellipse 55% 45% at 100% 0%,rgba(129,140,248,.13),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 0% 100%,rgba(56,189,248,.1),transparent 60%),
+    linear-gradient(180deg,#0c1a30 0%,#12233c 50%,#06101c 100%);
+  background-attachment:fixed}
+body.azure p{color:#cfe3f5}
+
+/* ===== ТЕМА 8: Вишнёвый закат (малина — янтарь) ===== */
+body.ruby{--bg:#180a0d;--gold:#fb7185;--gold2:#f59e0b;--txt:#ffd9df;--dim:#c99aa2;--hl:#ffd7dd;
+  --cov1:#4a1d29;--cov2:#241016;
+  --washA:rgba(251,113,133,.06);--washB:rgba(251,113,133,0);
+  --btn1:rgba(251,113,133,.2);--btn2:rgba(251,113,133,.06);--btnH1:rgba(251,113,133,.38);--btnH2:rgba(251,113,133,.15);
+  --opt1:rgba(255,255,255,.05);--opt2:rgba(0,0,0,.14);--optH1:rgba(251,113,133,.14);--optH2:rgba(251,113,133,.04);
+  --ctl1:rgba(94,36,48,.95);--ctl2:rgba(32,12,16,.95);
+  --exA:#41222b;--exB:#241015;
+  --sep1:rgba(251,113,133,.5);--sep2:rgba(251,113,133,.05);
+  --aur1:rgba(251,113,133,.09);--aur2:rgba(245,158,11,.07);--lbTint:rgba(251,113,133,.07);
+  --gtxA:linear-gradient(115deg,#fecdd3 0%,#fb7185 35%,#f59e0b 70%,#fbbf24 100%);
+  --gtxT:linear-gradient(180deg,#f2d0d4 0%,#f2d3d8 55%,#dcb8bf 100%);
+  --gtxD:linear-gradient(180deg,#d4a8b0 0%,#c99aa2 58%,#b08592 100%);
+  background:radial-gradient(ellipse 55% 45% at 0% 0%,rgba(251,113,133,.13),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 100%,rgba(245,158,11,.09),transparent 60%),
+    linear-gradient(180deg,#2b1219 0%,#33171f 50%,#180a0d 100%);
+  background-attachment:fixed}
+body.ruby p{color:#f0d7db}
+
+/* ===== Общие правила для всех трёх новых тем ===== */
+body:is(.amethyst,.azure,.ruby) section.hall{background:linear-gradient(180deg,var(--washA),var(--washB) 340px)}
+body:is(.amethyst,.azure,.ruby) .cover{background:radial-gradient(ellipse at 50% 28%,var(--cov1) 0%,var(--cov2) 60%,var(--bg) 100%)}
+body:is(.amethyst,.azure,.ruby) #menuPanel{background:linear-gradient(180deg,var(--cov1),var(--bg))}
+body:is(.amethyst,.azure,.ruby) #menuBtn,body:is(.amethyst,.azure,.ruby) .arrows button{background:rgba(0,0,0,.85);border-color:var(--gold);color:var(--gold)}
+body:is(.amethyst,.azure,.ruby) .ph{background:linear-gradient(180deg,var(--cov1),var(--cov2));border-color:var(--gold)}
+body:is(.amethyst,.azure,.ruby) .ph::before{border-color:var(--gold)}
+body:is(.amethyst,.azure,.ruby) .hall-cta{background:linear-gradient(180deg,var(--btn1),var(--btn2));border-color:var(--gold)}
+body:is(.amethyst,.azure,.ruby) .quiz-card,body:is(.amethyst,.azure,.ruby) .lb-card{background:linear-gradient(180deg,var(--cov1),var(--cov2));border-color:var(--gold)}
+body:is(.amethyst,.azure,.ruby) #playerName{border-color:var(--gold);background:rgba(0,0,0,.3)}
+body:is(.amethyst,.azure,.ruby) .opt{border-color:var(--gold);background:linear-gradient(150deg,var(--opt1),var(--opt2))}
+body:is(.amethyst,.azure,.ruby) .quiz-btn{border-color:var(--gold);background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--gold)}
+body:is(.amethyst,.azure,.ruby) .quiz-exp,body:is(.amethyst,.azure,.ruby) #toast{background:linear-gradient(150deg,var(--exA),var(--exB))}
+body:is(.amethyst,.azure,.ruby) .badge{color:var(--gold);border-color:var(--gold);background:linear-gradient(135deg,var(--btn1),transparent)}
+body:is(.amethyst,.azure,.ruby) ::-webkit-scrollbar-track{background:var(--bg)}
+body:is(.amethyst,.azure,.ruby) ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--gold2))}
+body:is(.amethyst,.azure,.ruby) #progress{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
+body:is(.amethyst,.azure,.ruby) #lb img{border-color:var(--gold)}
+body:is(.amethyst,.azure,.ruby) #lb .x{color:var(--txt)}
+body:is(.amethyst,.azure,.ruby) h2::before,body:is(.amethyst,.azure,.ruby) .cover-org::before,
+body:is(.amethyst,.azure,.ruby) .cover-org::after,body:is(.amethyst,.azure,.ruby) figcaption::before{
+  color:var(--gold);-webkit-text-fill-color:var(--gold);background:none}
+body:is(.amethyst,.azure,.ruby) figcaption,body:is(.amethyst,.azure,.ruby) .foot{color:var(--dim)}
+body.amethyst h1{filter:drop-shadow(0 0 26px rgba(183,148,246,.18))}
+body.azure h1{filter:drop-shadow(0 0 26px rgba(56,189,248,.18))}
+body.ruby h1{filter:drop-shadow(0 0 26px rgba(251,113,133,.18))}
+
+/* Градиентный текст новых тем */
+body:is(.amethyst,.azure,.ruby) :is(h1,h2,h3,.cover-org,.cover-sub,.ver-badge,.quiz-head,.quiz-score,
+.tl-year,.hall-cta .cta-t,#lbTable th,.opt b,.quiz-exp b,#lb .x){
+  background:var(--gtxA);background-size:100% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+body:is(.amethyst,.azure,.ruby) :is(p,.quiz-q,.quiz-verdict,.opt span,li,#lbTable td){
+  background:var(--gtxT);background-size:100% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+body:is(.amethyst,.azure,.ruby) :is(figcaption,.cap,#lb .cap,.foot,.cover-meta,.tl-ev,
+.quiz-progress span,.lb-empty,.lb-note,.hall-cta .cta-s,.hall-tag,.gt,.mnum,.quiz-card p){
+  background:var(--gtxD);background-size:100% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+
+/* ===== Переключатель тем ===== */
+.themeRow{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.themeRow .sw{width:26px;height:26px;border-radius:50%;border:2px solid #4a4335;cursor:pointer;background:var(--sw);padding:0;position:relative;transition:transform .15s}
+.themeRow .sw:hover{transform:scale(1.12)}
+.themeRow .sw.on{border-color:var(--gold);box-shadow:0 0 8px var(--sw)}
+.themeRow .sw.on::after{content:'✓';position:absolute;inset:0;color:#1a1408;font-size:13px;line-height:22px;text-align:center}
+#themeFab{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(0,0,0,.85);color:var(--gold);font-size:20px;cursor:pointer;opacity:.55;transition:opacity .25s}
+#themeFab:hover{opacity:1}
+#themePop{position:fixed;left:12px;bottom:62px;z-index:90;display:none;padding:12px;border:1px solid var(--gold);border-radius:12px;background:rgba(0,0,0,.88)}
+#themePop.open{display:block}
+#themePop .sw{width:30px;height:30px}
+#themePop .sw.on::after{line-height:26px}
+
+/* ============================================================
+   СЛОЙ «ГРАДИЕНТНЫЙ ТЕКСТ 2.0» — версия 856
+   Переливающийся градиент на всём тексте, все 8 тем
+   ============================================================ */
+@keyframes gtxflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* --- палитры перелива по темам --- */
+body{
+  --gtxA:linear-gradient(115deg,#f0cf82 0%,#e8c169 26%,#ffd76e 48%,#cfa14a 70%,#f4d98e 88%,#e8c169 100%);
+  --gtxT:linear-gradient(110deg,#ecd9a8 0%,#e0c385 24%,#f0dfae 50%,#d4b877 76%,#e8d49a 100%);
+  --gtxD:linear-gradient(110deg,#c9bd9c 0%,#a89e86 50%,#bfb28f 100%);
+}
+body.day{
+  --gtxA:linear-gradient(115deg,#8a3d12 0%,#c05f10 28%,#e08a1e 48%,#9a4413 72%,#b45309 100%);
+  --gtxT:linear-gradient(110deg,#3b4a5e 0%,#6b4a2c 26%,#43536a 52%,#7c5a33 78%,#3b4a5e 100%);
+  --gtxD:linear-gradient(110deg,#5b6b7d 0%,#7a6448 55%,#5b6b7d 100%);
+}
+body.green{
+  --gtxA:linear-gradient(115deg,#d9f99d 0%,#4ade80 26%,#fde68a 50%,#22c55e 72%,#facc15 90%,#a7f3a0 100%);
+  --gtxT:linear-gradient(110deg,#cde5a8 0%,#c2dca2 26%,#d2ebae 52%,#a4cc8e 78%,#cfe4ac 100%);
+  --gtxD:linear-gradient(110deg,#b0b89e 0%,#8ba886 50%,#a8ad92 100%);
+}
+body.amber{
+  --gtxA:linear-gradient(115deg,#ffe08a 0%,#f0a92e 26%,#ffd166 50%,#c9862a 72%,#f6c95e 90%,#ffe08a 100%);
+  --gtxT:linear-gradient(110deg,#ecdcac 0%,#e0c686 26%,#f0dfb0 52%,#d2b478 78%,#e6d2a2 100%);
+  --gtxD:linear-gradient(110deg,#c9b892 0%,#a89468 50%,#bcae87 100%);
+}
+body.neon{
+  --gtxA:linear-gradient(115deg,#a5f3fc 0%,#00e5ff 24%,#c084fc 46%,#ff2bd6 64%,#22d3ee 84%,#a5f3fc 100%);
+  --gtxT:linear-gradient(110deg,#a8e4f5 0%,#7cc8e8 24%,#b8e8f5 50%,#6fb4d8 76%,#93d4ec 100%);
+  --gtxD:linear-gradient(110deg,#a4bcd0 0%,#7fa8c2 50%,#98b2c8 100%);
+}
+body.amethyst{
+  --gtxA:linear-gradient(115deg,#cfb8ff 0%,#a78bfa 26%,#f9a8d4 48%,#7c3aed 72%,#f0abfc 90%,#cfb8ff 100%);
+  --gtxT:linear-gradient(110deg,#d4c0f0 0%,#b898e0 26%,#ddc8f5 52%,#9d84cc 78%,#c8b0ea 100%);
+  --gtxD:linear-gradient(110deg,#b5a6d2 0%,#8f7fb5 50%,#a99ac6 100%);
+}
+body.azure{
+  --gtxA:linear-gradient(115deg,#9fdcfb 0%,#38bdf8 26%,#8a9cfc 48%,#0369a1 72%,#6ec8f5 90%,#9fdcfb 100%);
+  --gtxT:linear-gradient(110deg,#b0d8f2 0%,#8ec2e4 26%,#bfe0f5 52%,#7fb0d4 78%,#a2ccec 100%);
+  --gtxD:linear-gradient(110deg,#a2bdd2 0%,#7996b0 50%,#94afca 100%);
+}
+body.ruby{
+  --gtxA:linear-gradient(115deg,#ffc98a 0%,#fb7185 26%,#fbbf24 46%,#e11d48 70%,#f9a26b 90%,#ffc98a 100%);
+  --gtxT:linear-gradient(110deg,#eec2b2 0%,#e0a08e 26%,#f2cdbd 52%,#d08a78 78%,#e6b4a2 100%);
+  --gtxD:linear-gradient(110deg,#d1a8a8 0%,#b08484 50%,#c69c9c 100%);
+}
+
+/* --- заголовки и акценты: переливаются быстрее --- */
+body :is(h1,h2,h3,.cover-org,.cover-sub,.ver-badge,.quiz-head,.quiz-score,.tl-year,
+.hall-cta .cta-t,#lbTable th,.opt b,.quiz-exp b,#lb .x,#menuPanel h4,#z6 .sci-h,.quiz-btn){
+  background:var(--gtxA) !important;
+  background-size:240% auto !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent;
+  animation:gtxflow 9s ease-in-out infinite;
+}
+
+/* --- основной текст: тот же перелив, но медленнее --- */
+body :is(p,.quiz-q,.quiz-verdict,.opt span,li,#lbTable td,.quiz-exp,.hall-tag,.gt,.badge){
+  background:var(--gtxT) !important;
+  background-size:240% auto !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent;
+  animation:gtxflow 15s ease-in-out infinite;
+}
+
+/* --- подписи и служебный текст: спокойный медленный перелив --- */
+body :is(figcaption,.cap,#lb .cap,.foot,.cover-meta,.tl-ev,.quiz-progress span,
+.lb-empty,.lb-note,.hall-cta .cta-s,.mnum,.quiz-card p,.lb-count){
+  background:var(--gtxD) !important;
+  background-size:240% auto !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent;
+  animation:gtxflow 21s ease-in-out infinite;
+}
+
+/* --- на светлой теме перелив чуть сдержаннее --- */
+@media (prefers-reduced-motion:reduce){
+  body :is(h1,h2,h3,.cover-org,.cover-sub,.ver-badge,.quiz-head,.quiz-score,.tl-year,
+  .hall-cta .cta-t,#lbTable th,.opt b,.quiz-exp b,#lb .x,#menuPanel h4,#z6 .sci-h,.quiz-btn,
+  p,.quiz-q,.quiz-verdict,.opt span,li,#lbTable td,.quiz-exp,.hall-tag,.gt,.badge,
+  figcaption,.cap,#lb .cap,.foot,.cover-meta,.tl-ev,.quiz-progress span,
+  .lb-empty,.lb-note,.hall-cta .cta-s,.mnum,.quiz-card p,.lb-count){
+    animation:none;background-size:100% auto !important}
+}
+
+/* === Патч проекта: таблицы экспозиции и карточки-экспонаты === */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+table.tbl th,table.tbl td{border:1px solid var(--sep);padding:10px 12px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+table.tbl th{background:var(--chip);color:var(--gtx);font-weight:600}
+.excard{border:1px solid var(--sep);border-left:4px solid var(--gold);border-radius:14px;background:var(--chip);padding:14px 16px;margin:18px 0}
+.excard p{margin:8px 0}
+.badge{display:inline-block;font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+@media(max-width:640px){table.tbl th,table.tbl td{padding:8px;font-size:.92em}}
+</style></head>
+<button id="menuBtn" aria-label="Меню" onclick="toggleMenu()">☰</button>
+<div id="menuShade" onclick="closeMenu()"></div>
+<h4>Экспозиция</h4>
+<a href="#intro"><span class="gt">Введение</span></a>
+<a href="#z1"><span class="gt">Что такое вводные слова</span></a>
+<a href="#z2"><span class="gt">Группы по значению</span></a>
+<a href="#z3"><span class="gt">Вводные предложения</span></a>
+<a href="#z4"><span class="gt">Знаки препинания</span></a>
+<a href="#z5"><span class="gt">Слова-обманщики</span></a>
+<a href="#z6"><span class="gt">Один факт — пять подач</span></a>
+<a href="#quiz"><span class="gt">Тест и рейтинг</span></a>
+<h4>Дополнительно</h4>
+<a href="#concl"><span class="gt">Заключение</span></a>
+<a href="#tbl"><span class="gt">Сводная таблица</span></a>
+<a href="#polka"><span class="gt">Полка примеров</span></a>
+<a href="#lit"><span class="gt">Литература</span></a>
+<a href="#next" id="menuDown"><span class="gt">↓ Вниз по залам</span></a>
+<h4>Оформление</h4>
+<div class="themeRow" id="menuThemes"></div>
+</div>
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="cover-org">ОГБПОУ «Томский аграрный колледж»</div>
+    <h1>Вводные слова и предложения</h1>
+    <div class="cover-sub">как говорящий относится к сообщению — и как это оформляется на письме</div>
+    <div class="cover-years">6&nbsp;залов&nbsp;·&nbsp;12&nbsp;вопросов</div>
+    <div class="cover-meta">Проект «Вводные слова и предложения в русском языке»<br>
+    Выполнил: Бойко Родион Павлович<br>Руководитель: Григорьев Егор Кириллович<br>Томск — 2026</div>
+  </div>
+</section>
+<section class="hall" id="intro"><span class="hall-tag">Экспозиция</span><h2>Введение</h2>
+<p>Началось с оговорки. Я написал фразу «Наверное, наш колледж — старейший аграрный в Сибири» — и задумался: если убрать «наверное», предложение останется правильным, а смысл сместится. Так я вышел на целое поле: вводные слова и предложения — маленькие слова-сигналы, через которые говорящий показывает своё отношение к сообщению. Их в речи десятки, и почти каждый ставит перед пишущим два вопроса: выделять ли запятыми и вводное ли слово на самом деле.</p>
+<p>Цель проекта: изучить вводные слова и вводные предложения — их группы по значению, признаки, пунктуацию и слова, которые вводными только притворяются.</p>
+<p>Что конкретно нужно было сделать:</p>
+<ul class="duties">
+<li>определить признаки вводных слов и научиться проверять слово «на вводность»;</li>
+<li>разобрать группы по значению — от уверенности до источника сообщения;</li>
+<li>свести правила пунктуации: запятые, тире, скобки;</li>
+<li>разобрать слова-обманщики — «однако», «наконец», «значит», «кажется»;</li>
+<li>собрать экспозицию с примерами и тестом, чтобы материалом можно было пользоваться на уроках.</li>
+</ul>
+<p>Материалы и методы. Основа — справочная литература по пунктуации (Розенталь, Валгина) и учебник русского языка для средних специальных учебных заведений. Живые примеры я брал из материалов летописи колледжа: заметок о турнире «Новая высота», опыта с известкованием полей, работы ансамбля «Колосок». Часть примеров — сочинённые; на каждом экспонате стоит значок, чтобы документ не путался с реконструкцией.</p>
+</section>
+<section class="hall" id="z1"><span class="hall-tag">Зал 1 · определение</span><h2>Зал 1. Что такое вводные слова</h2>
+<p>Вводные слова и сочетания слов грамматически не связаны с остальным предложением: к ним нельзя задать вопрос от других слов, и сами они членом предложения не являются. Их работа другая — показывать, как говорящий относится к сообщению: уверен ли он, рад, сомневается, ссылается на чужое мнение или на общее знание.</p>
+<p>Три признака, по которым слово узнаётся как вводное:</p>
+<ul class="duties">
+<li>от него нельзя задать вопрос другим членам предложения — «наверное» не отвечает на вопросы «где?», «когда?», «как?»;</li>
+<li>его можно убрать — предложение останется грамматически полным, изменится только оттенок;</li>
+<li>оно не заменяется союзом и не отвечает на падежные вопросы — то есть не ведёт себя как член предложения.</li>
+</ul>
+<p>Главная проверка — «убери слово». Работает она почти безошибочно, и именно с неё начинается разбор в каждом спорном случае.</p>
+<figure class="excard"><span class="badge">ЭКСПОНАТ 1 · РЕАЛЬНЫЙ МАТЕРИАЛ</span>
+<p>«По данным областного департамента, в колледже с 2024 года работает центр подготовки операторов дронов.»</p>
+<p>Убираем вводное: «В колледже с 2024 года работает центр подготовки операторов дронов.» Предложение осталось полным — исчезла только ссылка на источник. Значит, перед нами вводное сочетание.</p>
+</figure>
+<figure class="excard"><span class="badge">ЭКСПОНАТ 2 · СОЧИНЁННЫЙ ПРИМЕР</span>
+<p>Диалог в общежитии на Иркутском тракте, 177: «— Ты сдал? — Кажется. — То есть нет? — Ну, вроде сдал, наверное.» Каждое слово здесь — сигнал неуверенности; убери их — и диалог превратится в протокол допроса.</p>
+</figure>
+</section>
+<section class="hall" id="z2"><span class="hall-tag">Зал 2 · классификация</span><h2>Зал 2. Группы по значению</h2>
+<p>Вводные слова удобно раскладывать по полкам — по тому, что именно говорящий сообщает о своём отношении. Ниже семь групп; в третьей колонке — по каким приметам группа узнаётся в тексте.</p>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th style="width:24%">Группа</th><th style="width:38%">Вводные слова</th><th style="width:38%">По каким приметам узнаётся</th></tr></thead>
+<tbody>
+<tr><td>Уверенность и согласие</td><td>конечно, безусловно, несомненно, разумеется, действительно</td><td>говорящий убеждён и готов подтвердить свои слова</td></tr>
+<tr><td>Неуверенность и предположение</td><td>наверное, вероятно, по-видимому, кажется, возможно</td><td>не берётся утверждать наверняка, оставляет место сомнению</td></tr>
+<tr><td>Чувства и оценка</td><td>к счастью, к сожалению, к радости, к удивлению, к стыду</td><td>показывает эмоцию по поводу сообщаемого</td></tr>
+<tr><td>Источник сообщения</td><td>по данным департамента, по мнению автора, говорят, как известно</td><td>ссылка на чужой опыт, документ или общее знание</td></tr>
+<tr><td>Порядок мыслей и связь</td><td>во-первых, во-вторых, итак, следовательно, значит</td><td>логика изложения: перечисление, вывод, итог</td></tr>
+<tr><td>Привлечение внимания</td><td>кстати, между прочим, представьте, понимаете</td><td>акцент на мысли; адресата приобщают к размышлению</td></tr>
+<tr><td>Степень обычности</td><td>бывает, случалось, по обыкновению, как правило</td><td>сообщение подаётся как привычное, обычное</td></tr>
+</tbody></table></div>
+<figure class="excard"><span class="badge">ЭКСПОНАТ 3 · РЕАЛЬНЫЙ МАТЕРИАЛ</span>
+<p>«Итак» открывает заключение летописи: «Итак, названия за сто с лишним лет сменилось пять». Группа порядка мыслей — вводное перекидывает мостик от залов к выводу.</p>
+</figure>
+<figure class="excard"><span class="badge">ЭКСПОНАТ 4 · СОЧИНЁННЫЙ ПРИМЕР</span>
+<p>«К счастью, “Колосок” не распался после выпуска — ансамбль собрал новое поколение.» Группа чувств и оценки: говорящий рад, и это видно ещё до второго слова.</p>
+</figure>
+</section>
+<section class="hall" id="z3"><span class="hall-tag">Зал 3 · вводные предложения</span><h2>Зал 3. Вводные предложения</h2>
+<p>Вводным бывает не только слово, но и целое предложение: «Как известно, ...», «Насколько мне известно, ...», «К нашей общей радости, ...». По значению они те же, что и вводные слова, — только развёрнуты в полную форму. От членов предложения их отличает то же самое: вопроса от основной части к ним не задать, а без них предложение остаётся грамматически целым.</p>
+<p>Со знаками у вводных предложений одна тонкость: обычный случай — запятая; если вводное предложение содержит вопрос или восклицание, его ставят в тире или в скобки — так жест сильнее, а разрыв заметнее.</p>
+<figure class="excard"><span class="badge">ЭКСПОНАТ 5 · РЕАЛЬНЫЙ МАТЕРИАЛ</span>
+<p>Факт из заметки о турнире «Новая высота»: «Осенью 2025 года сборная Томской области вошла в пятёрку сильнейших — с дроном собственной сборки.»</p>
+<p>Переписываем с вводным предложением: «Как писала областная пресса, сборная Томской области вошла в пятёрку сильнейших.» Источник сообщения — теперь не слово, а целое предложение.</p>
+</figure>
+<figure class="excard"><span class="badge">ЭКСПОНАТ 6 · СОЧИНЁННЫЙ ПРИМЕР</span>
+<p>«К нашей общей радости, турнир закончился победой» — эмоция развёрнута в предложение. «Если не ошибаюсь, это была первая медаль такого уровня» — осторожная оговорка тоже живёт в форме предложения.</p>
+</figure>
+</section>
+<section class="hall" id="z4"><span class="hall-tag">Зал 4 · пунктуация</span><h2>Зал 4. Знаки препинания</h2>
+<p>Основное правило простое: вводные слова и вводные предложения выделяются запятыми с двух сторон. «Кажется, идёт дождь», «Турнир, между прочим, собрал команды из четырёх районов». Если вводное стоит после сочинительного союза в начале предложения («а», «и»), запятая между союзом и вводным не ставится: «А значит, спор решён».</p>
+<p>Тире и скобки работают с другими конструкциями — со вставными. Вставка добавляет сведения: уточнение, цифру, попутное замечание. Вводное показывает отношение говорящего. Отличать их на письме приходится часто, и путаница здесь — самая типичная ошибка в ученических работах.</p>
+<ul class="duties">
+<li>парные запятые — основной случай для вводных слов и предложений;</li>
+<li>тире — распространённая вставка: «Центр дронов — это, по сути, лаборатория под открытым небом — открыли в 2024-м»;</li>
+<li>скобки — вставные конструкции с дополнительными сведениями, которые можно опустить без потери смысла основной фразы.</li>
+</ul>
+<figure class="excard"><span class="badge">ЭКСПОНАТ 7 · РЕАЛЬНЫЙ МАТЕРИАЛ · ТОНКОСТЬ</span>
+<p>«После известкования густота стояния яровой пшеницы сорта “Каликсо” превысила контроль (+13,7%).» Скобки здесь — вставка с уточняющей цифрой, а не вводное: вставка добавляет сведения, вводное — отношение говорящего.</p>
+</figure>
+</section>
+<section class="hall" id="z5"><span class="hall-tag">Зал 5 · ловушки</span><h2>Зал 5. Слова-обманщики</h2>
+<p>Половина ошибок в вводных случается на пяти словах, которые могут быть и вводными, и членами предложения, и союзами. Список ниже — самая практичная витрина всего проекта.</p>
+<figure class="excard"><span class="badge">СЛОВО-ОБМАНЩИК · ОДНАКО</span>
+<p>Союз в значении «но» («Он опоздал, однако не раскаивался») и в начале предложения («Однако осень в этом году тёплая») — не выделяется. Вводное «однако» со значением «всё же» в середине речи — выделяется: «Он, однако, успел».</p>
+</figure>
+<figure class="excard"><span class="badge">СЛОВО-ОБМАНЩИК · НАКОНЕЦ</span>
+<p>При перечислении («сначала… потом… наконец») — член перечисления, запятая по общим правилам. В значении «в итоге, окончательно» («Наконец, он пришёл к выводу») — вводное и выделяется.</p>
+</figure>
+<figure class="excard"><span class="badge">СЛОВО-ОБМАНЩИК · ЗНАЧИТ</span>
+<p>Вводное «значит» со значением «следовательно»: «Значит, спор решён». Если «значит» — сказуемое («Что это значит?»), оно член предложения и не выделяется.</p>
+</figure>
+<figure class="excard"><span class="badge">СЛОВО-ОБМАНЩИК · КАЖЕТСЯ</span>
+<p>Вводное «кажется» со значением «вероятно»: «Кажется, будет дождь». Сказуемое: «Дорога кажется бесконечной» — здесь задаётся вопрос «что делает?», и слово ведёт себя как член предложения.</p>
+</figure>
+<figure class="excard"><span class="badge">СЛОВО-ОБМАНЩИК · В ОБЩЕМ</span>
+<p>Вводное «в общем» подводит итог: «В общем, экспозиция удалась». Наречие «в общем» в значении «в целом, во всех подробностях» («Расскажи обо всём в общем и целом») не выделяется.</p>
+</figure>
+</section>
+<section class="hall" id="z6"><span class="hall-tag">Зал 6 · практика</span><h2>Зал 6. Один факт — пять подач</h2>
+<p>Возьмём один документированный факт: студенты колледжа освоили управление агродронами. Пять подач — и на каждой видно, что делает вводное слово.</p>
+<figure class="excard"><span class="badge">ПОДАЧА 1 · БЕЗ ВВОДНОГО</span>
+<p>«Студенты колледжа освоили управление агродронами.» Сухая строка из протокола: голый факт, без автора.</p>
+</figure>
+<figure class="excard"><span class="badge">ПОДАЧА 2 · УВЕРЕННОСТЬ</span>
+<p>«Конечно, студенты освоили управление агродронами.» Говорящий не сомневается и приглашает согласиться.</p>
+</figure>
+<figure class="excard"><span class="badge">ПОДАЧА 3 · НЕУВЕРЕННОСТЬ</span>
+<p>«Наверное, студенты уже освоили управление агродронами.» Знание со стороны: сам не видел, но допускает.</p>
+</figure>
+<figure class="excard"><span class="badge">ПОДАЧА 4 · ЭМОЦИЯ</span>
+<p>«К радости, студенты освоили управление агродронами.» Факт тот же — добавилось чувство.</p>
+</figure>
+<figure class="excard"><span class="badge">ПОДАЧА 5 · ИСТОЧНИК</span>
+<p>«Как сообщал областной департамент, студенты освоили управление агродронами.» Говорящий ссылается на чужое сообщение и снимает с себя ответственность за проверку.</p>
+</figure>
+<p>Вывод зала: вводное слово не добавляет фактов — оно добавляет говорящего. Пять запятых в этих пяти фразах стоят не для красоты: каждая отмечает сигнал отношения.</p>
+</section>
+<section class="hall" id="concl"><h2>Заключение</h2>
+<p>Вводные слова и предложения — не украшения, а сигналы: они сообщают, как говорящий относится к сказанному. Семь групп по значению покрывают почти всю практику: уверенность, сомнение, эмоция, источник, логика, внимание, обычность.</p>
+<p>Неожиданным в этой работе оказалось для меня следующее: самое трудное — не запомнить списки групп, а разучиться доверять внешнему виду слова. «Однако», «наконец», «значит» попадаются в обоих ролях, и только проверка вопросом и пробой «убери слово» решает спор.</p>
+<p>Из ограничений: часть примеров — сочинённые (они помечены), а живые примеры взяты из материалов летописи колледжа — заметок о турнире «Новая высота», опыта с известкованием, работы ансамбля «Колосок». Экспозиция собрана по модульному принципу: новые залы — например, о вводных словах в официально-деловых документах — дописываются без перестройки структуры.</p>
+</section>
+он.</p></section>
+<div class="hall-cta" id="ctaQuiz">
+  <div class="cta-t">Залы пройдены — проверьте себя!</div>
+  <div class="cta-s">Двенадцать вопросов по экспозиции ждут в следующем зале</div>
+  <button class="quiz-btn" id="goQuiz"><span class="gt">Пройти тест →</span></button>
+</div>
+<section class="hall" id="quiz"><h2>Тест по экспозиции</h2>
+<p>Двенадцать вопросов по всей экспозиции. Результат попадёт в таблицу рейтинга; на каждый вопрос можно ответить один раз — к экспонату, как в настоящем музее, не возвращаются.</p>
+<div class="quiz-card" id="quizCard">
+  <div id="quizStart">
+    <div class="quiz-head">Проверьте свою память о вводных словах</div>
+    <p>Каждый верный ответ — один балл. В конце вы увидите свой результат и оценку, а имя попадёт в таблицу рейтинга.</p>
+    <input id="playerName" type="text" maxlength="24" placeholder="Ваше имя для таблицы рейтинга" autocomplete="off" style="user-select:text;-webkit-user-select:text;pointer-events:auto;cursor:text" onclick="try{this.focus()}catch(e){}" ontouchstart="try{this.focus({preventScroll:true})}catch(e){}" ontouchend="try{this.focus({preventScroll:true})}catch(e){try{this.focus()}catch(e2){}}">
+    <button class="quiz-btn" id="quizGo"><span class="gt">Начать тест</span></button>
+  </div>
+  <div id="quizPlay" hidden>
+    <div class="quiz-progress"><div class="quiz-bar"><i id="quizFill"></i></div><span id="quizStep"></span></div>
+    <div class="quiz-q" id="quizQ"></div>
+    <div id="quizOpts"></div>
+    <div class="quiz-exp" id="quizExp" hidden></div>
+    <div class="quiz-next-row"><button class="quiz-btn" id="quizNext" hidden><span class="gt">Дальше →</span></button></div>
+  </div>
+  <div id="quizDone" hidden>
+    <div class="quiz-head" id="quizTitle"></div>
+    <div class="ring-wrap">
+      <div class="ring" id="scoreRing" aria-hidden="true">
+        <svg width="118" height="118" viewBox="0 0 118 118">
+          <circle class="bgc" cx="59" cy="59" r="52"></circle>
+          <circle class="fgc" cx="59" cy="59" r="52"></circle>
+        </svg>
+        <div class="pct">0%</div>
+      </div>
+      <div>
+        <div class="quiz-score" id="quizScore"></div>
+        <div class="quiz-meta" id="quizMeta"></div>
+      </div>
+    </div>
+    <div class="quiz-verdict" id="quizMsg"></div>
+    <div class="quiz-actions">
+      <button class="quiz-btn" id="quizAgain"><span class="gt">Пройти ещё раз</span></button>
+      <button class="quiz-btn ghost" id="quizToLb"><span class="gt">Смотреть таблицу рейтинга</span></button>
+    </div>
+  </div>
+</div>
+<div class="lb-card">
+  <h3>Таблица рейтинга</h3>
+  <div class="lb-wrap">
+  <table id="lbTable">
+    <thead><tr><th class="num">Место</th><th>Имя</th><th>Результат</th><th class="pct">Точность</th><th class="dat">Дата</th></tr></thead>
+    <tbody id="lbBody"></tbody>
+  </table>
+  </div>
+  <div class="lb-empty" id="lbEmpty">Рейтинг пока пуст — станьте первым в зале славы!</div>
+  <div class="lb-foot">
+    <button class="quiz-btn ghost" id="lbClear"><span class="gt">Очистить таблицу</span></button>
+  </div>
+</div>
+</section>
+<section class="hall" id="tbl"><h2>Сводная таблица</h2>
+<p>Справочная витрина: два сравнения, которые чаще всего нужны на письме.</p>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th style="width:22%">Признак</th><th style="width:26%">Вводные слова</th><th style="width:26%">Члены предложения</th><th style="width:26%">Вставные конструкции</th></tr></thead>
+<tbody>
+<tr><td>Вопрос от других слов</td><td>нельзя задать</td><td>можно задать</td><td>нельзя задать</td></tr>
+<tr><td>Грамматическая связь</td><td>не связаны с предложением</td><td>связаны (согласование, управление)</td><td>не связаны с предложением</td></tr>
+<tr><td>Функция</td><td>отношение говорящего к сообщению</td><td>содержание сообщения</td><td>дополнительные сведения, уточнение</td></tr>
+<tr><td>Знаки препинания</td><td>запятые с двух сторон</td><td>не выделяются</td><td>тире или скобки</td></tr>
+<tr><td>Проверка «убери слово»</td><td>предложение остаётся полным</td><td>предложение ломается</td><td>предложение остаётся полным</td></tr>
+</tbody></table></div>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th style="width:16%">Слово</th><th style="width:42%">Вводное — выделяется</th><th style="width:42%">Не вводное — не выделяется</th></tr></thead>
+<tbody>
+<tr><td>однако</td><td>«Он, однако, успел» (= всё же)</td><td>союз «но»: «Опоздал, однако не раскаялся»</td></tr>
+<tr><td>наконец</td><td>«Наконец, он пришёл к выводу» (= в итоге)</td><td>перечисление: «сначала… потом… наконец»</td></tr>
+<tr><td>значит</td><td>«Значит, спор решён» (= следовательно)</td><td>сказуемое: «Что это значит?»</td></tr>
+<tr><td>кажется</td><td>«Кажется, будет дождь» (= вероятно)</td><td>сказуемое: «Дорога кажется бесконечной»</td></tr>
+<tr><td>в общем</td><td>«В общем, экспозиция удалась» (= итог)</td><td>наречие: «говорить в общем и целом»</td></tr>
+</tbody></table></div>
+</section>
+<section class="hall" id="polka"><h2>Полка примеров</h2>
+<p>Живые фразы по группам — для разминки перед тестом. Пометки на каждой карточке: документ или реконструкция.</p>
+<figure class="excard"><span class="badge">РЕАЛЬНЫЙ МАТЕРИАЛ</span>
+<p>«По данным областного департамента, с 2024 года в колледже работает центр подготовки операторов дронов.» — источник сообщения.</p>
+</figure>
+<figure class="excard"><span class="badge">РЕАЛЬНЫЙ МАТЕРИАЛ</span>
+<p>«После известкования пшеница сорта “Каликсо” превысила контроль (+13,7%).» — скобки здесь вставка, не вводное.</p>
+</figure>
+<figure class="excard"><span class="badge">СОЧИНЁННЫЙ ПРИМЕР</span>
+<p>«К счастью, “Колосок” собрал новое поколение после выпуска.» — чувства и оценка.</p>
+</figure>
+<figure class="excard"><span class="badge">СОЧИНЁННЫЙ ПРИМЕР</span>
+<p>«Диалог в общежитии: “— Ты сдал? — Кажется. — То есть нет? — Ну, вроде сдал, наверное.”» — неуверенность во всей красе.</p>
+</figure>
+<figure class="excard"><span class="badge">СОЧИНЁННЫЙ ПРИМЕР</span>
+<p>«Итак, названия за сто с лишним лет сменилось пять.» — порядок мыслей: вводное перекидывает мостик к выводу.</p>
+</figure>
+<figure class="excard"><span class="badge">СОЧИНЁННЫЙ ПРИМЕР</span>
+<p>«Кстати, турнир “Новая высота” собрал команды из четырёх районов.» — привлечение внимания к попутной мысли.</p>
+</figure>
+</section>
+<section class="hall" id="lit"><h2>Список литературы и источников</h2>
+<ol>
+<li>Розенталь Д. Э. Справочник по русскому языку: пунктуация и орфография.</li>
+<li>Валгина Н. С. Современный русский язык: пунктуация.</li>
+<li>Учебник русского языка для учреждений среднего профессионального образования — раздел «Вводные слова и обращения».</li>
+<li>Портал «Грамота.ру» — словарно-справочные материалы по вводным словам.</li>
+<li>Материалы летописи ОГБПОУ «Томский аграрный колледж»: заметки о турнире «Новая высота», опыте с известкованием полей, работе ансамбля «Колосок».</li>
+</ol>
+</section>
+<div class="arrows"><button type="button" id="navDown" title="Следующий зал" aria-label="Следующий зал">▼</button><button type="button" id="navUp" title="Предыдущий зал" aria-label="Предыдущий зал">▲</button></div>
+<div id="lb" onclick="lbX()"><span class="x">×</span><img src="" alt=""><div class="cap"></div></div>
+<script>
+// Надёжная прокрутка: с плавностью там, где она есть, без неё — где нет
+function smoothTo(y){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  y=Math.max(0,Math.min(y,max));
+  try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){window.scrollTo(0,y)}
+}
+function jumpTo(el,off){var y=absTop(el)+(off||0);var max=document.documentElement.scrollHeight-window.innerHeight;y=Math.max(0,Math.min(y,max));window.scrollTo(0,y)}
+function absTop(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
+function halls(){return [].slice.call(document.querySelectorAll('.hall, .cover'))}
+function goTo(el,off){smoothTo(absTop(el)+(off||0))}
+function curHallIdx(){
+  var hs=halls(),y=window.scrollY+120,i;
+  for(i=0;i<hs.length;i++){if(absTop(hs[i])>y)break}
+  return i;
+}
+function quizActive(){var p=document.getElementById('quizPlay');return !!(p&&!p.hidden)}
+function toggleMenu(){document.getElementById('menuPanel').classList.toggle('open');document.getElementById('menuShade').classList.toggle('open')}
+function closeMenu(){document.getElementById('menuPanel').classList.remove('open');document.getElementById('menuShade').classList.remove('open')}
+function lb(img){var l=document.getElementById('lb');l.querySelector('img').src=img.src;l.querySelector('.cap').textContent=img.alt;l.style.display='flex'}
+function lbX(){document.getElementById('lb').style.display='none'}
+// Пункты меню: закрываем панель и сами ведём к залу (не полагаясь на якоря браузера)
+document.querySelectorAll('#menuPanel a').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var href=a.getAttribute('href');
+    var t=(href&&href.length>1&&href!=='#next')?document.querySelector(href):null;
+    closeMenu();
+    if(!t)return;
+    e.preventDefault();
+    setTimeout(function(){jumpTo(t,-14)},80);
+  });
+});
+// «Вниз по залам»: следующий зал от текущего места
+var md=document.getElementById('menuDown');
+if(md)md.addEventListener('click',function(e){
+  e.preventDefault();closeMenu();
+  var hs=halls(),i=curHallIdx();
+  if(i>=hs.length){smoothTo(document.documentElement.scrollHeight);return}
+  setTimeout(function(){jumpTo(hs[Math.min(i,hs.length-1)],-14)},80);
+});
+// Стрелки: переход от зала к залу, внизу — до конца страницы, наверху — к обложке
+(function(){
+  var d=document.getElementById('navDown'),u=document.getElementById('navUp');
+  function stepDown(){
+    if(quizActive())return;
+    var hs=halls(),i=curHallIdx();
+    if(i>=hs.length){smoothTo(document.documentElement.scrollHeight);return}
+    goTo(hs[Math.min(i,hs.length-1)],-14);
+  }
+  function stepUp(){
+    if(quizActive())return;
+    var hs=halls(),i=curHallIdx();
+    if(i<=1){smoothTo(0);return}
+    goTo(hs[i-2],-14);
+  }
+  if(d)d.addEventListener('click',function(e){e.preventDefault();stepDown()});
+  if(u)u.addEventListener('click',function(e){e.preventDefault();stepUp()});
+})();
+// Клавиатура: Escape закрывает окна; во время теста зальная навигация спит
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeMenu();lbX();return}
+  var tn=e.target;if(tn&&tn.closest&&tn.closest('input,textarea'))return;
+  if(quizActive())return;
+  if(e.key!=='ArrowDown'&&e.key!=='PageDown'&&e.key!=='ArrowUp'&&e.key!=='PageUp')return;
+  e.preventDefault();
+  var hs=halls(),i=curHallIdx();
+  if(e.key==='ArrowDown'||e.key==='PageDown'){
+    if(i>=hs.length){smoothTo(document.documentElement.scrollHeight)}else{goTo(hs[i],-14)}
+  }else{
+    if(i<=1){smoothTo(0)}else{goTo(hs[i-2],-14)}
+  }
+});
+</script><script>
+// Полоса прогресса чтения
+const pb=document.createElement('div');pb.id='progress';document.body.prepend(pb);
+let scrollDir=1,lastY=window.scrollY;
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const y=h.scrollTop;
+  if(y<lastY-1)scrollDir=-1;else if(y>lastY+1)scrollDir=1;
+  lastY=y;
+  pb.style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';
+  pb.style.transform=scrollDir<0?'scaleX(-1)':'';
+},{passive:true});
+// Плавное появление секций и кадров
+const els=document.querySelectorAll('section, .gal-block, .tl-item, .gph');
+const io=new IntersectionObserver(en=>{
+  en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target);}});
+},{threshold:.08});
+els.forEach(el=>{el.classList.add('reveal');io.observe(el);});
+// Кнопка «Наверх» удалена: она накладывалась на стрелки навигации
+// и перехватывала их нажатия. Роль «наверх» выполняет стрелка ▲ на обложке.
+</script><script>
+// Подсказка-тост
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show')},3200);
+}
+</script><script>
+// Тест по экспозиции и таблица рейтинга
+(function(){
+var QUIZ=[
+{q:'Какое свойство отличает вводное слово от членов предложения?',
+ o:['От него нельзя задать вопрос от других слов','Оно всегда стоит в начале','Оно всегда обозначает действие','Оно имеет падеж'],a:0,
+ exp:'К вводному слову нельзя задать вопрос от других членов предложения — оно грамматически не связано с ними.'},
+{q:'Какая проверка надёжно выявляет вводное слово?',
+ o:['Замена союзом «и»','Проба «убери слово»: предложение останется грамматически полным','Изменение слова по числам','Перестановка в конец абзаца'],a:1,
+ exp:'Вводное можно убрать без ущерба для грамматики: изменится только оттенок отношения говорящего.'},
+{q:'«Наверное, вероятно, по-видимому, кажется» — какая это группа?',
+ o:['Уверенность и согласие','Неуверенность и предположение','Привлечение внимания','Степень обычности'],a:1,
+ exp:'Это группа неуверенности и предположения: говорящий не берётся утверждать наверняка.'},
+{q:'«К счастью, к сожалению, к радости, к стыду» — что показывают эти вводные?',
+ o:['Источник сообщения','Порядок мыслей','Чувства и оценку','Обращение к собеседнику'],a:2,
+ exp:'Это группа чувств и оценки: эмоциональное отношение говорящего к сообщаемому.'},
+{q:'«По данным областного департамента» — какую группу представляет?',
+ o:['Источник сообщения','Неуверенность','Уверенность','Степень обычности'],a:0,
+ exp:'Ссылка на чужой опыт, документ или общее знание — группа источника сообщения.'},
+{q:'Чем выделяются вводные слова на письме?',
+ o:['Запятыми с двух сторон','Только тире','Только скобками','Никак не выделяются'],a:0,
+ exp:'Основной случай — парные запятые с двух сторон.'},
+{q:'Скобки вокруг «(+13,7%)» в отчёте об известковании — это...',
+ o:['Вводное слово','Вставная конструкция с уточнением','Обращение','Обособленный оборот с причастием'],a:1,
+ exp:'Вставка добавляет сведения (уточняющую цифру), вводное — показывает отношение говорящего. Это разные конструкции.'},
+{q:'«Он опоздал, однако не раскаивался». «Однако» здесь — ...',
+ o:['Вводное слово, выделяется','Союз в значении «но», не выделяется','Частица, выделяется скобками','Обращение'],a:1,
+ exp:'В начале или между частями предложения в значении «но» слово «однако» — союз и не выделяется.'},
+{q:'«Наконец, он пришёл к выводу». «Наконец» здесь — ...',
+ o:['Вводное слово со значением «в итоге»','Член перечисления','Сказуемое','Обращение'],a:0,
+ exp:'В значении «в итоге, окончательно» «наконец» — вводное. При перечислении («сначала… потом… наконец») оно член перечисления.'},
+{q:'«Дорога кажется бесконечной». «Кажется» здесь — ...',
+ o:['Вводное слово, выделяется запятой','Сказуемое, не выделяется','Частица','Вводное предложение'],a:1,
+ exp:'Здесь «кажется» — сказуемое: к нему задаётся вопрос «что делает?». Вводным оно бывает в значении «вероятно»: «Кажется, будет дождь».'},
+{q:'Чем вводные предложения отличаются от вводных слов?',
+ o:['Они являются членами предложения','Они всегда содержат вопрос','Они выражают те же значения, но в форме целого предложения','Они не выделяются знаками'],a:2,
+ exp:'Вводное предложение выражает то же отношение говорящего, но развёрнуто: «Как известно, ...», «К нашей общей радости, ...».'},
+{q:'Вводное предложение с вопросом или восклицанием на письме выделяется...',
+ o:['Только запятой','Тире или скобками','Двоеточием','Никак'],a:1,
+ exp:'Обычный случай — запятая; если вводное предложение содержит вопрос или восклицание, его ставят в тире или в скобки.'}
+];
+var TOTAL=QUIZ.length, KEY='vvw-quiz-lb';
+var box=document.getElementById('quizCard');if(!box)return;
+function byId(id){return document.getElementById(id)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var state={i:0,score:0,answered:false,t0:0};
+// ------- старт -------
+var nameInp=byId('playerName');
+try{nameInp.value=localStorage.getItem('vvw-quiz-name')||''}catch(e){}
+byId('quizGo').onclick=function(){
+  var n=nameInp.value.trim();
+  if(!n){nameInp.focus();toast('Впишите свой ник');return;}
+  try{localStorage.setItem('vvw-quiz-name',n)}catch(e){}
+  state={i:0,score:0,answered:false,t0:Date.now()};
+  byId('quizStart').hidden=true;byId('quizDone').hidden=true;byId('quizPlay').hidden=false;
+  showQ();
+  setTimeout(function(){try{smoothTo(absTop(byId('quizCard'))-20)}catch(e){}},60);
+};
+// Enter в поле имени запускает тест
+nameInp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();byId('quizGo').click();}});
+// Кнопка баннера «Пройти тест →» в конце зала «Один факт — пять подач»
+(function(){
+  var gq=byId('goQuiz');if(!gq)return;
+  gq.addEventListener('click',function(){
+    var q=byId('quiz');if(q)smoothTo(absTop(q)-14);
+    setTimeout(function(){try{nameInp.focus({preventScroll:true})}catch(e){try{nameInp.focus()}catch(e2){}}},700);
+  });
+})();
+// ------- вопрос -------
+function showQ(){
+  var q=QUIZ[state.i];state.answered=false;
+  byId('quizFill').style.width=(state.i/TOTAL*100)+'%';
+  byId('quizStep').textContent='Вопрос '+(state.i+1)+' из '+TOTAL+' • Баллов: '+state.score;
+  byId('quizQ').textContent=(state.i+1)+'. '+q.q;
+  byId('quizExp').hidden=true;byId('quizNext').hidden=true;
+  var wrap=byId('quizOpts');wrap.innerHTML='';
+  q.o.forEach(function(txt,ix){
+    var b=document.createElement('button');b.className='opt';
+    b.innerHTML='<b>'+String.fromCharCode(1040+ix)+'</b><span>'+esc(txt)+'</span>';
+    b.onclick=function(){answer(ix,b)};
+    wrap.appendChild(b);
+  });
+}
+function answer(ix,btn){
+  if(state.answered)return;state.answered=true;
+  var q=QUIZ[state.i],opts=byId('quizOpts').children;
+  for(var i=0;i<opts.length;i++){opts[i].disabled=true}
+  if(ix===q.a){btn.classList.add('right');state.score++;}
+  else{btn.classList.add('wrong');opts[q.a].classList.add('right');}
+  var ex=byId('quizExp');
+  ex.innerHTML=(ix===q.a?'<b>ВЕРНО!</b> ':'<b>НЕПРАВИЛЬНО!</b> ')+esc(q.exp);
+  ex.hidden=false;
+  byId('quizFill').style.width=((state.i+1)/TOTAL*100)+'%';
+  byId('quizStep').textContent='Вопрос '+(state.i+1)+' из '+TOTAL+' • Баллов: '+state.score;
+  var nx=byId('quizNext');nx.hidden=false;
+  nx.textContent=(state.i===TOTAL-1)?'К результату':'Дальше →';
+  nx.focus();
+}
+byId('quizNext').onclick=function(){
+  if(state.i<TOTAL-1){state.i++;showQ();try{window.scrollBy(0,1)}catch(e){}}
+  else{finish();}
+};
+// ------- результат -------
+function verdict(s){
+  if(s===TOTAL)return 'Безупречно! Все двенадцать вопросов покорились — вводные слова вам больше не страшны.';
+  if(s>=10)return 'Блестящий результат — вы различаете вводные почти на интуитивном уровне.';
+  if(s>=8)return 'Крепкое знание темы: залы экспозиции осмотрены внимательно.';
+  if(s>=5)return 'Хороший фундамент, но витрины со словами-обманщиками стоит пересмотреть ещё раз.';
+  return 'Самое время вернуться к началу экспозиции — залы подскажут все ответы.';
+}
+function finish(){
+  var ms=Date.now()-state.t0,n=nameInp.value.trim()||'Гость тура';
+  byId('quizPlay').hidden=true;byId('quizDone').hidden=false;
+  byId('quizTitle').textContent='Тест пройден, '+n+'!';
+  byId('quizScore').textContent=state.score+' / '+TOTAL;
+  byId('quizMsg').textContent=verdict(state.score);
+  var pct=Math.round(state.score/TOTAL*100);
+  var ring=byId('scoreRing'),C=2*Math.PI*52;
+  ring.querySelector('.pct').textContent=pct+'%';
+  var fgc=ring.querySelector('.fgc');
+  fgc.style.strokeDasharray=C;
+  fgc.style.strokeDashoffset=C*(1-state.score/TOTAL);
+  byId('quizMeta').textContent='Время: '+Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+  saveResult(n,state.score,ms);
+  renderLb();
+}
+byId('quizAgain').onclick=function(){
+  byId('quizDone').hidden=true;byId('quizStart').hidden=false;
+  window.scrollTo({top:document.getElementById('quiz').offsetTop-70,behavior:'smooth'});
+};
+byId('quizToLb').onclick=function(){
+  document.querySelector('.lb-card').scrollIntoView({behavior:'smooth',block:'center'});
+};
+// ------- таблица рейтинга -------
+function saveResult(n,s,ms){
+  var lb=[];try{lb=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  lb.push({n:n,s:s,t:TOTAL,ms:ms,d:Date.now()});
+  try{localStorage.setItem(KEY,JSON.stringify(lb))}catch(e){}
+  toast('Результат внесён в таблицу рейтинга');
+}
+function sortedLb(){
+  var lb=[];try{lb=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  return lb.sort(function(a,b){return b.s-a.s||a.ms-b.ms||b.d-a.d});
+}
+function fmtDate(t){
+  return new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function renderLb(){
+  var lb=sortedLb().slice(0,10),body=byId('lbBody');
+  body.innerHTML='';byId('lbEmpty').hidden=lb.length>0;byId('lbTable').hidden=lb.length===0;
+  var medals=['🥇','🥈','🥉'];
+  lb.forEach(function(r,i){
+    var tr=document.createElement('tr');
+    if(i===lb.length-1&&r.d===Math.max.apply(null,lb.map(function(x){return x.d})))tr.className='you';
+    var pct=Math.round(r.s/r.t*100)+'%';
+    tr.innerHTML='<td class="num">'+(i<3?'<span class="medal">'+medals[i]+'</span>':(i+1))+'</td><td>'+esc(r.n)+'</td>'
+      +'<td class="pts">'+r.s+' из '+r.t+'</td><td class="pct">'+pct+'</td><td class="dat">'+fmtDate(r.d)+'</td>';
+    body.appendChild(tr);
+  });
+}
+byId('lbClear').onclick=function(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  renderLb();toast('Таблица рейтинга очищена');
+};
+renderLb();
+// ------- клавиши 1–4 и Enter -------
+document.addEventListener('keydown',function(e){
+  if(byId('quizPlay').hidden)return;
+  var opts=byId('quizOpts').children;
+  if(!state.answered&&e.key>='1'&&e.key<='4'){
+    var i=+e.key-1;if(opts[i]&&!opts[i].disabled)opts[i].click();
+  }
+  if(state.answered&&e.key==='Enter'&&!byId('quizNext').hidden){e.preventDefault();byId('quizNext').click();}
+});
+})();
+</script><script>
+// Страховка: если браузер всё же начал выделять текст — мгновенно снимаем выделение,
+// чтобы ни на одном экране не появлялась подсвеченная плашка над строками
+document.addEventListener('selectionchange',function(){
+  try{var ae0=document.activeElement;if(ae0&&(ae0.tagName==='INPUT'||ae0.tagName==='TEXTAREA'))return}catch(_e){}
+  var sel=document.getSelection();
+  if(!sel||!sel.rangeCount)return;
+  var n=sel.anchorNode;
+  if(n){
+    if(n.nodeType===1){
+      var nm=n.nodeName;
+      if(nm==='INPUT'||nm==='TEXTAREA')return;
+      if(n.closest&&n.closest('input,textarea'))return;
+    }else if(n.nodeType===3&&n.parentNode){
+      var nm=n.parentNode.nodeName;
+      if(nm==='INPUT'||nm==='TEXTAREA')return;
+    }
+  }
+  sel.removeAllRanges();
+});
+// Ещё глубже: не даём выделению даже начаться — на части версий Android
+// браузер рисует свою подсветку поверх страницы, игнорируя цвет из CSS,
+// поэтому останавливаем сами события начала выделения и долгого нажатия
+document.addEventListener('selectstart',function(e){
+  var n=e.target;
+  if(n&&n.closest&&n.closest('input,textarea'))return;
+  try{var ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return}catch(_e){}
+  e.preventDefault();
+});
+document.addEventListener('contextmenu',function(e){
+  var n=e.target;
+  if(n&&n.closest&&n.closest('input,textarea'))return;
+  e.preventDefault();
+});
+</script><script>
+// Аварийное включение поля имени: убираем любые запреты и сами ставим курсор по касанию
+(function(){
+  var inp=document.getElementById('playerName');
+  if(!inp)return;
+  try{inp.removeAttribute('readonly')}catch(e){}
+  try{inp.disabled=false}catch(e){}
+  try{inp.setAttribute('inputmode','text')}catch(e){}
+  function force(e){
+    try{inp.focus({preventScroll:true})}catch(err){try{inp.focus()}catch(e2){}}
+  }
+  try{inp.addEventListener('touchstart',force,{passive:true})}catch(e){}
+  try{inp.addEventListener('touchend',force,{passive:true})}catch(e){}
+  try{inp.addEventListener('click',force)}catch(e){}
+})();
+</script><script>
+// ============ Финальный слой: просмотрщик, навигация, индикаторы ============
+// --- Просмотрщик как настоящая галерея: стрелки, счётчик, клавиатура, свайп ---
+(function(){
+  var lbEl=document.getElementById('lb');
+  if(!lbEl)return;
+  var imgs=[].slice.call(document.querySelectorAll('.ph img'));
+  var cur=-1;
+  var prev=document.createElement('button');prev.className='nav prev';prev.type='button';
+  prev.setAttribute('aria-label','Предыдущий снимок');prev.textContent='‹';
+  var next=document.createElement('button');next.className='nav next';next.type='button';
+  next.setAttribute('aria-label','Следующий снимок');next.textContent='›';
+  var counter=document.createElement('div');counter.className='counter';
+  lbEl.appendChild(prev);lbEl.appendChild(next);lbEl.appendChild(counter);
+  function stop(e){e.stopPropagation()}
+  prev.addEventListener('click',stop);next.addEventListener('click',stop);
+  prev.addEventListener('click',function(){show(cur-1)});
+  next.addEventListener('click',function(){show(cur+1)});
+  function show(i){
+    if(!imgs.length)return;
+    cur=(i+imgs.length)%imgs.length;
+    var im=imgs[cur];
+    lbEl.querySelector('img').src=im.src;
+    lbEl.querySelector('.cap').textContent=im.alt;
+    counter.textContent=(cur+1)+' / '+imgs.length;
+    lbEl.style.display='flex';
+    lbEl.classList.remove('showing');void lbEl.offsetWidth;lbEl.classList.add('showing');
+  }
+  // Перехватываем старый lb(): вместо одиночного снимка — вся лента тура
+  window.lb=function(img){show(imgs.indexOf(img)>=0?imgs.indexOf(img):0)};
+  // Клавиатура
+  document.addEventListener('keydown',function(e){
+    if(lbEl.style.display!=='flex')return;
+    if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();show(cur+1)}
+  });
+  // Свайп
+  var sx=null;
+  lbEl.addEventListener('touchstart',function(e){if(e.target.closest('.nav,.x'))return;sx=e.touches[0].clientX},{passive:true});
+  lbEl.addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));
+  },{passive:true});
+})();
+// --- Меню: подсветка текущего зала + индикатор «Зал N» ---
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#menuPanel a[href^="#"]'));
+  var halls=[].slice.call(document.querySelectorAll('.hall, .cover'));
+  function absT(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var y=window.scrollY+Math.min(window.innerHeight*0.35,300),best=null;
+      halls.forEach(function(h){if(absT(h)<=y)best=h});
+      var id=best?best.id:'';
+      links.forEach(function(a){
+        var on=a.getAttribute('href')==='#'+id;
+        a.classList.toggle('on',on);
+      });
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+// --- Меню: номера залов перед названиями ---
+(function(){
+  var nums={intro:'I',z1:'1',z2:'2',z3:'3',z4:'4',z5:'5',z6:'6',z7:'7'};
+  document.querySelectorAll('#menuPanel a').forEach(function(a){
+    var href=a.getAttribute('href')||'';
+    var id=href.slice(1);
+    if(nums[id]&&!a.querySelector('.mnum')){
+      var s=document.createElement('span');s.className='mnum';
+      s.textContent=(nums[id]==='I'?'':'Зал '+nums[id]+' · ');
+      a.insertBefore(s,a.firstChild);
+    }
+  });
+})();
+// Автоскрытие плавающих кнопок при прокрутке вниз (появляются при прокрутке вверх)
+(function(){
+  var btns=[document.getElementById('menuBtn'),document.getElementById('navDown'),document.getElementById('navUp')].filter(Boolean);
+  if(!btns.length)return;
+  var lastY=window.scrollY;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY,hide=y>lastY&&y>300;
+    if(Math.abs(y-lastY)>2)lastY=y;
+    for(var i=0;i<btns.length;i++){
+      btns[i].style.transition='opacity .25s ease';
+      btns[i].style.opacity=hide?'0':'1';
+      btns[i].style.pointerEvents=hide?'none':'';
+    }
+  },{passive:true});
+})();
+</script><script>
+// ===== Переключатель тем: палитра в меню + плавающая кнопка =====
+(function(){
+  var THEMES=[['','Классика','#c9a24b'],['day','День','#f97316'],['green','Изумруд','#3e7d4f'],
+    ['amber','Мёд','#e0a63d'],['neon','Неон','#00e5ff'],['amethyst','Аметист','#a78bfa'],
+    ['azure','Лазурь','#38bdf8'],['ruby','Закат','#fb7185']];
+  var cur=null;
+  function apply(id){
+    if(cur)document.body.classList.remove(cur);
+    cur=id;
+    if(id)document.body.classList.add(id);
+    try{localStorage.setItem('vvw-theme',id)}catch(e){}
+    var bs=document.querySelectorAll('.sw');
+    for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-th')===id)}
+  }
+  function buildRow(container){
+    if(!container)return;
+    for(var i=0;i<THEMES.length;i++){
+      var t=THEMES[i];
+      var b=document.createElement('button');
+      b.type='button';b.className='sw';b.title=t[1];
+      b.setAttribute('data-th',t[0]);
+      b.style.setProperty('--sw',t[2]);
+      b.onclick=function(){apply(this.getAttribute('data-th'))};
+      container.appendChild(b);
+    }
+  }
+  buildRow(document.getElementById('menuThemes'));
+  var pop=document.createElement('div');pop.id='themePop';
+  var rowWrap=document.createElement('div');rowWrap.className='themeRow';
+  pop.appendChild(rowWrap);buildRow(rowWrap);
+  var fab=document.createElement('button');
+  fab.id='themeFab';fab.type='button';fab.title='Сменить тему';fab.textContent='◑';
+  fab.onclick=function(e){e.stopPropagation();pop.classList.toggle('open')};
+  document.addEventListener('click',function(e){
+    if(pop.classList.contains('open')&&!pop.contains(e.target))pop.classList.remove('open');
+  });
+  document.body.appendChild(pop);document.body.appendChild(fab);
+  // автоскрытие кнопки тем при прокрутке вниз (как у других плавающих кнопок)
+  var lastY=window.scrollY;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY,hide=y>lastY&&y>300;
+    if(Math.abs(y-lastY)>2)lastY=y;
+    fab.style.transition='opacity .25s ease';
+    fab.style.opacity=hide?'0':'1';
+    fab.style.pointerEvents=hide?'none':'';
+    if(hide)pop.classList.remove('open');
+  },{passive:true});
+  var saved='';try{saved=localStorage.getItem('vvw-theme')||''}catch(e){}
+  apply(saved);
+})();
+</script></body>
+</html>
