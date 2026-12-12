@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стили речи — виртуальный тур</title>
+<style>
+:root{
+  --bg:#14100c; --bg2:#1d1712; --panel:#221b13; --panel2:#2b2118;
+  --ink:#f0e6d2; --ink2:#c9b99a; --line:#4a3b26;
+  --gold:#d4af37; --gold2:#f5d67b;
+  --grad-a:#d4af37; --grad-b:#f5e6a8; --grad-c:#c98a2d;
+  --accent:#e0b04a; --ok:#7fb069; --bad:#c96a5a;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+body[data-theme="graphite"]{
+  --bg:#10141a; --bg2:#161c24; --panel:#1b2330; --panel2:#232e3f;
+  --ink:#e8eef6; --ink2:#a9b8cc; --line:#33435c;
+  --grad-a:#7fc7ff; --grad-b:#d7ecff; --grad-c:#4d8fd1;
+  --gold:#8fc6e8; --gold2:#cfe9ff; --accent:#7fc7ff;
+}
+body[data-theme="parchment"]{
+  --bg:#f3ead8; --bg2:#eadfc7; --panel:#fbf5e8; --panel2:#f1e6cf;
+  --ink:#3a2c18; --ink2:#6d5940; --line:#c9b28a;
+  --grad-a:#a3641d; --grad-b:#d99b2b; --grad-c:#7a4a12;
+  --gold:#a3641d; --gold2:#c98a2d; --accent:#a3641d;
+  --shadow:0 10px 30px rgba(120,90,40,.18);
+}
+body[data-theme="azure"]{
+  --bg:#0c1220; --bg2:#111a2e; --panel:#16223b; --panel2:#1d2c4c;
+  --ink:#e9f2ff; --ink2:#9fb4d8; --line:#2e4470;
+  --grad-a:#6ee7ff; --grad-b:#c4b5fd; --grad-c:#3b82f6;
+  --gold:#6ee7ff; --gold2:#c4b5fd; --accent:#6ee7ff;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
+  color:var(--ink); font-family:'Georgia','Times New Roman',serif;
+  line-height:1.75; min-height:100vh; transition:background .4s,color .4s;
+}
+.gtext{
+  background:linear-gradient(92deg,var(--grad-a),var(--grad-b) 45%,var(--grad-c));
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+/* ── Шапка и меню ─────────────────────────── */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  background:linear-gradient(90deg,var(--panel) 0%,var(--panel2) 100%);
+  border-bottom:1px solid var(--line); box-shadow:var(--shadow);
+  transition:transform .35s ease;
+}
+header.hidden{transform:translateY(-110%)}
+.bar{display:flex; align-items:center; gap:12px; padding:10px 16px}
+.burger{
+  background:none; border:1px solid var(--line); color:var(--ink);
+  font-size:20px; width:42px; height:42px; border-radius:10px; cursor:pointer;
+}
+.burger:hover{border-color:var(--gold); color:var(--gold2)}
+.bar-title{font-weight:bold; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.theme-select{
+  margin-left:auto; background:var(--bg); color:var(--ink);
+  border:1px solid var(--line); border-radius:10px; padding:8px 10px;
+  font-family:inherit; font-size:14px; cursor:pointer;
+}
+nav{max-height:0; overflow:hidden; transition:max-height .35s ease}
+nav.open{max-height:70vh; overflow-y:auto}
+.nav-wrap{padding:6px 16px 14px; display:grid; grid-template-columns:1fr 1fr; gap:4px 18px}
+@media(max-width:640px){.nav-wrap{grid-template-columns:1fr}}
+.nav-head{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); margin:8px 0 2px}
+nav a{
+  display:block; color:var(--ink); text-decoration:none; padding:6px 10px;
+  border-radius:8px; font-size:15px;
+}
+nav a:hover{background:var(--panel2); color:var(--gold2)}
+/* ── Общие блоки ─────────────────────────── */
+main{max-width:900px; margin:0 auto; padding:90px 18px 60px}
+.hero{
+  text-align:center; padding:56px 18px 40px; border:1px solid var(--line);
+  border-radius:18px; background:radial-gradient(ellipse at 50% 0%,var(--panel2),var(--panel));
+  box-shadow:var(--shadow); margin-bottom:34px;
+}
+.hero .small{color:var(--ink2); font-size:15px; letter-spacing:.06em}
+.hero h1{font-size:clamp(28px,5vw,44px); margin:10px 0 6px}
+.hero .sub{font-size:clamp(15px,2.4vw,19px); color:var(--ink2); margin-bottom:10px}
+.hero .years{font-size:clamp(20px,3vw,28px); letter-spacing:.2em; margin:6px 0 18px}
+.hero .credits{font-size:14.5px; color:var(--ink2); line-height:1.8}
+section{margin:46px 0; scroll-margin-top:90px}
+.hall-tag{
+  display:inline-block; font-size:13.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--gold2); border:1px solid var(--line); border-radius:999px; padding:4px 14px; margin-bottom:8px;
+}
+h2{font-size:clamp(23px,3.6vw,32px); margin-bottom:14px}
+h3{font-size:clamp(18px,2.6vw,23px); margin:22px 0 10px; color:var(--gold2)}
+p{margin:12px 0}
+ul,ol{margin:10px 0 10px 24px}
+li{margin:6px 0}
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  padding:18px 20px; margin:16px 0; box-shadow:var(--shadow);
+}
+.fact{
+  background:linear-gradient(120deg,var(--panel2),var(--panel));
+  border:1px solid var(--line); border-left:4px solid var(--gold);
+  border-radius:12px; padding:14px 18px; margin:18px 0;
+}
+.fact b{color:var(--gold2)}
+hr.thin{border:none; border-top:1px dashed var(--line); margin:22px 0}
+.btn{
+  display:inline-block; background:linear-gradient(92deg,var(--grad-a),var(--grad-c));
+  color:#14100c; font-weight:bold; border:none; font-family:inherit;
+  padding:12px 26px; border-radius:12px; font-size:16px; cursor:pointer;
+  box-shadow:var(--shadow); transition:transform .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:none; color:var(--ink); border:1px solid var(--line)}
+.btn.ghost:hover{color:var(--gold2); border-color:var(--gold)}
+.cta{
+  text-align:center; padding:34px 20px; border:1px solid var(--line); border-radius:18px;
+  background:radial-gradient(ellipse at 50% 100%,var(--panel2),var(--panel)); margin:40px 0;
+}
+/* Экспонаты (рисунки-карточки) */
+figure{margin:20px 0}
+.exhibit{
+  height:170px; border-radius:14px; border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  padding:0 14px; overflow:hidden;
+  font-size:clamp(22px, 8.5vw, 64px);
+  font-family:Georgia,serif; box-shadow:var(--shadow);
+}
+.exhibit.e1{background:linear-gradient(135deg,#4a3b26,#8a6d3b)}
+.exhibit.e2{background:linear-gradient(135deg,#2b2118,#5c4630)}
+.exhibit.e3{background:linear-gradient(135deg,#1d1712,#3f3222)}
+.exhibit.e4{background:linear-gradient(135deg,#3b3020,#6b5535)}
+.exhibit.e5{background:linear-gradient(135deg,#57442a,#94753f)}
+.exhibit span{color:rgba(255,255,255,.85); text-shadow:0 2px 8px rgba(0,0,0,.5)}
+figcaption{font-size:14.5px; color:var(--ink2); margin-top:8px; text-align:center}
+figcaption b{color:var(--ink)}
+/* Сравнительная таблица */
+.table-wrap{overflow-x:auto; margin:18px 0}
+table{border-collapse:collapse; width:100%; min-width:640px; font-size:14.5px}
+th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+th{background:var(--panel2); color:var(--gold2); font-weight:bold}
+td{background:var(--panel)}
+/* Хронология */
+.timeline{border-left:2px solid var(--gold); margin:20px 0 20px 10px; padding-left:24px}
+.tl-item{position:relative; margin:18px 0}
+.tl-item::before{
+  content:""; position:absolute; left:-33px; top:8px; width:14px; height:14px;
+  border-radius:50%; background:linear-gradient(135deg,var(--grad-a),var(--grad-c));
+  border:2px solid var(--bg);
+}
+.tl-year{font-weight:bold; color:var(--gold2); font-size:19px}
+/* Тест */
+.q-box{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:14px 0; box-shadow:var(--shadow)}
+.q-text{font-size:18px; font-weight:bold; margin-bottom:12px}
+.opt{
+  display:block; width:100%; text-align:left; background:var(--bg); color:var(--ink);
+  border:1px solid var(--line); border-radius:10px; padding:11px 14px; margin:8px 0;
+  font-family:inherit; font-size:15.5px; cursor:pointer; transition:.15s;
+}
+.opt:hover:not(:disabled){border-color:var(--gold); color:var(--gold2)}
+.opt:disabled{cursor:default; opacity:.85}
+.opt.correct{border-color:var(--ok); background:rgba(127,176,105,.18); color:var(--ok); font-weight:bold}
+.opt.wrong{border-color:var(--bad); background:rgba(201,106,90,.15); color:var(--bad)}
+.progress{height:8px; background:var(--bg); border:1px solid var(--line); border-radius:99px; overflow:hidden; margin:10px 0}
+.progress div{height:100%; background:linear-gradient(90deg,var(--grad-a),var(--grad-c)); width:0; transition:width .3s}
+.pct{font-size:13.5px; color:var(--ink2); margin-bottom:6px}
+.name-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:12px 0}
+.name-row input{
+  background:var(--bg); border:1px solid var(--line); color:var(--ink);
+  border-radius:10px; padding:11px 14px; font-family:inherit; font-size:15.5px; flex:1; min-width:200px;
+}
+.result-box{display:none; text-align:center; padding:22px}
+.result-box .big{font-size:52px; font-weight:bold}
+.result-box .grade{font-size:22px; color:var(--gold2); margin:6px 0}
+/* Рейтинг */
+table.rating td,table.rating th{text-align:left}
+.rate-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+/* Галерея */
+.gallery-section{margin:26px 0}
+.gallery-section h3{margin-top:18px}
+.gal-row{display:flex; gap:14px; flex-wrap:wrap}
+.gal-card{
+  flex:1 1 220px; min-width:200px; border:1px solid var(--line); border-radius:14px;
+  overflow:hidden; box-shadow:var(--shadow); background:var(--panel);
+}
+.gal-card .g-top{height:110px; display:flex; align-items:center; justify-content:center; font-size:40px}
+.gal-card .g-cap{padding:10px 14px; font-size:14px; color:var(--ink2)}
+.g1{background:linear-gradient(135deg,#5c4630,#8a6d3b)}
+.g2{background:linear-gradient(135deg,#3f3222,#57442a)}
+.g3{background:linear-gradient(135deg,#4a3b26,#6b5535)}
+.g4{background:linear-gradient(135deg,#2b2118,#4a3b26)}
+.g5{background:linear-gradient(135deg,#6b5535,#94753f)}
+.g6{background:linear-gradient(135deg,#3b3020,#5c4630)}
+.gal-card .g-top span{color:rgba(255,255,255,.9); text-shadow:0 2px 8px rgba(0,0,0,.5)}
+/* Тосты */
+#toasts{position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:99; display:flex; flex-direction:column; gap:8px; align-items:center}
+.toast{
+  background:var(--panel2); border:1px solid var(--gold); color:var(--ink);
+  padding:10px 20px; border-radius:12px; box-shadow:var(--shadow); font-size:14.5px;
+  animation:tin .3s ease;
+}
+@keyframes tin{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
+/* Кнопки вниз/вверх */
+.fab{
+  position:fixed; right:18px; z-index:40; width:46px; height:46px; border-radius:50%;
+  border:1px solid var(--line); background:var(--panel); color:var(--gold2);
+  font-size:20px; cursor:pointer; box-shadow:var(--shadow);
+}
+#fabDown{bottom:20px} #fabUp{bottom:76px; display:none}
+/* Салют */
+.confetti{position:fixed; top:-14px; z-index:98; width:9px; height:14px; opacity:.95; pointer-events:none; animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(660deg); opacity:.4}}
+footer{border-top:1px solid var(--line); margin-top:50px; padding:22px 18px; text-align:center; color:var(--ink2); font-size:14px}
+</style>
+</head>
+<body data-theme="classic">
+
+<header id="topbar">
+  <div class="bar">
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <div class="bar-title gtext">Стили речи — виртуальный тур</div>
+    <select class="theme-select" id="themeSelect" title="Тема оформления">
+      <option value="classic">Тема: Летопись (золото)</option>
+      <option value="graphite">Тема: Графит</option>
+      <option value="parchment">Тема: Пергамент</option>
+      <option value="azure">Тема: Лазурит</option>
+    </select>
+  </div>
+  <nav id="nav">
+    <div class="nav-wrap">
+      <div>
+        <div class="nav-head">Экспозиция</div>
+        <a href="#intro">Введение</a>
+        <a href="#hall1">Понятие стиля</a>
+        <a href="#hall2">Разговорный стиль</a>
+        <a href="#hall3">Научный стиль</a>
+        <a href="#hall4">Официально-деловой стиль</a>
+        <a href="#hall5">Публицистический стиль</a>
+        <a href="#hall6">Художественный стиль</a>
+        <a href="#hall7">Стили на практике</a>
+        <a href="#test">Тест и рейтинг</a>
+      </div>
+      <div>
+        <div class="nav-head">Дополнительно</div>
+        <a href="#conclusion">Заключение</a>
+        <a href="#timeline">Хронология</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#lit">Литература</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="small">Проект по русскому языку</div>
+  <h1 class="gtext">Пять стилей русской речи</h1>
+  <div class="sub">функциональные стили: сферы, черты, жанры и живые примеры</div>
+  <div class="years gtext">от Ломоносова — до ленты новостей</div>
+  <div class="credits">
+    Проект «Цифровая летопись стилей речи»<br>
+    Выполнил: Бойко Родион Павлович<br>
+    Томск — 2026
+  </div>
+</div>
+
+<div class="hall-tag">Экспозиция</div>
+<section id="intro">
+  <h2 class="gtext">Введение</h2>
+  <p>Началось с мелочи: я пересказал один и тот же эпизод трижды — другу в чате, в докладе по физике и в сочинении. И вдруг понял, что написал не три варианта одного текста, а три разных стиля речи: в чате — обрывки фраз и смайлы, в докладе — термины и цифры, в сочинении — образы и сравнения. Язык один, а «одежды» на нём разные. Так у меня появился список: пять стилей, у каждого своя сфера, свои правила и свои жанры. Я свёл найденное в одну цифровую летопись с примерами и подписями. Практический смысл простой: чтобы к экзамену и к сочинениям не вспоминать признаки стилей по памяти, а открыть готовый «музей» и пройтись по залам. И чтобы летопись можно было наращивать новыми примерами, не переделывая заново.</p>
+  <div class="card">
+    <p><b>Цель проекта:</b> изучить пять функциональных стилей русской речи — их признаки, сферы употребления и жанры — и собрать их в цифровую летопись.</p>
+    <p><b>Что конкретно нужно было сделать:</b></p>
+    <ul>
+      <li>разобраться, что такое функциональный стиль и откуда взялось само понятие;</li>
+      <li>по каждому из пяти стилей собрать сферу, функцию, черты и жанры;</li>
+      <li>подобрать живые примеры — от чата с другом до приказа и статьи;</li>
+      <li>сложить из этого цифровую летопись — с примерами, сравнительной таблицей и тестом.</li>
+    </ul>
+    <p><b>Материалы и методы.</b> Источники — школьные учебники русского языка, толковые и стилистические словари, портал «Грамота.ру», открытые энциклопедические статьи. Часть примеров я придумал сам по образцу реальных текстов; там, где пример типовой (заявление, приказ), я взял стандартную форму. Отдельная честная оговорка: примеры «из жизни» (смс, пост, чат) — иллюстративные, то есть составленные по типичным образцам, а не скопированные дословно откуда-то.</p>
+  </div>
+</section>
+
+<div class="hall-tag">Зал 1 · понятие</div>
+<section id="hall1">
+  <h2 class="gtext">Зал 1. Что такое стиль и откуда он взялся</h2>
+  <p>Функциональный стиль — это разновидность языка, которая обслуживает определённую сферу общения (быт, науку, дело, политику, искусство) и имеет собственные черты: отбор слов, типичные конструкции и даже типичные жанры. Слово «стиль» здесь не про красоту, а про уместность: текст «в стиле» — значит, он соответствует месту, задаче и слушателю.</p>
+  <p>Родословная у понятия солидная. Ещё Михаил Васильевич Ломоносов в 1758 году предложил знаменитую «теорию трёх штилей»: высокий, средний и низкий слог. Это не совсем современные стили — скорее, деление лексики по «высоте», — но именно с него началась русская стилистика. Пять привычных сегодня функциональных стилей (разговорный, научный, официально-деловой, публицистический, художественный) оформились как научное понятие уже в XX веке, когда стилистикой занялись академические лингвисты — об этом подробнее в хронологии.</p>
+  <figure>
+    <div class="exhibit e1"><span>Р · Н · Д · П · Х</span></div>
+    <figcaption><b>Рис. 1. Пять стилей одной речи.</b> Один язык, пять «одежд»: выбор зависит от того, <i>где</i> и <i>зачем</i> мы говорим.</figcaption>
+  </figure>
+  <div class="fact"><b>Интересный факт.</b> Стили не «выдумали» по договорённости — они сложились сами, потому что у разных сфер общения разные задачи. Суд выслушивает приговоры, а не анекдоты; дружеский чат не живёт по форме приказа. Стиль — это способ языка подстроиться под задачу.</div>
+</section>
+
+<div class="hall-tag">Зал 2 · разговорный</div>
+<section id="hall2">
+  <h2 class="gtext">Зал 2. Разговорный стиль</h2>
+  <p>С него всё начинается, потому что он — самый первый стиль в жизни каждого человека: им мы говорим дома, с друзьями, в очереди, в чатах. Сфера — быт и неофициальное общение; главная функция — не передача информации сама по себе, а <b>общение</b>: поддержать контакт, поделиться настроением.</p>
+  <p>Черты стиля видны даже в письменном «потомке» — переписке: неполные предложения («Куда?», «Уже выхожу»), эмоциональные слова и частицы («ну», «вообще-то», «представляешь»), просторечия, вставные слова, перескакивание с темы на тему. Жанры — бытовая беседа, письмо другу, личная переписка. Кстати, о переписке: когда я расшифровывал собственные сообщения за месяц, выяснилось, что больше половины предложений в них неполные. В сочинении такой текст «срезали» бы за неполноту, а в чате он единственно уместен — вот вам и стилистическая пропасть между двумя метрами друг от друга.</p>
+  <figure>
+    <div class="exhibit e2"><span>«Ну ты где?»</span></div>
+    <figcaption><b>Рис. 2. Голос переписки.</b> Неполные фразы, эмоции, перескакивание с темы на тему — разговорный стиль узнаётся мгновенно.</figcaption>
+  </figure>
+</section>
+
+<div class="hall-tag">Зал 3 · научный</div>
+<section id="hall3">
+  <h2 class="gtext">Зал 3. Научный стиль</h2>
+  <p>Сфера — наука, образование, техника. Главная функция — точно передать информацию и обосновать её. Отсюда черты: термины, логичность и строгая последовательность изложения, объективность (без «мне кажется»), смысловая точность, обилие цифр, таблиц и графиков. Эмоциям здесь не место: даже восторг от открытия учёный напишет сухо — «результат достоверен».</p>
+  <p>Жанры — статья, доклад, реферат, учебник, диссертация, энциклопедия. У стиля есть подстили: собственно научный, научно-учебный (учебники — они попроще), научно-популярный (о науке «для всех», тут уже допустимы сравнения и яркие образы). Самый честный способ почувствовать стиль — сравнить: учебное определение «вода — жидкость без цвета и запаха» и разговорное «вода, в смысле, ну, эта прозрачная жидкость, из крана» описывают одно и то же — а звучат как из двух разных миров.</p>
+  <figure>
+    <div class="exhibit e3"><span>∑ ⇄ H₂O</span></div>
+    <figcaption><b>Рис. 3. Язык формул.</b> Термины, цифры и графики — визитная карточка научного стиля.</figcaption>
+  </figure>
+</section>
+
+<div class="hall-tag">Зал 4 · деловой</div>
+<section id="hall4">
+  <h2 class="gtext">Зал 4. Официально-деловой стиль</h2>
+  <p>Сфера — право, управление, делопроизводство. Функция — точно и однозначно зафиксировать положение дел: кто, что, когда и на каком основании. Стиль самый стандартизированный из всех: устойчивые обороты («в связи с вышеизложенным», «на основании приказа»), отглагольные существительные, канцелярская лексика, полное отсутствие эмоций. Здесь это не порок, а защита: приказа, который каждый поймёт по-своему, не существует в принципе.</p>
+  <p>Жанры — заявление, приказ, договор, инструкция, закон, расписка, характеристика. Любопытная деталь, которую я заметил, пока собирал материалы: деловой стиль — единственный, где мы почти всегда переписываем готовый шаблон, а не сочиняем с нуля. Форму заявления я не «придумывал» — взял стандартную, потому что так устроен сам стиль: стандарт здесь и есть качество.</p>
+  <figure>
+    <div class="exhibit e4"><span>«Настоящим…»</span></div>
+    <figcaption><b>Рис. 4. Язык приказа.</b> Клише, даты, реквизиты и подписи: в деловом стиле стандарт — не скука, а точность.</figcaption>
+  </figure>
+  <div class="fact"><b>Интересный факт.</b> Слово «канцелярит» — насмешливое название злоупотребления деловым стилем там, где он неуместен, — ввёл в оборот писатель Корней Чуковский. Приказ на «канцелярите» — норма, а поздравление учителя на «канцелярите» — уже комедия.</div>
+</section>
+
+<div class="hall-tag">Зал 5 · публицистика</div>
+<section id="hall5">
+  <h2 class="gtext">Зал 5. Публицистический стиль</h2>
+  <p>Сфера — общество: новости, СМИ, выступления, блог. Двойная функция — <b>информировать и воздействовать</b>: сначала сообщить факт, затем убедить читателя в его значении. Отсюда характерный набор средств: риторические вопросы и восклицания, призывы, яркие заголовки, оценочные слова, цитаты и цифры для веса.</p>
+  <p>Жанры — заметка, статья, репортаж, интервью, эссе, реклама, выступление. Стилистически это самый «пёстрый» из нехудожественных стилей: в одной статье спокойно уживаются научная цифра, деловая формула и разговорное словцо, если всё это работает на убеждение. Проверял на себе: заголовок «Школа переходит на новое расписание» и заголовок «Расписание рухнуло: как теперь выживать старшеклассникам» сообщают почти одно и то же — но первый держит дистанцию, второй уже борется за наше внимание. Это и есть публицистика в действии.</p>
+  <figure>
+    <div class="exhibit e5"><span>«Кто виноват?»</span></div>
+    <figcaption><b>Рис. 5. Язык газетной полосы.</b> Риторические вопросы, призывы и яркие заголовки — публицистика информирует и убеждает одновременно.</figcaption>
+  </figure>
+</section>
+
+<div class="hall-tag">Зал 6 · художественный</div>
+<section id="hall6">
+  <h2 class="gtext">Зал 6. Художественный стиль</h2>
+  <p>Сфера — литература и словесное искусство. Функция особая: не просто сообщить и не просто убедить, а <b>создать образ</b> и вызвать переживание. Главные средства — тропы и фигуры: метафоры, эпитеты, сравнения, олицетворения, ритм и рифма.</p>
+  <p>Самая неожиданная черта, которую я осознал только при подготовке этого зала: художественный стиль может использовать элементы <b>всех остальных стилей</b>. В романе персонаж-учёный говорит научным языком, в повести герой пишет деловую записку, диалог — это чистый разговорный стиль. Ни один другой стиль такой свободы не имеет: научную статью, написанную «поэтическими волнами», вернут на доработку, а роман без разговорных реплик был бы нежизненным.</p>
+  <p>Жанры — стихотворение, рассказ, роман, пьеса, басня. При этом «писать образно» — не синоним фразы «художественный стиль»: важно, чтобы образность работала на замысел, иначе получится пародия.</p>
+  <figure>
+    <div class="exhibit e1"><span>✒ ❝ ❞</span></div>
+    <figcaption><b>Рис. 6. Язык образов.</b> Метафора, эпитет и ритм — инструменты, которых у остальных стилей нет или почти нет.</figcaption>
+  </figure>
+</section>
+
+<div class="hall-tag">Зал 7 · практика</div>
+<section id="hall7">
+  <h2 class="gtext">Зал 7. Стили рядом: как их не перепутать</h2>
+  <p>Самое полезное в этой летописи — не определения, а умение узнавать стиль в живом тексте. Свёл признаки в одну таблицу: ей, как и всему проекту, можно пользоваться на уроках и при подготовке к экзаменам.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Стиль</th><th>Сфера</th><th>Функция</th><th>Опорные признаки</th><th>Жанры</th></tr>
+      <tr><td>Разговорный</td><td>быт, общение</td><td>общение</td><td>неполные фразы, эмоции, просторечия</td><td>беседа, письмо другу, чат</td></tr>
+      <tr><td>Научный</td><td>наука, обучение</td><td>сообщение, доказательство</td><td>термины, логичность, объективность</td><td>статья, доклад, учебник</td></tr>
+      <tr><td>Официально-деловой</td><td>право, управление</td><td>точная фиксация</td><td>клише, стандарт, безэмоциональность</td><td>заявление, приказ, договор</td></tr>
+      <tr><td>Публицистический</td><td>СМИ, общество</td><td>информация + воздействие</td><td>риторические фигуры, призывы, оценки</td><td>статья, репортаж, эссе</td></tr>
+      <tr><td>Художественный</td><td>литература</td><td>образ и переживание</td><td>тропы, фигуры; элементы всех стилей</td><td>рассказ, роман, стихи</td></tr>
+    </table>
+  </div>
+  <p>Мой рабочий приём проверки, которым пользуюсь на контрольных: спросить у текста три вопроса — <i>где</i> такое написано, <i>зачем</i> это написано и <i>какие слова выдают стиль</i>. Если ответы сходятся, стиль определён верно. Если нет — перед вами скорее всего смешанный текст, а такие, как выяснилось в этом зале, встречаются чаще, чем «чистые».</p>
+</section>
+
+<div class="cta">
+  <h3 style="margin-top:0">Залы пройдены — проверьте себя!</h3>
+  <p>Двенадцать вопросов по экспозиции ждут в следующем зале.</p>
+  <a class="btn" href="#test">Пройти тест →</a>
+</div>
+
+<section id="test">
+  <h2 class="gtext">Тест по экспозиции</h2>
+  <div id="testStart" class="card">
+    <p><b>Двенадцать вопросов по всем залам.</b> Результат попадёт в таблицу рейтинга; на каждый вопрос можно ответить один раз — к экспонату, как в настоящем музее, не возвращаются.</p>
+    <p>Каждый верный ответ — один балл. В конце вы увидите свой результат и оценку, а имя попадёт в таблицу рейтинга.</p>
+    <div class="name-row">
+      <input type="text" id="playerName" maxlength="30" placeholder="Ваше имя для таблицы рейтинга">
+      <button class="btn" id="btnStart">Начать тест</button>
+    </div>
+  </div>
+  <div id="testBox" style="display:none">
+    <div class="pct" id="pct">Вопрос 1 из 12 · 0%</div>
+    <div class="progress"><div id="pbar"></div></div>
+    <div class="q-box">
+      <div class="q-text" id="qText"></div>
+      <div id="qOpts"></div>
+    </div>
+    <button class="btn" id="btnNext" style="display:none">Дальше →</button>
+  </div>
+  <div class="card result-box" id="resultBox">
+    <div class="big gtext" id="resScore"></div>
+    <div class="grade" id="resGrade"></div>
+    <div id="resNote" style="color:var(--ink2)"></div>
+    <div class="rate-actions" style="justify-content:center">
+      <button class="btn" id="btnAgain">Пройти ещё раз</button>
+      <button class="btn ghost" id="btnToRating">Смотреть таблицу рейтинга</button>
+    </div>
+  </div>
+  <h3 id="ratingHead">Таблица рейтинга</h3>
+  <div class="table-wrap">
+    <table class="rating" id="ratingTable">
+      <tr><th>Место</th><th>Имя</th><th>Результат</th><th>Точность</th><th>Дата</th></tr>
+    </table>
+  </div>
+  <p id="rateEmpty" style="color:var(--ink2)">Рейтинг пока пуст — станьте первым в зале славы!</p>
+  <div class="rate-actions">
+    <button class="btn ghost" id="btnClear">Очистить таблицу</button>
+  </div>
+</section>
+
+<section id="conclusion">
+  <h2 class="gtext">Заключение</h2>
+  <p>Итог простой: в русском языке пять функциональных стилей, и каждый решает свою задачу — общение, точное сообщение, фиксацию, убеждение или образ. Стилей этих «на бумаге» ровно пять, но в реальной жизни они постоянно перемешиваются, и умение чувствовать границу — уже половина грамотности.</p>
+  <p>Неожиданным в этой работе оказалось для меня то, что стили — не школьная условность. Стоило начать вчитываться в собственные сообщения, объявления и статьи, как «пять одежд» языка стали видны повсюду, включая ленту новостей в телефоне.</p>
+  <p>Из ограничений: часть примеров — составленные по образцу, а не документальные тексты; живые примеры (посты, объявления) меняются каждый день. Летопись собрана по модульному принципу: новые примеры и жанры можно добавлять в залы, не перестраивая структуру, — для этого она и задумана.</p>
+</section>
+
+<section id="timeline">
+  <h2 class="gtext">Хронология: ключевые вехи стилистики</h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-year">1758</div><div>М. В. Ломоносов формулирует «теорию трёх штилей» — первый шаг русской стилистики. Вилку дат внутри самой теории уточнял дольше всего: работа печаталась по частям, и в изданиях 1750-х встречаются разные годы.</div></div>
+    <div class="tl-item"><div class="tl-year">XIX век</div><div>Расцвет газет и журналов: публицистический стиль складывается в самостоятельную силу на страницах периодики.</div></div>
+    <div class="tl-item"><div class="tl-year">1920–1930-е</div><div>Стандартизация делового языка; наука о языке переходит на функциональные рельсы.</div></div>
+    <div class="tl-item"><div class="tl-year">1950–1960-е</div><div>Функциональная стилистика оформляется как наука: труды В. В. Виноградова и его последователей закрепляют представление о стилях как о целостных системах.</div></div>
+    <div class="tl-item"><div class="tl-year">1970-е</div><div>М. Н. Кожина обосновывает системность научного стиля — понятие «функциональный стиль» становится общепринятым.</div></div>
+    <div class="tl-item"><div class="tl-year">2000-е — наши дни</div><div>Интернет рождает новые гибриды: посты, чаты, реклама в ленте. Стилисты спорят, чем считать такие тексты — новыми стилями или смешением старых; единого ответа пока нет.</div></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2 class="gtext">Галерея. Цифровая летопись стилей</h2>
+  <p>Экспонаты сгруппированы по тем же линиям, что и залы экспозиции; часть примеров — составленные по образцу, это отмечено в подписи.</p>
+  <div class="gallery-section">
+    <h3>Раздел 1. Язык в пяти одеждах</h3>
+    <div class="gal-row">
+      <div class="gal-card"><div class="g-top g1"><span>🗣</span></div><div class="g-cap"><b>Рис. 7.</b> Пять стилей одного языка. Первый экспонат, с которого начиналась летопись.</div></div>
+      <div class="gal-card"><div class="g-top g2"><span>💬</span></div><div class="g-cap"><b>Рис. 8.</b> Голос переписки: разговорный стиль в его письменном «потомке».</div></div>
+    </div>
+  </div>
+  <div class="gallery-section">
+    <h3>Раздел 2. Язык знания и языка порядка</h3>
+    <div class="gal-row">
+      <div class="gal-card"><div class="g-top g3"><span>📐</span></div><div class="g-cap"><b>Рис. 9.</b> Научный стиль: термины и доказательства (пример составлен по образцу учебника).</div></div>
+      <div class="gal-card"><div class="g-top g4"><span>📋</span></div><div class="g-cap"><b>Рис. 10.</b> Деловой стиль: стандартная форма заявления, которую не сочиняют, а заполняют.</div></div>
+    </div>
+  </div>
+  <div class="gallery-section">
+    <h3>Раздел 3. Язык убеждения и языка образов</h3>
+    <div class="gal-row">
+      <div class="gal-card"><div class="g-top g5"><span>📰</span></div><div class="g-cap"><b>Рис. 11.</b> Публицистика: заголовок как аргумент. Пример заголовков составлен по образцу новостных лент.</div></div>
+      <div class="gal-card"><div class="g-top g6"><span>✒</span></div><div class="g-cap"><b>Рис. 12.</b> Художественный стиль: единственный, которому позволено носить все одежды сразу.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="lit">
+  <h2 class="gtext">Список литературы и источников</h2>
+  <ol>
+    <li>Учебник русского языка (10–11 класс), раздел «Функциональные стили речи».</li>
+    <li>Портал «Грамота.ру» — разделы о стилях речи и языковых нормах (gramota.ru).</li>
+    <li>Стилистический словарь русского языка (статьи о разговорном и официально-деловом стиле).</li>
+    <li>Статья «Функциональный стиль речи» в открытой энциклопедии (Википедия).</li>
+    <li>Труды В. В. Виноградова и М. Н. Кожиной о функциональной стилистике (обзорно, по изданиям в открытом доступе).</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  Проект «Цифровая летопись стилей речи» • по русскому языку • Томск — 2026
+</footer>
+
+<button class="fab" id="fabDown" title="Вниз по залам">▼</button>
+<button class="fab" id="fabUp" title="Наверх">▲</button>
+<div id="toasts"></div>
+
+<script>
+(function(){
+  var body = document.body;
+  var header = document.getElementById('topbar');
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var themeSelect = document.getElementById('themeSelect');
+
+  /* Темы */
+  var saved = null;
+  try { saved = localStorage.getItem('sr_theme'); } catch(e){}
+  if (saved) { body.setAttribute('data-theme', saved); themeSelect.value = saved; }
+  themeSelect.addEventListener('change', function(){
+    body.setAttribute('data-theme', themeSelect.value);
+    try { localStorage.setItem('sr_theme', themeSelect.value); } catch(e){}
+    toast('Тема изменена: ' + themeSelect.options[themeSelect.selectedIndex].text.replace('Тема: ',''));
+  });
+
+  /* Меню */
+  burger.addEventListener('click', function(){ nav.classList.toggle('open'); });
+  nav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') nav.classList.remove('open');
+  });
+  var lastY = 0;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    if (y > lastY && y > 140) { header.classList.add('hidden'); nav.classList.remove('open'); }
+    else { header.classList.remove('hidden'); }
+    lastY = y;
+    var up = document.getElementById('fabUp');
+    up.style.display = y > 600 ? 'block' : 'none';
+  });
+
+  /* Тосты */
+  function toast(msg){
+    var t = document.createElement('div');
+    t.className = 'toast'; t.textContent = msg;
+    document.getElementById('toasts').appendChild(t);
+    setTimeout(function(){ t.remove(); }, 2600);
+  }
+
+  /* Кнопки вниз/вверх */
+  document.getElementById('fabDown').addEventListener('click', function(){
+    window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+  });
+  document.getElementById('fabUp').addEventListener('click', function(){
+    window.scrollTo({top: 0, behavior:'smooth'});
+  });
+
+  /* Тест */
+  var questions = [
+    {q:'Функциональный стиль — это…', o:['разновидность языка, обслуживающая определённую сферу общения и имеющая свои черты','особая орфографическая норма языка','стиль оформления документов в Word','способ чтения текста вслух'], a:0},
+    {q:'Сколько функциональных стилей выделяют в современном русском языке?', o:['Три','Пять','Семь','Десять'], a:1},
+    {q:'Какая главная функция у разговорного стиля?', o:['Точная фиксация положения дел','Создание художественного образа','Общение, поддержание контакта','Доказательство теоремы'], a:2},
+    {q:'Где уместен научный стиль?', o:['В объявлении о пропавшей собаке','В докладе, статье, учебнике','В личной переписке','В поздравительной открытке'], a:1},
+    {q:'Что НЕ характерно для официально-делового стиля?', o:['Стандартные обороты и клише','Эмоциональные восклицания и оценки','Точные даты и реквизиты','Отсутствие личных мнений'], a:1},
+    {q:'Какова двойная функция публицистического стиля?', o:['Информировать и воздействовать','Общаться и шутить','Фиксировать и хранить','Описывать и рифмовать'], a:0},
+    {q:'Какой стиль может использовать элементы всех остальных стилей?', o:['Научный','Официально-деловой','Разговорный','Художественный'], a:3},
+    {q:'Термины, графики и строгая логика изложения — признак стиля…', o:['разговорного','научного','публицистического','художественного'], a:1},
+    {q:'«Заявление», «приказ», «договор» — это жанры стиля…', o:['официально-делового','публицистического','художественного','разговорного'], a:0},
+    {q:'Диалог, неполные предложения и просторечия характерны для стиля…', o:['научного','официально-делового','разговорного','публицистического'], a:2},
+    {q:'Риторический вопрос и призыв — типичные средства стиля…', o:['публицистического','официально-делового','научного','разговорного'], a:0},
+    {q:'Главная цель художественного стиля —…', o:['точно измерить явление','создать образ и вызвать переживание','издать приказ','заполнить бланк'], a:1}
+  ];
+
+  var idx = 0, score = 0, answered = 0, locked = false;
+  var testStart = document.getElementById('testStart');
+  var testBox = document.getElementById('testBox');
+  var resultBox = document.getElementById('resultBox');
+
+  function showQ(){
+    locked = false;
+    document.getElementById('btnNext').style.display = 'none';
+    var item = questions[idx];
+    document.getElementById('qText').textContent = (idx+1) + '. ' + item.q;
+    var box = document.getElementById('qOpts');
+    box.innerHTML = '';
+    item.o.forEach(function(opt, i){
+      var b = document.createElement('button');
+      b.className = 'opt'; b.type = 'button'; b.textContent = opt;
+      b.addEventListener('click', function(){ answer(i, b); });
+      box.appendChild(b);
+    });
+    var pct = Math.round(idx / questions.length * 100);
+    document.getElementById('pct').textContent = 'Вопрос ' + (idx+1) + ' из ' + questions.length + ' · ' + pct + '%';
+    document.getElementById('pbar').style.width = pct + '%';
+  }
+
+  function answer(i, btn){
+    if (locked) return;
+    locked = true; answered++;
+    var item = questions[idx];
+    var opts = document.getElementById('qOpts').children;
+    for (var k = 0; k < opts.length; k++) opts[k].disabled = true;
+    if (i === item.a) { score++; btn.classList.add('correct'); }
+    else { btn.classList.add('wrong'); opts[item.a].classList.add('correct'); }
+    document.getElementById('btnNext').style.display = 'inline-block';
+    if (idx === questions.length - 1) document.getElementById('btnNext').textContent = 'Показать результат →';
+  }
+
+  document.getElementById('btnNext').addEventListener('click', function(){
+    if (idx < questions.length - 1) { idx++; showQ(); }
+    else finish();
+  });
+
+  function finish(){
+    testBox.style.display = 'none';
+    resultBox.style.display = 'block';
+    var pct = Math.round(score / questions.length * 100);
+    document.getElementById('resScore').textContent = score + ' из ' + questions.length + ' (' + pct + '%)';
+    var grade = score >= 10 ? 'Оценка: 5' : (score >= 8 ? 'Оценка: 4' : (score >= 6 ? 'Оценка: 3' : 'Оценка: 2'));
+    document.getElementById('resGrade').textContent = grade;
+    document.getElementById('resNote').textContent =
+      score >= 10 ? 'Блестяще — залы освоены от корки до корки.' :
+      score >= 8 ? 'Отличный результат — залы вы помните.' :
+      score >= 6 ? 'Неплохо, но пару залов стоит пройти ещё раз.' :
+      'Залы ждут второго визита — так говорят все музеи мира.';
+    var name = (document.getElementById('playerName').value || '').trim() || 'Анонимный посетитель';
+    var date = new Date().toLocaleDateString('ru-RU');
+    var rating = [];
+    try { rating = JSON.parse(localStorage.getItem('sr_rating') || '[]'); } catch(e){}
+    rating.push({n:name, s:score, t:questions.length, p:pct, d:date});
+    rating.sort(function(a,b){ return b.s - a.s; });
+    if (rating.length > 10) rating = rating.slice(0, 10);
+    try { localStorage.setItem('sr_rating', JSON.stringify(rating)); } catch(e){}
+    renderRating();
+    if (score >= 8) salute();
+    toast('Результат сохранён в таблице рейтинга');
+  }
+
+  document.getElementById('btnStart').addEventListener('click', function(){
+    idx = 0; score = 0; answered = 0;
+    testStart.style.display = 'none';
+    resultBox.style.display = 'none';
+    testBox.style.display = 'block';
+    showQ();
+  });
+  document.getElementById('btnAgain').addEventListener('click', function(){
+    resultBox.style.display = 'none';
+    testStart.style.display = 'block';
+    testBox.style.display = 'none';
+  });
+  document.getElementById('btnToRating').addEventListener('click', function(){
+    document.getElementById('ratingHead').scrollIntoView({behavior:'smooth'});
+  });
+
+  function renderRating(){
+    var table = document.getElementById('ratingTable');
+    var rows = table.querySelectorAll('tr');
+    for (var i = 1; i < rows.length; i++) rows[i].remove();
+    var rating = [];
+    try { rating = JSON.parse(localStorage.getItem('sr_rating') || '[]'); } catch(e){}
+    document.getElementById('rateEmpty').style.display = rating.length ? 'none' : 'block';
+    rating.forEach(function(r, i){
+      var tr = document.createElement('tr');
+      [String(i+1), r.n, r.s + ' из ' + r.t, r.p + '%', r.d].forEach(function(v){
+        var td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+      });
+      table.appendChild(tr);
+    });
+  }
+  document.getElementById('btnClear').addEventListener('click', function(){
+    try { localStorage.removeItem('sr_rating'); } catch(e){}
+    renderRating();
+    toast('Таблица рейтинга очищена');
+  });
+  renderRating();
+
+  /* Салют */
+  function salute(){
+    var colors = ['#d4af37','#f5d67b','#7fb069','#7fc7ff','#c96a5a','#f0e6d2'];
+    for (var i = 0; i < 60; i++){
+      var c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+      c.style.animationDelay = Math.random() * 0.6 + 's';
+      c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+      document.body.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 5200); })(c);
+    }
+  }
+})();
+</script>
+</body>
+</html>
