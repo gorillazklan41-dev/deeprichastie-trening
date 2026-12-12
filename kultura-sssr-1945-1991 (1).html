@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="classic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Культура СССР во второй половине века (1945–1991) — виртуальный тур</title>
+<script>
+function figFallback(img){
+  var f=img.closest('.fig');
+  if(f){img.remove();f.classList.add('is-ph');
+    f.insertAdjacentHTML('afterbegin','<div class="fig-ph"><span class="ph-star">&#10022;</span><span>илл. эпохи</span></div>');}
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#17110e; --bg2:#1e1611; --panel:#241a14; --panel2:#2b1f17;
+  --text:#f2e8da; --muted:#c9a98a; --dim:#9b7f63;
+  --accent:#ff8a5c; --grad1:#ffb08a; --grad2:#e2543c;
+  --border:rgba(255,170,120,.22); --shadow:rgba(0,0,0,.45);
+  --ok:#7fd6a0; --bad:#ff7a6b;
+}
+html[data-theme="day"]{--bg:#f7f2e9;--bg2:#efe7d9;--panel:#fffdf8;--panel2:#f2e9da;--text:#2b2216;--muted:#7a6850;--dim:#9c8a70;--accent:#b3541e;--grad1:#d97a2e;--grad2:#8c2f1a;--border:rgba(140,90,40,.25);--shadow:rgba(80,50,20,.18)}
+html[data-theme="emerald"]{--bg:#0d1b14;--bg2:#11221a;--panel:#14281e;--panel2:#1a332a;--text:#e4f3ea;--muted:#9cc4ae;--dim:#6f9a80;--accent:#6ee7a0;--grad1:#a9f5c8;--grad2:#2fa06a;--border:rgba(110,231,160,.22);--shadow:rgba(0,0,0,.5)}
+html[data-theme="honey"]{--bg:#1c1408;--bg2:#241a0b;--panel:#2a1f0e;--panel2:#332613;--text:#f6ead2;--muted:#d4b384;--dim:#a78958;--accent:#ffb340;--grad1:#ffd08a;--grad2:#d07f1e;--border:rgba(255,179,64,.22);--shadow:rgba(0,0,0,.5)}
+html[data-theme="neon"]{--bg:#0a0a12;--bg2:#0e0e1a;--panel:#131327;--panel2:#1a1a33;--text:#e8ecff;--muted:#9aa4d4;--dim:#6f79a8;--accent:#4de3ff;--grad1:#8af0ff;--grad2:#3f6bff;--border:rgba(77,227,255,.22);--shadow:rgba(0,0,0,.6)}
+html[data-theme="amethyst"]{--bg:#150d1e;--bg2:#1c1228;--panel:#231531;--panel2:#2c1a3d;--text:#efe6f7;--muted:#bda3d4;--dim:#8f76a8;--accent:#c084fc;--grad1:#e0b6ff;--grad2:#7c3aed;--border:rgba(192,132,252,.22);--shadow:rgba(0,0,0,.5)}
+html[data-theme="azure"]{--bg:#0a1420;--bg2:#0e1b2b;--panel:#132234;--panel2:#1a2c42;--text:#e6f0fa;--muted:#a3bdd4;--dim:#7490a8;--accent:#6cb2ff;--grad1:#a8d4ff;--grad2:#2f6bc9;--border:rgba(108,178,255,.22);--shadow:rgba(0,0,0,.5)}
+html[data-theme="sunset"]{--bg:#1a0f0f;--bg2:#221414;--panel:#2b1a1a;--panel2:#351f1f;--text:#f7e8e2;--muted:#d4a094;--dim:#a87a6e;--accent:#ff7a59;--grad1:#ffb08a;--grad2:#d43e5e;--border:rgba(255,122,89,.22);--shadow:rgba(0,0,0,.5)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.75;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,.grad{background:linear-gradient(92deg,var(--grad1),var(--grad2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+h1,h2{font-family:'PT Serif',Georgia,'Times New Roman',serif}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--grad1),var(--grad2));z-index:120;transition:width .1s linear}
+#burger{position:fixed;top:16px;left:16px;z-index:110;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--border);color:var(--accent);font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px);transition:transform .25s,opacity .25s}
+#burger.hidden{transform:translateX(-70px);opacity:0;pointer-events:none}
+#menu{position:fixed;inset:0;z-index:115;visibility:hidden;pointer-events:none}
+#menu .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s}
+#menu.open{visibility:visible;pointer-events:auto}
+#menu.open .backdrop{opacity:1}
+#menu .panel{position:absolute;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--panel);border-right:1px solid var(--border);transform:translateX(-105%);transition:transform .3s;overflow-y:auto;padding:22px 20px 40px}
+#menu.open .panel{transform:translateX(0)}
+#menu .m-title{font-family:'PT Serif',Georgia,serif;font-size:19px;margin:2px 0 16px}
+#menu .m-sec{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:18px 0 6px}
+#menu a.m-link{display:block;padding:9px 12px;border-radius:10px;color:var(--text);text-decoration:none;font-size:15px}
+#menu a.m-link:hover,#menu a.m-link.cur{background:var(--panel2);color:var(--accent)}
+#menu .themes{display:flex;flex-wrap:wrap;gap:10px;padding:6px 2px}
+#menu .th{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);cursor:pointer;position:relative}
+#menu .th.cur::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+#menu .th-name{font-size:12px;color:var(--muted);margin-top:4px}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 60px;background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),var(--bg))}
+.cover .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:13px;color:var(--muted);max-width:520px}
+.cover h1{font-size:clamp(2.1rem,7vw,3.9rem);margin:22px 0 8px;max-width:760px;line-height:1.15}
+.cover .sub{font-size:clamp(1.05rem,3vw,1.45rem);color:var(--muted);max-width:560px;margin:0 auto}
+.cover .years{font-size:clamp(1.5rem,5vw,2.4rem);letter-spacing:.14em;margin:34px 0 8px;font-family:'PT Serif',Georgia,serif}
+.cover .meta{font-size:14px;color:var(--muted);line-height:1.9;margin-top:26px}
+.cover .rule{width:82%;max-width:640px;border:none;border-top:1px solid var(--border);margin-top:56px}
+section{max-width:780px;margin:0 auto;padding:58px 22px}
+.hall-tag{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+section h2{font-size:clamp(1.45rem,4.4vw,2.1rem);line-height:1.25;margin:0 0 20px}
+section p{margin:0 0 18px}
+.note{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:15px;margin:22px 0}
+.note b{color:var(--accent)}
+.fig{margin:30px 0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--panel)}
+.fig img{width:100%;display:block}
+.fig-ph{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:58px 20px;color:var(--dim);font-size:14px;letter-spacing:.12em;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.03) 14px 28px),linear-gradient(160deg,var(--panel),var(--panel2))}
+.fig-ph .ph-star{font-size:26px;color:var(--accent)}
+.fig figcaption{padding:13px 16px 16px;font-size:14.5px;color:var(--muted)}
+.fig figcaption b{color:var(--text)}
+.fig .src{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+.cta{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:18px;padding:30px 24px;text-align:center;margin:26px 0}
+.cta h3{margin:0 0 8px;font-size:20px}
+.cta p{color:var(--muted);margin:0 0 18px}
+.btn{display:inline-block;background:linear-gradient(92deg,var(--grad1),var(--grad2));border:none;color:#fff;font-size:15px;font-weight:600;padding:12px 26px;border-radius:999px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn+.btn{margin-left:10px}
+.quiz{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:26px 22px;margin:22px 0}
+.quiz .q-num{font-size:12px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px}
+.quiz .q-text{font-size:19px;font-weight:600;margin-bottom:16px;font-family:'PT Serif',Georgia,serif}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1.5px solid var(--border);color:var(--text);padding:13px 16px;border-radius:12px;margin:9px 0;cursor:pointer;font-size:15.5px;font-family:inherit;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel2));color:var(--ok);opacity:1}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel2));color:var(--bad);opacity:1}
+.q-bar{height:6px;border-radius:6px;background:var(--panel2);margin:16px 0 6px;overflow:hidden}
+.q-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grad1),var(--grad2));transition:width .3s}
+.q-pct{font-size:13px;color:var(--muted)}
+.result{margin-top:18px}
+.result .r-big{font-size:34px;font-family:'PT Serif',Georgia,serif}
+.result .r-grad{font-size:19px;margin:4px 0 14px}
+table.rate{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:14px}
+table.rate th{text-align:left;color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 8px;border-bottom:1px solid var(--border)}
+table.rate td{padding:9px 8px;border-bottom:1px solid var(--border)}
+table.rate .me{color:var(--accent)}
+.timeline{border-left:2px solid var(--border);margin:26px 0 10px;padding-left:0}
+.t-item{position:relative;padding:0 0 22px 26px}
+.t-item::before{content:'';position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.t-year{font-family:'PT Serif',Georgia,serif;font-size:19px}
+.t-item p{color:var(--muted);margin:3px 0 0;font-size:15px}
+.gal-sec h3{font-size:19px;margin:34px 0 4px}
+.gal-sec p{color:var(--muted);font-size:14.5px}
+footer{border-top:1px solid var(--border);margin-top:30px;padding:34px 20px 46px;text-align:center;color:var(--dim);font-size:13.5px}
+#fabs{position:fixed;right:18px;bottom:22px;z-index:105;display:flex;flex-direction:column;gap:10px;transition:transform .25s,opacity .25s}
+#fabs.hidden{transform:translateY(90px);opacity:0;pointer-events:none}
+.fab{width:50px;height:50px;border-radius:50%;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--border);color:var(--accent);font-size:19px;cursor:pointer;backdrop-filter:blur(6px)}
+.fab:disabled{opacity:.35}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:11px 20px;border-radius:999px;font-size:14px;z-index:130;opacity:0;transition:.3s;pointer-events:none;max-width:88vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#lb{position:fixed;inset:0;z-index:125;background:rgba(8,5,3,.92);display:none;align-items:center;justify-content:center;flex-direction:column}
+#lb.open{display:flex}
+#lb img{max-width:92vw;max-height:76vh;border-radius:10px}
+#lb .lb-cap{color:var(--muted);font-size:14px;margin-top:12px;text-align:center;padding:0 18px}
+#lb .lb-ctr{position:absolute;top:14px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:14px;letter-spacing:.1em}
+#lb .x{position:absolute;top:12px;right:16px;width:42px;height:42px;border-radius:50%;background:transparent;border:1px solid var(--border);color:var(--text);font-size:20px;cursor:pointer}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:transparent;border:1px solid var(--border);color:var(--text);font-size:22px;cursor:pointer}
+#lb .prev{left:10px}#lb .next{right:10px}
+@media(max-width:560px){section{padding:44px 16px}.btn+.btn{margin-left:6px;margin-top:10px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="burger" aria-label="Меню">☰</button>
+<nav id="menu"><div class="backdrop"></div><div class="panel">
+  <div class="m-title grad">Культура СССР</div>
+  <div class="m-sec">Экспозиция</div>
+  <a class="m-link" href="#intro">Введение</a>
+  <a class="m-link" href="#hall1">Поздний сталинизм (1945–1953)</a>
+  <a class="m-link" href="#hall2">Оттепель (1953–1964)</a>
+  <a class="m-link" href="#hall3">Шестидесятники (1964–1970-е)</a>
+  <a class="m-link" href="#hall4">Поздний СССР (1970–1984)</a>
+  <a class="m-link" href="#hall5">Перестройка (1985–1991)</a>
+  <a class="m-link" href="#hall6">Личности</a>
+  <a class="m-link" href="#hall7">Повседневная культура</a>
+  <a class="m-link" href="#test">Тест и рейтинг</a>
+  <div class="m-sec">Дополнительно</div>
+  <a class="m-link" href="#conclusion">Заключение</a>
+  <a class="m-link" href="#literature">Литература</a>
+  <a class="m-link" href="#chronology">Хронология</a>
+  <a class="m-link" href="#gallery">Галерея</a>
+  <a class="m-link" href="#hall7" id="mDown">↓ Вниз по залам</a>
+  <div class="m-sec">Оформление</div>
+  <div class="themes" id="themes"></div>
+  <div class="th-name" id="thName"></div>
+</div></nav>
+
+<header class="cover" id="cover">
+  <div class="eyebrow">Проект по истории отечественной культуры</div>
+  <h1>Культура СССР во второй половине века</h1>
+  <p class="sub">от Победы до распада: писатели, кинематограф, песня и повседневность</p>
+  <div class="years grad">1945 — 1991</div>
+  <div class="meta">Проект «Культура СССР 1945–1991»<br>Выполнил: Бойко Родион Павлович<br>Руководитель: Григорьев Егор Кириллович<br>Томск — 2026</div>
+  <hr class="rule">
+</header>
+
+<section id="intro">
+  <div class="hall-tag">Экспозиция</div>
+  <h2>Введение</h2>
+  <p>Началось с мелочи: полез проверять даты — и в итоге набрался целый перечень. За сорок шесть лет культура СССР пережила столько поворотов, что у каждого витка своё лицо: парадный «сталинский ампир», оттепель, шестидесятники, застой и перестройка. О каждом периоде писали где-то своё: официальная история — одно, мемуары — другое, архивы цензуры — третье. Я свёл найденное в одну цифровую летопись с фотографиями и подписями (Приложение 2). Практический смысл такой: чтобы материалы не потерялись и годились для классных часов, докладов и экскурсий. И чтобы летопись можно было просто наращивать, а не переделывать заново.</p>
+  <p>Цель проекта: проследить, как менялась отечественная культура с 1945 по 1991 год — основные этапы, людей, с ней связанных, и то, чем культура жила в повседневности.</p>
+  <p>Что конкретно нужно было сделать:</p>
+  <p>- проследить смену художественных эпох от Победы до распада Союза;<br>- отыскать людей — писателей, режиссёров, композиторов и артистов, — чьи имена известны не только в стране, но и за её пределами;<br>- разобрать, как культура работала «сверху» (цензура, госзаказ) и «снизу» (самиздат, кухня, анекдот);<br>- собрать фотографии по периодам и сложить из них цифровую летопись — с подписями и привязкой к разделам.</p>
+  <p><b>Материалы и методы.</b> Источники — портал «Культура.РФ», архивные фотоколлекции РИА Новости и «Истории России в фотографиях», открытые фотоархивы Wikimedia Commons и энциклопедические статьи. Снимков в открытом доступе много, но у части нет точной даты съёмки; там, где год установить не удалось, я оставил подпись без уточнения. Отдельная честная оговорка: часть снимков — иллюстративные, подобранные из открытых источников; съёмки конкретных премьер и вечеров в сборку не входили, поэтому такие снимки — визуальный контекст эпохи, а не документальная хроника событий.</p>
+</section>
+
+<section id="hall1">
+  <div class="hall-tag">Зал 1 · 1945–1953</div>
+  <h2>Зал 1. Поздний сталинизм: «сталинский ампир» и соцреализм</h2>
+  <p>Культура Победы начиналась с парада. Июнь 1945-го — тост «за советский народ», а затем десятилетие, в котором искусство должно было быть одновременно торжественным и послушным. Пышный парадный стиль высоток, станций метро и монументов позже назовут «сталинским ампиром» — по аналогии с той самой империей Наполеона, только империя здесь была своя. Мрамор, колоннады, скульптурные группы: архитектура говорила за всю страну то, что не решался сказать человек.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moscow_State_University,_Main_building,_Moscow,_Russia.jpg?width=1200" alt="Главное здание МГУ" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 1. Главное здание МГУ на Воробьёвых горах</b><span class="src">Wikimedia Commons</span></figcaption></figure>
+  <p>Высотки и парадные вестибюли метро — «культура-декорация» поздних сталинских лет. К 1947 году восемь московских многоэтажек заложили как подарок столице; построено семь — самую высокую, Дворец Советов, так и не соорудили, зато МГУ вырос на 240 метров и десятилетиями оставался самым высоким зданием Европы.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Komsomolskaya_(Koltsevaya_Line)_(19343583583).jpg?width=1200" alt="Станция метро Комсомольская" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 2. Станция метро «Комсомольская» кольцевой линии (1952)</b><span class="src">Wikimedia Commons</span></figcaption></figure>
+  <p>Станцию проектировал Алексей Щусев, мозаики — Павел Корин; в 1951-м обоим дали Сталинскую премию, а в 1958-м — Гран-при выставки в Брюсселе. Метро было и транспортом, и музеем: ехать здесь полагалось с приподнятой головой.</p>
+  <p>В литературе 1946 год вошёл постановлением о журналах «Звезда» и «Ленинград»: Анну Ахматову и Михаила Зощенко вывели из Союза писателей. Соцреализм оставался самым массовым жанром: он умел быть и агитацией, и хроникой настроения — от «Кубанских казаков» в кино до песен про Москва-реку.</p>
+  <p>Мир этой культуры оборвался резко и без предупреждения: 5 марта 1953 года в один день умерли Сталин и Прокофьев. Совпадение вышло почти символическим — вместе уходили и вождь, и целая формация культуры, созданная при нём.</p>
+</section>
+
+<section id="hall2">
+  <div class="hall-tag">Зал 2 · 1953–1964</div>
+  <h2>Зал 2. Оттепель: фестиваль, «Летят журавли» и Манеж</h2>
+  <p>Слово придумал не Хрущёв, а Илья Эренбург — повестью «Оттепель» 1954 года. После XX съезда цензура чуть ослабила хватку, и за пять лет успело случиться то, что раньше казалось немыслимым: иностранные джазмены на Красной площади, стихи под открытым небом, cinéma vérité на экране.</p>
+  <p>Летом 1957-го Москва открыла VI Всемирный фестиваль молодёжи и студентов: 34 тысячи гостей из 131 страны, две недели, больше 800 мероприятий, стадиона «Лужники» в центре этого праздника. Гимном стала «Если бы парни всей Земли» Соловьёва-Седого. Современники вспоминали: все советские вольнодумцы, знатоки джаза и полиглоты ведут своё происхождение с этого лета.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Luzhniki_Stadium_on_1957_World_Festival_of_Youth_and_Students_02.jpg?width=1200" alt="Фестиваль 1957 года, Лужники" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 3. VI Всемирный фестиваль молодёжи и студентов. «Лужники», 1957</b><span class="src">Wikimedia Commons</span></figcaption></figure>
+  <p>В кино эпоха нашла свой шедевр сразу: «Летят журавли» Михаила Калатозова в 1958-м получили Гран-при Каннского фестиваля — единственный за всю историю советского кино. Камера Сергея Урусевского бегала среди атак и танцевала вокруг Вероники; после Канн про войну стало можно снимать не только по уставу.</p>
+  <p>Датой конца оттепели часто называют декабрь 1962-го: Хрущёв посетил выставку авангардистов в Манеже и разнёс её публично, со скабрёзностями. Двусмысленная история: вождь, который только что вернул культуре воздух, сам запер форточку. Формально оттепель дожила до его ухода в 1964-м, но воздух уже выветрился.</p>
+</section>
+
+<section id="hall3">
+  <div class="hall-tag">Зал 3 · 1964–1970-е</div>
+  <h2>Зал 3. Шестидесятники: Таганка, самиздат и деревенская проза</h2>
+  <p>23 апреля 1964 года в стенах старого Театра драмы и комедии на Таганской площади открылся новый театр. Юрий Любимов повесил в фойе четыре портрета: Станиславского, Вахтангова, Брехта и Мейерхольда — и, что важнее, не побоялся поместить портрет расстрелянного Мейерхольда рядом с официально признанными. Первым же спектаклем стал «Добрый человек из Сезуана»; поэзию — Маяковского, Есенина, Вознесенского — здесь впервые сделали сценичной.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taganka-Theatre_(Moscow).jpg?width=1200" alt="Театр на Таганке" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 4. Театр на Таганке, Земляной Вал, 76/21</b><span class="src">Wikimedia Commons</span></figcaption></figure>
+  <p>Рядом с театром вырос голос эпохи — Владимир Высоцкий. Его песни разошлись по стране на бобинах задолго до любого «официального признания»; тем самым они и считались.</p>
+  <p>Параллельно рос и другой институт — самиздат: самодельные машинописные копии стихов и прозы, которые перепечатывали ночью и передавали из рук в руки. В 1972-м Иосифа Бродского, судимого ещё в 1964-м «за тунеядство», выслали из страны — точка в этой линии отсчёта.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yuri_Gagarin_(1961).jpg?width=900" alt="Юрий Гагарин, 1961" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 5. Юрий Гагарин, 1961</b><span class="src">Wikimedia Commons</span></figcaption></figure>
+  <p>Отдельный пласт — космический миф. После полёта Гагарина песни, журналы и детские книжки соперничали в том, кто громче скажет слово «впереди». Шестидесятники выросли на этом оптимизме — и на вере, что культуру можно исправить усилием. Писал об этом «Новый мир» Твардовского, пока в 1970-м его не сняли с поста — вместе с редакцией, которой доверяли читатели, а не инструкций.</p>
+</section>
+
+<section id="hall4">
+  <div class="hall-tag">Зал 4 · 1970–1984</div>
+  <h2>Зал 4. Поздний СССР: телевидение, эстрада и андеграунд</h2>
+  <p>В 1970-е культура переехала с улиц в квартиры. Главным окном стало телевидение: «Семнадцать мгновений весны» (1973) останавливали движение в городах, «Бриллиантовая рука» повторяли наизусть. Эстрада получила свою первую «примадонну» — Аллу Пугачёву, а заодно и строгую цензуру на каждый текст.</p>
+  <p>Массовая культура благополучно соседствовала с официальной: «Машина времени» начинала в институтских подземельях, барды писали в стол, а в 1974 году на пустыре в Беляеве милиция бульдозерами раздавила несанкционированную выставку художников — событие, которое потом назовут «Бульдозерной выставкой». Через пять лет вышли альманах «Метрополь» и первые переводы Солженицына — уже за границей.</p>
+  <p>Кульминацией официальной культуры стала Олимпиада-80: спорт слился с парадом. На закрытии 3 августа над «Лужниками» поднялся талисман Олимпиады — медведь Мишка, нарисованный детским иллюстратором Виктором Чижиковым. Под «До свиданья, Москва» его фигуру на воздушных шарах отпустили в небо — образ, который потом цитировали всю жизнь.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Misha_on_1980_Summer_Olympics_closing.jpg?width=900" alt="Мишка на закрытии Олимпиады-80" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 6. Прощальный полёт Мишки. Закрытие Олимпиады-80, 3 августа 1980</b><span class="src">Wikimedia Commons</span></figcaption></figure>
+  <p>К середине 1980-х официальная культура погрузилась в ритуал, а настоящая жизнь текла по кухням и в кассетных записях. Обе эти культуры — парадная и внутренняя — ждали одного: чтобы кто-то наконец сказал вслух то, что пели под гитару.</p>
+</section>
+
+<section id="hall5">
+  <div class="hall-tag">Зал 5 · 1985–1991</div>
+  <h2>Зал 5. Перестройка: гласность, «Огонёк» и рок</h2>
+  <p>Гласность началась не с законов, а с журналов. В 1986-м «Огонёк» возглавил Виталий Коротич, и с журнала стали печатать то, что раньше разрешалось только в бумажных разговорах: цифры из Афганистана, репортажи о Чернобыле, диссидентские интервью. Читатели выстраивались в очереди за номером.</p>
+  <p>В 1988-м случилась сенсация: «Жизнь и судьба» Василия Гроссмана. Рукопись романа изъяли в 1961-м — КГБ забрал её прямо из дома автора; копию сохранил друг семьи, Владимир Войнович. Через 27 лет роман вышел в журнале «Знамя» — и оказался не только романом о войне, но и романом о несвободе как таковой.</p>
+  <p>Одновременно взорвалась музыка. Ленинградский рок-клуб вырастил «Кино», «Аквариум» и «Алису»; «ДДТ» шли за Маркеловым без купюр. В 1986-м Виктор Цой записал «Апрель» — через два года его будут встречать стадионы.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Victor_Tsoi_1986_cropped.jpg" alt="Виктор Цой, 1986" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 7. Виктор Цой, 1986</b><span class="src">Wikimedia Commons, фото И. Мухина</span></figcaption></figure>
+  <p>Кино тоже сбрасывало ботинки идеологии: «Маленькая вера» Петра Тодоровского (1988) впервые заговорила вслух о том, что до этого обходили: любовь, недоверие к родителям, смерть. Митинги 1989 года выросли не из-за культуры, но культура их шла рядом — с лекциями, концертами и «Мемориалом».</p>
+  <p>31 декабря 1991 года Советский Союз перестал существовать. Культура не исчезла — она просто потеряла слово «советская» и стала искать новую идентичность уже в другой стране.</p>
+</section>
+
+<section id="hall6">
+  <div class="hall-tag">Зал 5½ · Личности</div>
+  <h2>Зал 6. Личности: Шостакович, Тарковский, Высоцкий, Стругацкие</h2>
+  <p>Теперь о людях. За сорок шесть лет их через эпоху прошло немало, и некоторые известны далеко за пределами нашей страны.</p>
+  <p><b>Дмитрий Шостакович</b> пережил все: и 1948-е постановления, и похвалу, и опалу. Его Седьмая («Ленинградская») симфония вошла в историю как музыка осаждённого города, Десятая (1953) — как музыка, которую власть не могла ни запретить, ни объяснить. Он балансировал на грани всю жизнь и остался честнее любой официальной речи.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dmitry_Shostakovich_1940.jpg?width=1100" alt="Дмитрий Шостакович" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 8. Дмитрий Шостакович, 1940</b><span class="src">Wikimedia Commons, Главархив Москвы</span></figcaption></figure>
+  <p><b>Андрей Тарковский</b> с «Андреем Рублёвым» (1966) и «Сталкером» (1979) сделал то, что режиссёру не полагалось: показал не то, что должно, а то, что есть. В 1986-м он не вернулся из эмиграции — к сожалению, из жизни тоже ушёл в том же году.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Andrei_Tarkovsky_by_Boris_Baldin_(cropped).jpg?width=1000" alt="Андрей Тарковский" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 9. Андрей Тарковский</b><span class="src">Wikimedia Commons, фото Б. Балдина</span></figcaption></figure>
+  <p><b>Владимир Высоцкий</b> — актёр и бард, чьи песни пела вся страна, не зная, что поёт запрещенное. Умер в 1980-м, в сорок два года, и его проводы стали всенародными — официальные газеты даже не написали о смерти первым.</p>
+  <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir_Vysotsky.jpg" alt="Владимир Высоцкий" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 10. Владимир Высоцкий, 1979</b><span class="src">Wikimedia Commons, фото И. Пальмина</span></figcaption></figure>
+  <p><b>Братья Стругацкие</b> — фантастика, которая была умнее всех вокруг: в их романах сатира над политикой дотягивалась до вечных вопросов. «Пикник на обочине» и «Трудно быть богом» вышли отдельными изданиями со скрипом, но разошлись миллионами.</p>
+  <p><b>Алла Пугачёва</b> — эстрада, которая отказалась быть фонограммой. С «Арлекино» (1975) началась карьера, растянувшаяся на десятилетия; её считали голосом, к которому в отчаянные моменты обращались целыми поколениями.</p>
+</section>
+
+<section id="hall7">
+  <div class="hall-tag">Зал 6½ · Повседневность</div>
+  <h2>Зал 7. Повседневная культура: ДК, кухня и космический миф</h2>
+  <p>Официальная культура жила в Домах культуры: кружки, библиотеки, вечерние танцы и драмкружки при любой фабрике. Это были не совсем «культурные» места в нашем понимании — это была единственная публичная сцена, доступная каждому без пропуска.</p>
+  <figure class="fig" id="figDK"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zhukovskiy_Culture_Palace.jpg?width=900" alt="Дом культуры" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 11. Дом культуры</b>Типовой ДК сталинской постройки 1950-х: парадный вход, фойе, вечерние кружки — единственная публичная сцена эпохи (Wikimedia Commons, фото А. Светлова).</figcaption></figure>
+  <p>Космический миф — отдельная глава в повседневности. В 1961-м Гагарин облетел Землю за 108 минут, и с тех пор в детских песнях, школьных журналах и «Юном технике» космос стал нормой мечты: каждый второй мальчишка хотел быть космонавтом. Взрослые вкладывали в это больше — космос стал заменой веры и утопией в одном флаконе.</p>
+  <p>А вечером — кухня. «Кухонные разговоры» — отдельный жанр, не зафиксированный ни в одном каталоге: гитара, чай, анекдоты и разговоры о том, о чём нельзя было печатать. Именно здесь рождается «культурный Underground» той эпохи — в нём смешивались бардовская песня, первые переводные пластинки и разговоры о будущей свободе.</p>
+  <p>Из этой повседневности и выросла та культура, которую мы сегодня называем «советской» — не парадная, а настоящая: в ДК, на кухнях, в аудиокассетах и в очередях за томиком, который никто не решился издать.</p>
+</section>
+
+<section id="test">
+  <div class="hall-tag">Залы пройдены — проверьте себя!</div>
+  <h2>Тест по экспозиции</h2>
+  <div class="note">Двенадцать вопросов по всей экспозиции. Результат попадёт в таблицу рейтинга; на каждый вопрос можно ответить один раз — к экспонату, как в настоящем музее, не возвращаются.</div>
+  <div class="cta" id="quizIntro">
+    <h3>Проверьте свою память о культуре СССР</h3>
+    <p>Каждый верный ответ — один балл. В конце вы увидите свой результат и оценку, а имя попадёт в таблицу рейтинга.</p>
+    <button class="btn" id="btnStart">Начать тест</button>
+  </div>
+  <div class="quiz" id="quizBox" hidden>
+    <div class="q-num" id="qNum"></div>
+    <div class="q-text" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="q-bar"><i id="qFill"></i></div>
+    <div class="q-pct" id="qPct">0%</div>
+    <div style="margin-top:14px"><button class="btn" id="btnNext" disabled>Дальше →</button></div>
+    <div class="result" id="qResult" hidden>
+      <div class="r-big" id="rScore"></div>
+      <div class="r-grad grad" id="rGrade"></div>
+      <button class="btn" id="btnAgain">Пройти ещё раз</button>
+      <button class="btn ghost" onclick="location.hash='#rating'">Смотреть таблицу рейтинга</button>
+    </div>
+  </div>
+  <h3 id="rating" style="margin-top:36px">Таблица рейтинга</h3>
+  <table class="rate">
+    <thead><tr><th>Место</th><th>Имя</th><th>Результат</th><th>Точность</th><th>Дата</th></tr></thead>
+    <tbody id="rateBody"></tbody>
+  </table>
+  <p id="rateEmpty" style="color:var(--dim);font-size:14.5px">Рейтинг пока пуст — станьте первым в зале славы!</p>
+  <button class="btn ghost" id="btnClear">Очистить таблицу</button>
+</section>
+
+<section id="conclusion">
+  <div class="hall-tag">Итоги</div>
+  <h2>Заключение</h2>
+  <p>Стилей за сорок шесть лет сменилось пять: сталинский ампир, оттепель, шестидесятники, застой, перестройка. При этом линия «честного высказывания» — от песен про Победу до «Жизни и судьбы» — в культуре не прерывалась ни на год, просто меняла место: то в журнале, то в самиздате, то на кухне.</p>
+  <p>Неожиданным в этой работе оказалось для меня повседневное. Начинал я с парадов и высоток, а закончил аудиокассетами и кухонными разговорами. В культуре СССР действительно живут две экономики — видимая и невидимая — и вторая оказалась живучее первой.</p>
+  <p>Из ограничений: у нескольких снимков не удалось установить год съёмки, а датировки ранних периодов в источниках расходятся. Если найдутся дополнительные материалы, их можно дописывать в летопись, не перестраивая структуру, — для этого она и собрана по модульному принципу.</p>
+</section>
+
+<section id="literature">
+  <div class="hall-tag">Источники</div>
+  <h2>Список литературы и источников</h2>
+  <p>1. Портал «Культура.РФ» — материалы о советской культуре XX века (culture.ru).</p>
+  <p>2. Энциклопедия «Википедия» — статьи о периодах и персоналиях (свободная лицензия).</p>
+  <p>3. «История России в фотографиях» (russiainphoto.ru, МАММ) — фотоматериалы эпохи.</p>
+  <p>4. Главархив Москвы / mos.ru — документы о фестивале 1957 года и съёмках эпохи.</p>
+  <p>5. Журнал «Огонёк» — архив номеров 1986–1991 годов.</p>
+  <p>6. Wikimedia Commons — снимки, использованные в туре (свободные лицензии).</p>
+</section>
+
+<section id="chronology">
+  <div class="hall-tag">Летопись</div>
+  <h2>Хронология: ключевые даты (1945–1991)</h2>
+  <div class="timeline">
+    <div class="t-item"><div class="t-year grad">1945</div><p>Салют Победы; искусство входит в послевоенное десятилетие.</p></div>
+    <div class="t-item"><div class="t-year grad">1946</div><p>Постановление о журналах «Звезда» и «Ленинград»: Ахматова и Зощенко под ударом.</p></div>
+    <div class="t-item"><div class="t-year grad">1947–1953</div><p>Высотки и «сталинский ампир»: Москва меняет силуэт.</p></div>
+    <div class="t-item"><div class="t-year grad">1953</div><p>5 марта в один день умерли Сталин и Прокофьев.</p></div>
+    <div class="t-item"><div class="t-year grad">1956</div><p>XX съезд; «Оттепель» Эренбурга задаёт имя эпохе.</p></div>
+    <div class="t-item"><div class="t-year grad">1957</div><p>VI Всемирный фестиваль молодёжи и студентов: 34 тысячи гостей из 131 страны.</p></div>
+    <div class="t-item"><div class="t-year grad">1958</div><p>«Летят журавли» получают Гран-при Каннского фестиваля.</p></div>
+    <div class="t-item"><div class="t-year grad">1961</div><p>Полёт Гагарина; космический миф входит в песни, кино и архитектуру.</p></div>
+    <div class="t-item"><div class="t-year grad">1962</div><p>Манежная выставка разгромлена Хрущёвым.</p></div>
+    <div class="t-item"><div class="t-year grad">1964</div><p>Открытие Театра на Таганке (23 апреля).</p></div>
+    <div class="t-item"><div class="t-year grad">1970</div><p>Твардовский уходит из «Нового мира».</p></div>
+    <div class="t-item"><div class="t-year grad">1974</div><p>«Бульдозерная выставка» в Беляеве.</p></div>
+    <div class="t-item"><div class="t-year grad">1980</div><p>Олимпиада-80 и прощальный полёт Мишки.</p></div>
+    <div class="t-item"><div class="t-year grad">1986</div><p>Новый «Огонёк» Коротича; гласность меняет прессу.</p></div>
+    <div class="t-item"><div class="t-year grad">1988</div><p>«Жизнь и судьба» Гроссмана выходит в печати — через 27 лет после изъятия рукописи.</p></div>
+    <div class="t-item"><div class="t-year grad">1991</div><p>Распад СССР: конец эпохи.</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="hall-tag">Приложение 2</div>
+  <h2>Галерея. Визуальная летопись эпохи</h2>
+  <p>Снимки сгруппированы по тем же периодам, что и залы экспозиции; у части снимков год съёмки не установлен — это отмечено в подписи.</p>
+  <div class="gal-sec"><h3>Раздел 1. «Сталинский ампир»</h3><p>Высотки и метро — архитектура как декорация эпохи.</p>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moscow_State_University,_Main_building,_Moscow,_Russia.jpg?width=1200" alt="МГУ" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 12. Главное здание МГУ.</b> Самый узнаваемый силуэт «семи сестёр»</figcaption></figure>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Komsomolskaya_(Koltsevaya_Line)_(19343583583).jpg?width=1200" alt="Комсомольская" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 13. «Комсомольская» кольцевая (1952).</b> Мозаики Павла Корина</figcaption></figure>
+  </div>
+  <div class="gal-sec"><h3>Раздел 2. Оттепель</h3><p>Фестиваль 1957-го — первый прорыв «железного занавеса».</p>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Luzhniki_Stadium_on_1957_World_Festival_of_Youth_and_Students_02.jpg?width=1200" alt="Фестиваль 1957" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 14. Фестиваль молодёжи, «Лужники», 1957.</b> 34 тысячи гостей из 131 страны</figcaption></figure>
+  </div>
+  <div class="gal-sec"><h3>Раздел 3. Шестидесятники</h3><p>Таганка и космический миф.</p>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taganka-Theatre_(Moscow).jpg?width=1200" alt="Таганка" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 15. Театр на Таганке.</b> Открыт 23 апреля 1964 года</figcaption></figure>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yuri_Gagarin_(1961).jpg?width=900" alt="Гагарин" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 16. Юрий Гагарин, 1961.</b> Лицо космической эры</figcaption></figure>
+  </div>
+  <div class="gal-sec"><h3>Раздел 4. Поздний СССР</h3><p>Олимпиада-80 и её талисман.</p>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Misha_on_1980_Summer_Olympics_closing.jpg?width=900" alt="Мишка" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 17. Прощальный полёт Мишки, 3 августа 1980.</b> Лужники, «До свиданья, Москва»</figcaption></figure>
+  </div>
+  <div class="gal-sec"><h3>Раздел 5. Перестройка</h3><p>Рок и гласность.</p>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Victor_Tsoi_1986_cropped.jpg" alt="Цой" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 18. Виктор Цой, 1986.</b> Голос поколения, фото И. Мухина</figcaption></figure>
+  </div>
+  <div class="gal-sec"><h3>Раздел 6. Личности эпохи</h3><p>Портреты тех, кто определял лицо культуры.</p>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dmitry_Shostakovich_1940.jpg?width=1100" alt="Шостакович" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 19. Дмитрий Шостакович, 1940.</b> Пережил и власть, и эпоху</figcaption></figure>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Andrei_Tarkovsky_by_Boris_Baldin_(cropped).jpg?width=1000" alt="Тарковский" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 20. Андрей Тарковский.</b> «Андрей Рублёв», «Сталкер»</figcaption></figure>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir_Vysotsky.jpg" alt="Высоцкий" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 21. Владимир Высоцкий, 1979.</b> Фото И. Пальмина</figcaption></figure>
+  </div>
+  <div class="gal-sec"><h3>Раздел 7. Повседневность</h3><p>ДК, библиотеки и кухня — «невидимая» культура.</p>
+    <figure class="fig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zhukovskiy_Culture_Palace.jpg?width=900" alt="Дом культуры" loading="lazy" onerror="figFallback(this)"><figcaption><b>Рис. 22. Дом культуры.</b> Типовой зал и вечерние кружки (Wikimedia Commons, фото А. Светлова)</figcaption></figure>
+  </div>
+</section>
+
+<footer>Проект «Культура СССР 1945–1991» • Виртуальный тур • Томск — 2026</footer>
+
+<div id="fabs">
+  <button class="fab" id="fabNext" title="Следующий раздел">▼</button>
+  <button class="fab" id="fabPrev" title="Предыдущий раздел">▲</button>
+</div>
+<div id="toast"></div>
+<div id="lb"><button class="x">×</button><div class="lb-ctr"></div><img alt=""><div class="lb-cap"></div><button class="nav prev">‹</button><button class="nav next">›</button></div>
+
+<script>
+(function(){
+'use strict';
+var SEC=['cover','intro','hall1','hall2','hall3','hall4','hall5','hall6','hall7','test','conclusion','literature','chronology','gallery'];
+var THEMES=[['classic','Классика'],['day','День'],['emerald','Изумруд'],['honey','Мёд'],['neon','Неон'],['amethyst','Аметист'],['azure','Лазурь'],['sunset','Закат']];
+var K_THEME='ussr-culture-theme',K_RATE='ussr-culture-rating',K_NAME='ussr-culture-name';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},2200);}
+/* ---- темы ---- */
+var tbox=$('#themes'),tname=$('#thName');
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(K_THEME,t)}catch(e){}
+  $$('#themes .th').forEach(function(c){c.classList.toggle('cur',c.dataset.t===t)});
+  tname.textContent=THEMES.filter(function(x){return x[0]===t})[0][1];}
+THEMES.forEach(function(t){var c=document.createElement('div');c.className='th';c.dataset.t=t[0];
+  c.style.background='linear-gradient(135deg,'+({classic:'#3a2a20',day:'#fff7ea',emerald:'#1d4a33',honey:'#4d3308',neon:'#1a2440',amethyst:'#3c1e57',azure:'#173a5e',sunset:'#4a2222'})[t[0]]+','+({classic:'#ff8a5c',day:'#b3541e',emerald:'#6ee7a0',honey:'#ffb340',neon:'#4de3ff',amethyst:'#c084fc',azure:'#6cb2ff',sunset:'#ff7a59'})[t[0]]+')';
+  c.title=t[1];c.onclick=function(){setTheme(t[0]);toast('Тема: '+t[1])};tbox.appendChild(c);});
+var savedT=null;try{savedT=localStorage.getItem(K_THEME)}catch(e){}
+setTheme(savedT&&THEMES.some(function(x){return x[0]===savedT})?savedT:'classic');
+/* ---- меню ---- */
+var menu=$('#menu'),burger=$('#burger');
+function mOpen(){menu.classList.add('open')}function mClose(){menu.classList.remove('open')}
+burger.onclick=function(){menu.classList.contains('open')?mClose():mOpen()};
+$('#menu .backdrop').onclick=mClose;
+$$('#menu a.m-link').forEach(function(a){a.addEventListener('click',function(e){
+  var id=a.getAttribute('href').slice(1);
+  if(a.id==='mDown'){e.preventDefault();var el=document.getElementById('hall7');if(el)el.scrollIntoView({behavior:'smooth'});mClose();return;}
+  var el=document.getElementById(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'})}
+  mClose();});});
+/* ---- прогресс и скрытие бургера ---- */
+var prog=$('#progress'),fabs=$('#fabs'),lastY=0;
+function onScroll(){
+  var h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?scrollY/h*100:0)+'%';
+  var y=scrollY;
+  if(y>lastY+10&&y>300){burger.classList.add('hidden');fabs.classList.add('hidden');}
+  else if(y<lastY-10){burger.classList.remove('hidden');fabs.classList.remove('hidden');}
+  lastY=y;
+  var cur=SEC[0];
+  SEC.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*0.4)cur=id;});
+  $$('#menu a.m-link').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+cur)});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* ---- навигация по залам ---- */
+function curIdx(){var c=0;SEC.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=innerHeight*0.45)c=i;});return c;}
+$('#fabNext').onclick=function(){var i=Math.min(curIdx()+1,SEC.length-1);document.getElementById(SEC[i]).scrollIntoView({behavior:'smooth'});};
+$('#fabPrev').onclick=function(){var i=Math.max(curIdx()-1,0);document.getElementById(SEC[i]).scrollIntoView({behavior:'smooth'});};
+/* ---- тест ---- */
+var Q=[
+['Какой архитектурный стиль называют «сталинским ампиром»?',['Пышный парадный стиль высоток и станций метро 1940–1950-х','Расписной стиль древнерусской иконописи','Стиль хрущёвских пятиэтажек','Французское рококо XVIII века'],0],
+['Кто из композиторов умер в один день со Сталиным — 5 марта 1953 года?',['Сергей Прокофьев','Дмитрий Шостакович','Арам Хачатурян','Сергей Рахманинов'],0],
+['Какой фильм получил Гран-при Каннского фестиваля 1958 года?',['«Летят журавли»','«Баллада о солдате»','«Иваново детство»','«Время, вперёд!»'],0],
+['Что означало слово «оттепель» в культуре 1950–60-х?',['Период ослабления цензуры после XX съезда','Потепление после Карибского кризиса','Название журнала «Новый мир»','Последние годы правления Сталина'],0],
+['Сколько стран приехало на фестиваль молодёжи и студентов 1957 года в Москву?',['131','45','90','200'],0],
+['Что произошло на выставке в Манеже в декабре 1962 года?',['Хрущёв публично разгромил выставку авангардистов','Открылась первая персональная выставка Тарковского','Прошёл первый рок-фестиваль','Выставку охраняла милиция из-за толпы'],0],
+['Какой театр открылся в 1964 году и стал символом шестидесятников?',['Театр на Таганке','МХАТ','Театр «Современник»','Большой драматический театр'],0],
+['Что такое самиздат?',['Самодельные машинописные копии запрещённых текстов','Официальные тиражи Гослитиздата','Радиопередачи зарубежных радиостанций','Жанр советской поэзии'],0],
+['Кем руководил Александр Твардовский до 1970 года?',['Журналом «Новый мир»','Журналом «Огонёк»','Журналом «Юность»','«Литературной газетой»'],0],
+['Чем запомнился Мишка на закрытии Олимпиады-80?',['Улетел над стадионом на воздушных шарах под «До свиданья, Москва»','Танцевал в центре арены с детьми','Вручал медали спортсменам','Пел гимн с хором'],0],
+['Какая судьба у романа «Жизнь и судьба» Василия Гроссмана?',['Рукопись изъяли в 1961-м, напечатан в 1988-м','Напечатан сразу, в начале 1950-х','Оставался запрещённым и поныне','Написан автором уже в эмиграции'],0],
+['Чьё имя стало символом рок-музыки перестройки?',['Виктор Цой','Эдуард Хиль','Муслим Магомаев','Леонид Утёсов'],0]];
+Q.forEach(function(q){q.a=q[2]});
+var qi=0,score=0,answered=false,active=false;
+var quizBox=$('#quizBox'),qIntro=$('#quizIntro'),qNum=$('#qNum'),qText=$('#qText'),qOpts=$('#qOpts'),qFill=$('#qFill'),qPct=$('#qPct'),btnNext=$('#btnNext'),qResult=$('#qResult');
+function showQ(){
+  answered=false;btnNext.disabled=true;
+  var q=Q[qi];qNum.textContent='Вопрос '+(qi+1)+' из '+Q.length;qText.textContent=q[0];
+  qOpts.innerHTML='';
+  var order=q[1].map(function(t,i){return[i,t]});order.sort(function(){return Math.random()-0.5});
+  order.forEach(function(p){var b=document.createElement('button');b.className='opt';b.textContent=p[1];
+    b.onclick=function(){pick(b,p[0],q)};qOpts.appendChild(b);});
+  qFill.style.width=(qi/Q.length*100)+'%';qPct.textContent=Math.round(qi/Q.length*100)+'%';
+}
+function pick(btn,idx,q){
+  if(answered)return;answered=true;
+  var opts=$$('#qOpts .opt');opts.forEach(function(o){o.disabled=true});
+  if(idx===q.a)btn.classList.add('correct'),score++;
+  else{btn.classList.add('wrong');opts.forEach(function(o){if(o.textContent===q[1][q.a])o.classList.add('correct')});}
+  btnNext.disabled=false;
+}
+btnNext.onclick=function(){
+  qi++;qFill.style.width=(qi/Q.length*100)+'%';qPct.textContent=Math.round(qi/Q.length*100)+'%';
+  if(qi>=Q.length)finish();else showQ();
+};
+function finish(){
+  qOpts.innerHTML='';qNum.textContent='';qText.textContent='';
+  var pct=Math.round(score/Q.length*100);
+  var grade=score>=11?'Отлично! Зал пройден блестяще':score>=8?'Хорошо! Экспозиция почти вся ваша':score>=5?'Неплохо, но залы стоит пройти ещё раз':'Стоит вернуться к экспозиции — она того стоит';
+  $('#rScore').textContent=score+' / '+Q.length;$('#rGrade').textContent=grade;
+  qFill.style.width='100%';qPct.textContent='100%';
+  var nm='';try{nm=localStorage.getItem(K_NAME)||''}catch(e){}
+  var name=prompt('Ваше имя для таблицы рейтинга:',nm);
+  if(name===null)name='';
+  name=name.trim();
+  if(name.length<2){name='';}
+  if(name){try{localStorage.setItem(K_NAME,name)}catch(e){}
+    var list=[];try{list=JSON.parse(localStorage.getItem(K_RATE))||[]}catch(e){}
+    list.push({name:name,score:score,pct:pct,date:new Date().toLocaleDateString('ru-RU')});
+    list.sort(function(a,b){return b.score-a.score||b.pct-a.pct});
+    try{localStorage.setItem(K_RATE,JSON.stringify(list))}catch(e){}
+    renderRate();toast('Результат записан в рейтинг!');}
+  else toast('Имя не указано — результат не записан');
+  qResult.hidden=false;btnNext.disabled=true;
+}
+$('#btnStart').onclick=function(){active=true;qi=0;score=0;qIntro.hidden=true;quizBox.hidden=false;qResult.hidden=true;showQ();};
+$('#btnAgain').onclick=function(){qi=0;score=0;qResult.hidden=true;showQ();};
+function renderRate(){
+  var list=[];try{list=JSON.parse(localStorage.getItem(K_RATE))||[]}catch(e){}
+  var body=$('#rateBody');body.innerHTML='';$('#rateEmpty').hidden=list.length>0;
+  list.slice(0,10).forEach(function(r,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+(i+1)+'</td><td class="me"></td><td></td><td></td><td></td>';
+    tr.children[1].textContent=r.name;tr.children[2].textContent=r.score+' из '+Q.length;
+    tr.children[3].textContent=r.pct+'%';tr.children[4].textContent=r.date;body.appendChild(tr);});
+}
+$('#btnClear').onclick=function(){if(confirm('Очистить таблицу рейтинга?')){try{localStorage.removeItem(K_RATE)}catch(e){}renderRate();toast('Таблица очищена');}};
+renderRate();
+/* ---- лайтбокс ---- */
+var figs=$$('.fig img'),lb=$('#lb'),lbImg=$('#lb img'),lbCap=$('#lb .lb-cap'),lbCtr=$('#lb .lb-ctr'),li=0;
+function lbShow(i){
+  if(!figs.length)return;li=(i+figs.length)%figs.length;
+  lbImg.src=figs[li].src;lbCap.textContent=(figs[li].closest('.fig').querySelector('figcaption b')||{textContent:''}).textContent;
+  lbCtr.textContent=(li+1)+' / '+figs.length;lb.classList.add('open');
+}
+figs.forEach(function(img,i){img.style.cursor='zoom-in';img.addEventListener('click',function(){lbShow(i)})});
+$('#lb .x').onclick=function(){lb.classList.remove('open')};
+$('#lb .prev').onclick=function(){lbShow(li-1)};
+$('#lb .next').onclick=function(){lbShow(li+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')});
+addEventListener('keydown',function(e){
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')lb.classList.remove('open');
+  if(e.key==='ArrowLeft')lbShow(li-1);
+  if(e.key==='ArrowRight')lbShow(li+1);});
+var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)lbShow(li+(dx<0?1:-1))},{passive:true});
+/* ---- страховая: если что-то неинициализировалось ---- */
+if(!$('#btnClear').textContent)$('#btnClear').textContent='Очистить таблицу';
+})();
+</script>
+</body>
+</html>
