@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прокурор: страж закона — проект</title>
+<style>
+  :root{
+    --navy:#1b2a4a; --navy-deep:#14213d; --gold:#c9a227; --gold-soft:#e3c766;
+    --ink:#f4f1e8; --muted:#b9c2d4; --card:#22345c; --card2:#1a2b4f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:"PT Sans",Arial,sans-serif;background:var(--navy-deep);color:var(--ink);overflow:hidden}
+  .deck{position:relative;height:100vh;width:100vw}
+  .slide{
+    position:absolute;inset:0;display:none;flex-direction:column;
+    padding:56px 7vw 90px;overflow:auto;
+  }
+  .slide.active{display:flex;animation:fadeIn .45s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.slide.active{animation:none}}
+  .kicker{color:var(--gold-soft);letter-spacing:.22em;text-transform:uppercase;font-size:14px;margin-bottom:10px}
+  h1{font-size:clamp(30px,5vw,54px);line-height:1.12;max-width:20ch}
+  h2{font-size:clamp(24px,3.6vw,38px);line-height:1.15;margin-bottom:6px}
+  h2::after{content:"";display:block;width:64px;height:3px;background:var(--gold);margin-top:12px;border-radius:2px}
+  .lead{color:var(--muted);font-size:clamp(16px,2vw,20px);max-width:60ch;margin-top:14px}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding-top:24px}
+  .title-slide{justify-content:center}
+  .title-slide .body{padding-top:0;gap:22px}
+  .scales{margin-bottom:6px}
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:20px 22px;transition:transform .25s ease,border-color .25s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .card h3{color:var(--gold-soft);font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px;line-height:1.5}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+       background:var(--gold);color:var(--navy-deep);font-weight:700;margin-bottom:12px}
+  .timeline{display:flex;gap:0;align-items:stretch;flex-wrap:wrap}
+  .t-item{flex:1;min-width:170px;padding:18px 18px 0;position:relative}
+  .t-item::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:rgba(201,162,39,.35)}
+  .t-item::after{content:"";position:absolute;top:-5px;left:18px;width:13px;height:13px;border-radius:50%;background:var(--gold)}
+  .t-year{color:var(--gold-soft);font-weight:700;font-size:20px;margin-bottom:6px}
+  .t-item p{color:var(--muted);font-size:14px;line-height:1.45}
+  .pill-list{display:flex;flex-wrap:wrap;gap:12px}
+  .pill{background:var(--card2);border:1px solid rgba(201,162,39,.3);border-radius:999px;padding:10px 18px;font-size:15px;color:var(--ink)}
+  .scheme{background:var(--card2);border-radius:14px;padding:22px;border:1px solid rgba(201,162,39,.25)}
+  .scheme svg{width:100%;height:auto;display:block}
+  .note{color:var(--muted);font-size:14px;margin-top:12px}
+  .quote{border-left:3px solid var(--gold);padding:10px 0 10px 20px;color:var(--muted);font-size:17px;max-width:56ch;font-style:italic}
+  .nav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:16px;
+      padding:14px 7vw;background:rgba(13,22,44,.92);backdrop-filter:blur(6px);border-top:1px solid rgba(201,162,39,.3);z-index:10}
+  .nav button{background:var(--card);color:var(--ink);border:1px solid rgba(201,162,39,.4);border-radius:10px;
+      padding:10px 22px;font-size:15px;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+  .nav button:hover{background:var(--navy);border-color:var(--gold)}
+  .nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .counter{margin-left:auto;color:var(--muted);font-size:15px;letter-spacing:.08em}
+  .dots{display:flex;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .2s}
+  .dot.on{background:var(--gold)}
+  @media (max-width:820px){
+    .g3{grid-template-columns:1fr 1fr}
+    .g2{grid-template-columns:1fr}
+    .slide{padding:40px 6vw 96px}
+  }
+  @media (max-width:560px){
+    .g3,.g2{grid-template-columns:1fr}
+    .timeline{flex-direction:column;gap:22px}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <section class="slide active title-slide" data-title="Титул">
+    <div class="body">
+      <svg class="scales" width="86" height="86" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="none" stroke="#e3c766" stroke-width="2.4" stroke-linecap="round">
+          <path d="M32 8v44"/><path d="M14 14h36"/>
+          <path d="M14 14l-7 14a7.5 7.5 0 0 0 14 0z" fill="#c9a227" stroke="none"/>
+          <path d="M50 14l-7 14a7.5 7.5 0 0 0 14 0z" fill="#c9a227" stroke="none"/>
+          <path d="M20 54h24"/>
+        </g>
+      </svg>
+      <div>
+        <div class="kicker">Индивидуальный проект · Юриспруденция</div>
+        <h1>Прокурор: страж закона и государственный обвинитель</h1>
+        <p class="lead">Обзор профессии: история, функции прокуратуры, направления работы и путь в профессию.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-title="Кто такой прокурор">
+    <div>
+      <div class="kicker">01 · Определение</div>
+      <h2>Кто такой прокурор</h2>
+      <p class="lead">Прокурор — должностное лицо, уполномоченное осуществлять от имени государства надзор за соблюдением законов, поддерживать обвинение в суде и представлять интересы государства.</p>
+    </div>
+    <div class="body">
+      <div class="grid g3">
+        <div class="card"><h3>Надзор за законностью</h3><p>Следит, чтобы органы власти, следствие и учреждения действовали строго в рамках закона.</p></div>
+        <div class="card"><h3>Уголовное преследование</h3><p>Поддерживает государственное обвинение в суде по уголовным делам.</p></div>
+        <div class="card"><h3>Представительство</h3><p>Защищает интересы государства и права граждан в судебных процессах.</p></div>
+      </div>
+      <p class="note">Правовая основа деятельности: Федеральный закон «О прокуратуре Российской Федерации» от 17.01.1992 № 2202-1.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-title="История профессии">
+    <div>
+      <div class="kicker">02 · История</div>
+      <h2>Как формировалась профессия</h2>
+    </div>
+    <div class="body">
+      <div class="timeline">
+        <div class="t-item"><div class="t-year">1722</div><p>Указом Петра I учреждена должность генерал-прокурора — «око государево».</p></div>
+        <div class="t-item"><div class="t-year">1864</div><p>Судебная реформа Александра II превращает прокурора в государственного обвинителя.</p></div>
+        <div class="t-item"><div class="t-year">1922</div><p>Создана советская прокуратура как единая система надзора.</p></div>
+        <div class="t-item"><div class="t-year">1992</div><p>Принят действующий закон «О прокуратуре Российской Федерации».</p></div>
+        <div class="t-item"><div class="t-year">Сегодня</div><p>Цифровизация надзора: автоматизация учёта, электронный документооборот.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-title="Функции прокуратуры">
+    <div>
+      <div class="kicker">03 · Функции</div>
+      <h2>Функции прокуратуры</h2>
+    </div>
+    <div class="body">
+      <div class="grid g2">
+        <div class="card"><span class="num">1</span><h3>Надзор за исполнением законов</h3><p>Проверки соблюдения законов органами власти, организациями и должностными лицами.</p></div>
+        <div class="card"><span class="num">2</span><h3>Уголовное преследование</h3><p>Поддержание гособвинения в суде и контроль за следствием и дознанием.</p></div>
+        <div class="card"><span class="num">3</span><h3>Представительство государства</h3><p>Участие в гражданских и административных делах в интересах государства.</p></div>
+        <div class="card"><span class="num">4</span><h3>Координация борьбы с преступностью</h3><p>Согласование работы правоохранительных органов против преступности.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-title="Направления работы">
+    <div>
+      <div class="kicker">04 · Работа</div>
+      <h2>Направления работы</h2>
+    </div>
+    <div class="body">
+      <div class="pill-list">
+        <span class="pill">Надзор за следствием и дознанием</span>
+        <span class="pill">Государственное обвинение в суде</span>
+        <span class="pill">Надзор в местах лишения свободы</span>
+        <span class="pill">Защита прав граждан и бизнеса</span>
+        <span class="pill">Экологический надзор</span>
+        <span class="pill">Надзор за законностью правовых актов</span>
+      </div>
+      <div class="scheme">
+        <svg viewBox="0 0 800 200" role="img" aria-label="Схема системы прокуратуры">
+          <rect x="255" y="10" width="290" height="44" rx="10" fill="#22345c" stroke="#e3c766" stroke-width="2"/>
+          <text x="400" y="39" text-anchor="middle" fill="#e3c766" font-size="20" font-weight="bold">Генеральная прокуратура РФ</text>
+          <g stroke="#c9a227" stroke-width="2" fill="none">
+            <path d="M400 54v26M120 106v28M285 106v28M415 106v28M565 106v28M715 106v28"/>
+            <path d="M120 80h595" stroke-opacity=".9"/>
+          </g>
+          <g font-size="15" fill="#f4f1e8" text-anchor="middle">
+            <rect x="30" y="134" width="180" height="48" rx="9" fill="#22345c" stroke="#c9a227" stroke-opacity=".5"/>
+            <text x="120" y="163">Прокуратуры субъектов</text>
+            <rect x="230" y="134" width="110" height="48" rx="9" fill="#22345c" stroke="#c9a227" stroke-opacity=".5"/>
+            <text x="285" y="163">Городские</text>
+            <rect x="360" y="134" width="110" height="48" rx="9" fill="#22345c" stroke="#c9a227" stroke-opacity=".5"/>
+            <text x="415" y="163">Районные</text>
+            <rect x="490" y="134" width="150" height="48" rx="9" fill="#22345c" stroke="#c9a227" stroke-opacity=".5"/>
+            <text x="565" y="155">Специализи-</text>
+            <text x="565" y="173">рованные</text>
+            <rect x="660" y="134" width="110" height="48" rx="9" fill="#22345c" stroke="#c9a227" stroke-opacity=".5"/>
+            <text x="715" y="163">Военные</text>
+          </g>
+        </svg>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-title="Качества">
+    <div>
+      <div class="kicker">05 · Личность</div>
+      <h2>Качества успешного прокурора</h2>
+    </div>
+    <div class="body">
+      <div class="grid g3">
+        <div class="card"><h3>Знание закона</h3><p>Глубокое владение уголовным, гражданским и процессуальным правом.</p></div>
+        <div class="card"><h3>Аналитическое мышление</h3><p>Умение сопоставлять факты и выстраивать доказательную базу.</p></div>
+        <div class="card"><h3>Ораторское мастерство</h3><p>Убедительная речь в суде и грамотные обвинительные акты.</p></div>
+        <div class="card"><h3>Стрессоустойчивость</h3><p>Спокойствие под давлением и в острых процессах.</p></div>
+        <div class="card"><h3>Бескомпромиссность</h3><p>Принципиальность и нетерпимость к нарушениям закона.</p></div>
+        <div class="card"><h3>Ответственность</h3><p>Осознание цены каждого решения для людей и государства.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-title="Путь в профессию">
+    <div>
+      <div class="kicker">06 · Карьера</div>
+      <h2>Путь в профессию</h2>
+    </div>
+    <div class="body">
+      <div class="grid g3">
+        <div class="card"><span class="num">1</span><h3>Юридический вуз</h3><p>Специалитет по направлению «Юриспруденция», затем сдача экзаменов для службы.</p></div>
+        <div class="card"><span class="num">2</span><h3>Аттестация и отбор</h3><p>Проверка на благонадёжность, медицинский осмотр, конкурс в прокуратуру.</p></div>
+        <div class="card"><span class="num">3</span><h3>Помощник прокурора</h3><p>Первая должность: практическая работа с делами и документами.</p></div>
+        <div class="card"><span class="num">4</span><h3>Рост по службе</h3><p>Заместитель и прокурор района, города, субъекта — по выслуге и результатам.</p></div>
+        <div class="card"><span class="num">5</span><h3>Специализация</h3><p>Уголовное, гражданское, надзорное или природоохранное направление.</p></div>
+        <div class="card"><span class="num">6</span><h3>Классные чины</h3><p>Присвоение классных чинов и повышение квалификации по мере службы.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-title="Заключение">
+    <div>
+      <div class="kicker">07 · Итоги</div>
+      <h2>Заключение</h2>
+    </div>
+    <div class="body">
+      <div class="grid g2">
+        <div class="card"><h3>Профессия с историей</h3><p>Прокуратура прошла путь от петровского «ока государева» до современного правозащитного и надзорного института.</p></div>
+        <div class="card"><h3>Сердце правовой системы</h3><p>Прокурор соединяет надзор, обвинение и защиту интересов государства — без этого система правосудия неполна.</p></div>
+        <div class="card"><h3>Требования высоки</h3><p>Карьера требует образования, выдержки и принципиальности — но даёт реальное влияние на законность.</p></div>
+        <div class="card"><h3>Актуальность</h3><p>В эпоху цифровизации профессия меняет инструменты, но суть остаётся прежней: стоять на страже закона.</p></div>
+      </div>
+      <p class="quote">«Закон должен быть как щит — единый для всех».</p>
+    </div>
+  </section>
+
+</div>
+
+<nav class="nav" aria-label="Навигация по слайдам">
+  <button id="prev" type="button">← Назад</button>
+  <button id="next" type="button">Вперёд →</button>
+  <div class="dots" id="dots"></div>
+  <div class="counter" id="counter">1 / 8</div>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var i = 0;
+  slides.forEach(function(s, idx){
+    var d = document.createElement('span');
+    d.className = 'dot' + (idx === 0 ? ' on' : '');
+    d.setAttribute('role','button');
+    d.setAttribute('aria-label','Слайд ' + (idx+1));
+    d.addEventListener('click', function(){ go(idx); });
+    dotsBox.appendChild(d);
+  });
+  function go(n){
+    if(n < 0 || n >= slides.length) return;
+    slides[i].classList.remove('active');
+    i = n;
+    slides[i].classList.add('active');
+    slides[i].scrollTop = 0;
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    Array.prototype.forEach.call(dotsBox.children, function(d, idx){
+      d.classList.toggle('on', idx === i);
+    });
+  }
+  document.getElementById('prev').addEventListener('click', function(){ go(i-1); });
+  document.getElementById('next').addEventListener('click', function(){ go(i+1); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown') go(i+1);
+    if(e.key === 'ArrowLeft'  || e.key === 'PageUp')   go(i-1);
+  });
+})();
+</script>
+</body>
+</html>
