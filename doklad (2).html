@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доклад — решение экзаменационных билетов</title>
+<style>
+  :root{
+    --bg:#f7f3ea; --paper:#fffdf8; --ink:#2b2b26; --soft:#6b675e;
+    --green:#2e5c46; --green2:#3e7a5c; --gold:#c9973a; --warn:#b45309;
+    --tint:#eef3ec; --checkbg:#fdf6dd; --trapbg:#fbe9e4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:"PT Sans",Arial,sans-serif;
+       font-size:18px; line-height:1.65; padding:0 0 60px;}
+  .wrap{max-width:820px; margin:0 auto; padding:0 18px;}
+  header.hero{background:var(--green); color:#fff; padding:44px 18px 36px; text-align:center;}
+  header.hero h1{font-size:30px; line-height:1.3; margin-bottom:12px;}
+  header.hero p{font-size:17px; opacity:.92;}
+  nav.toc{background:var(--paper); border:1px solid #e2dccb; border-radius:12px;
+          padding:20px 24px; margin:26px 0;}
+  nav.toc h2{font-size:20px; color:var(--green); margin-bottom:10px;}
+  nav.toc a{display:block; color:var(--green2); text-decoration:none; padding:4px 0;
+            border-bottom:1px dashed #d8d2c0;}
+  nav.toc a:last-child{border-bottom:none;}
+  nav.toc a:hover{color:var(--gold);}
+  section{margin-top:44px;}
+  h2.sec{font-size:25px; color:var(--green); border-bottom:3px solid var(--gold);
+         padding-bottom:8px; margin-bottom:18px;}
+  h3.tick{font-size:21px; color:var(--green); margin:34px 0 6px;
+          background:var(--tint); padding:10px 16px; border-left:5px solid var(--green);
+          border-radius:0 8px 8px 0;}
+  .card{background:var(--paper); border:1px solid #e2dccb; border-radius:12px;
+        padding:20px 22px; margin:20px 0;}
+  .task-head{display:flex; gap:14px; align-items:flex-start; margin-bottom:8px;}
+  .num{flex:none; width:38px; height:38px; border-radius:50%; background:var(--green);
+       color:#fff; font-size:20px; font-weight:bold; display:flex;
+       align-items:center; justify-content:center;}
+  .task-title{font-size:20px; font-weight:bold; color:var(--ink);}
+  /* ГЛАВНОЕ: крупные, хорошо читаемые формулы */
+  .cond{background:#f3efe3; border-left:5px solid var(--gold); border-radius:0 8px 8px 0;
+        padding:14px 18px; margin:12px 0 6px;}
+  .f{font-size:1.55em; line-height:2.05; letter-spacing:.4px; color:#1e1e1a;
+     overflow-wrap:anywhere; word-break:keep-all;}
+  .f div{padding:2px 0;}
+  .f .cont{padding-left:2.2em;}
+  .step-t{font-weight:bold; color:var(--green2); font-size:19px; margin:14px 0 4px;}
+  .hint{color:var(--soft); font-size:16px; margin-top:4px;}
+  .check{background:var(--checkbg); border:1px solid #ecd98f; border-radius:8px;
+         padding:10px 16px; margin-top:12px; font-size:17px;}
+  .check b{color:var(--warn);}
+  .trap{background:var(--trapbg); border-left:5px solid #c0392b; border-radius:0 8px 8px 0;
+        padding:12px 16px; margin-top:12px; font-size:17px;}
+  .ans{display:inline-block; background:#e4f0e6; border:2px solid var(--green2);
+       border-radius:10px; padding:10px 22px; margin-top:14px;
+       font-weight:bold; font-size:1.4em; color:var(--green);}
+  .note{background:#f3efe3; border-radius:8px; padding:12px 16px; margin-top:10px;
+        font-size:16px; color:var(--soft);}
+  .intro p{margin:10px 0;}
+  .concl li{margin:10px 0 10px 22px;}
+  .lit li{margin:6px 0 6px 22px;}
+  footer{margin-top:50px; text-align:center; color:var(--soft); font-size:15px;}
+  @media (max-width:520px){ .f{font-size:1.3em;} body{font-size:17px;} }
+  @media print{
+    body{background:#fff;} .card{border:none; page-break-inside:avoid;}
+    header.hero{background:#fff; color:var(--ink); border-bottom:2px solid var(--green);}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Доклад<br>Решение экзаменационных билетов по математике</h1>
+  <p>Дисциплина «Математика» · Специальность 40.02.04 «Юриспруденция»<br>
+     Курс 1, группа Ю-110 · Преподаватель: Лепешкина А. Б. · 2026 г.</p>
+</header>
+<div class="wrap">
+
+<nav class="toc">
+  <h2>Содержание</h2>
+  <a href="#intro">Введение</a>
+  <a href="#t1">Билет № 1 (стр. 4)</a>
+  <a href="#t2">Билет № 2 (стр. 3)</a>
+  <a href="#t0">Билет со стр. 1 (номер на снимке обрезан)</a>
+  <a href="#concl">Заключение</a>
+  <a href="#lit">Литература</a>
+</nav>
+
+<section id="intro" class="intro">
+  <h2 class="sec">Введение</h2>
+  <p>Экзаменационный комплект состоит из 27 билетов, но все задания в них повторяются:
+  каждый билет — это семь однотипных задач. Поэтому достаточно один раз разобраться
+  с семью типами — и любой билет решается по готовому образцу.</p>
+  <p>Ниже решены три билета: № 1, № 2 и билет с первой страницы комплекта.
+  Каждое решение разбито на шаги: одно действие — одна строка, под строкой пояснение.</p>
+</section>
+
+<!-- ================= БИЛЕТ 1 ================= -->
+<section id="t1">
+<h2 class="sec">Билет № 1 (стр. 4)</h2>
+
+<div class="card">
+  <div class="task-head"><div class="num">1</div>
+    <div class="task-title">Выполните преобразования и вычислите: 5 · ∛3</div></div>
+  <div class="step-t">Шаг 1. Вносим множитель 5 под корень.</div>
+  <div class="f"><div>5 · ∛3 = ∛(5³) · ∛3 = ∛(125 · 3) = ∛375</div></div>
+  <div class="step-t">Шаг 2. Приближённое значение — последний шаг.</div>
+  <div class="f"><div>∛375 ≈ 7,21</div></div>
+  <div class="ans">Ответ: 5·∛3 = ∛375 ≈ 7,21</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">2</div>
+    <div class="task-title">Решите иррациональное уравнение: √(2x − 4) − √(x + 5) = 0</div></div>
+  <div class="step-t">Шаг 1. Переносим второй корень вправо.</div>
+  <div class="f"><div>√(2x − 4) = √(x + 5)</div></div>
+  <div class="step-t">Шаг 2. Корни равны — подкоренные выражения равны.</div>
+  <div class="f"><div>2x − 4 = x + 5</div><div class="cont">x = 9</div></div>
+  <div class="check"><b>Проверка:</b> при x = 9 оба подкоренных выражения равны √14 и
+  положительны — верно.</div>
+  <div class="ans">Ответ: x = 9</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">3</div>
+    <div class="task-title">Вычислите: log₂√3 + (1/2)·log₂(4/3)</div></div>
+  <div class="step-t">Шаг 1. Множитель 1/2 вносим в логарифм как показатель.</div>
+  <div class="f"><div>(1/2)·log₂(4/3) = log₂√(4/3) = log₂(2/√3)</div></div>
+  <div class="hint">Половина логарифма — это логарифм корня: √(4/3) = 2/√3.</div>
+  <div class="step-t">Шаг 2. Складываем логарифмы: сумма — это логарифм произведения.</div>
+  <div class="f"><div>log₂√3 + log₂(2/√3) = log₂(√3 · 2/√3) =</div>
+  <div class="cont">= log₂ 2 = 1</div></div>
+  <div class="hint">√3 и 1/√3 сокращаются, остаётся log₂ 2.</div>
+  <div class="ans">Ответ: 1</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">4</div>
+    <div class="task-title">Сумма первых 12 членов арифметической прогрессии</div></div>
+  <div class="step-t">Шаг 1. Формула суммы (n = 12).</div>
+  <div class="f"><div>S₁₂ = (2a₁ + 11d)/2 · 12</div></div>
+  <div class="step-t">Шаг 2. а) a₁ = 3, d = 2.</div>
+  <div class="f"><div>S₁₂ = (2·3 + 11·2)/2 · 12 =</div>
+  <div class="cont">= (6 + 22)/2 · 12 = 14 · 12 = 168</div></div>
+  <div class="step-t">Шаг 3. б) a₁ = −1, d = 4.</div>
+  <div class="f"><div>S₁₂ = (2·(−1) + 11·4)/2 · 12 =</div>
+  <div class="cont">= (−2 + 44)/2 · 12 = 21 · 12 = 252</div></div>
+  <div class="ans">Ответ: а) 168;  б) 252</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">5</div>
+    <div class="task-title">Выполните действия: 9/14 + 2/3</div></div>
+  <div class="step-t">Шаг 1. Общий знаменатель 42.</div>
+  <div class="f"><div>9/14 + 2/3 = 27/42 + 28/42 = 55/42</div></div>
+  <div class="step-t">Шаг 2. Переводим в десятичную дробь.</div>
+  <div class="f"><div>55/42 ≈ 1,31</div></div>
+  <div class="ans">Ответ: 55/42 ≈ 1,31</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">6</div>
+    <div class="task-title">Упростите выражение: ⁵√(32a⁶b) ÷ ⁵√(ab¹¹)</div></div>
+  <div class="step-t">Шаг 1. Частное корней — корень из частного.</div>
+  <div class="f"><div>⁵√(32a⁶b ÷ ab¹¹) = ⁵√(32a⁵/b¹⁰)</div></div>
+  <div class="step-t">Шаг 2. Показатели делим на 5.</div>
+  <div class="f"><div>32 : 5-я степень числа 2 → 2;  a⁵ : 5 → a;  b¹⁰ : 5 → b²</div></div>
+  <div class="ans">Ответ: 2a/b²</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">7</div>
+    <div class="task-title">Решите логарифмическое уравнение: log₂√(x − 1) = 1</div></div>
+  <div class="step-t">Шаг 1. По определению логарифма.</div>
+  <div class="f"><div>√(x − 1) = 2¹ = 2</div></div>
+  <div class="step-t">Шаг 2. Возводим в квадрат.</div>
+  <div class="f"><div>x − 1 = 4,  значит  x = 5</div></div>
+  <div class="check"><b>Проверка:</b> x = 5 &gt; 1 — область определения выполнена;
+  log₂√4 = log₂ 2 = 1 — верно.</div>
+  <div class="ans">Ответ: x = 5</div>
+</div>
+</section>
+
+<!-- ================= БИЛЕТ 2 ================= -->
+<section id="t2">
+<h2 class="sec">Билет № 2 (стр. 3)</h2>
+
+<div class="card">
+  <div class="task-head"><div class="num">1</div>
+    <div class="task-title">Выполните преобразования и вычислите: 10000^(1/4)</div></div>
+  <div class="step-t">Шаг 1. Дробный показатель — это корень четвёртой степени.</div>
+  <div class="f"><div>10000^(1/4) = ⁴√(10⁴)</div></div>
+  <div class="step-t">Шаг 2. Показатели перемножаются: 4 · (1/4) = 1.</div>
+  <div class="f"><div>⁴√(10⁴) = 10¹ = 10</div></div>
+  <div class="ans">Ответ: 10</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">2</div>
+    <div class="task-title">Решите иррациональное уравнение: √(x − 6) − √(4x − x) = 0</div></div>
+  <div class="step-t">Шаг 1. Упрощаем второй корень: 4x − x = 3x.</div>
+  <div class="f"><div>√(x − 6) = √(3x)</div></div>
+  <div class="step-t">Шаг 2. Приравниваем подкоренные выражения.</div>
+  <div class="f"><div>x − 6 = 3x,  значит  x = −3</div></div>
+  <div class="trap"><b>Ловушка:</b> область определения требует x − 6 ≥ 0, то есть x ≥ 6.
+  Найденное x = −3 не подходит (под первым корнем было бы −9). Корней нет —
+  это не «пустой» ответ, а правильный.</div>
+  <div class="ans">Ответ: корней нет</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">3</div>
+    <div class="task-title">Вычислите: log₃8 − 2·log₃2 + log₃(9/2)</div></div>
+  <div class="step-t">Шаг 1. Множитель 2 вносим в логарифм как показатель.</div>
+  <div class="f"><div>2·log₃2 = log₃(2²) = log₃4</div></div>
+  <div class="step-t">Шаг 2. Складываем и вычитаем: логарифм произведения и частного.</div>
+  <div class="f"><div>log₃8 − log₃4 + log₃(9/2) = log₃(8 · 9 / (4 · 2)) =</div>
+  <div class="cont">= log₃ 9</div></div>
+  <div class="step-t">Шаг 3. Табличное значение.</div>
+  <div class="f"><div>3² = 9,  значит  log₃9 = 2</div></div>
+  <div class="ans">Ответ: 2</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">4</div>
+    <div class="task-title">Сумма первых 5 членов геометрической прогрессии</div></div>
+  <div class="step-t">Шаг 1. Формула суммы (n = 5).</div>
+  <div class="f"><div>S₅ = b₁ · (q⁵ − 1)/(q − 1)</div></div>
+  <div class="step-t">Шаг 2. а) b₁ = 2, q = 3.</div>
+  <div class="f"><div>S₅ = 2 · (3⁵ − 1)/(3 − 1) =</div>
+  <div class="cont">= 2 · 242/2 = 242</div></div>
+  <div class="step-t">Шаг 3. б) b₁ = −1, q = 4.</div>
+  <div class="f"><div>S₅ = −1 · (4⁵ − 1)/(4 − 1) =</div>
+  <div class="cont">= −1023/3 = −341</div></div>
+  <div class="ans">Ответ: а) 242;  б) −341</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">5</div>
+    <div class="task-title">Выполните действия: 5/9 + 0,25</div></div>
+  <div class="step-t">Шаг 1. Десятичную дробь переводим в обыкновенную.</div>
+  <div class="f"><div>0,25 = 1/4</div></div>
+  <div class="step-t">Шаг 2. Общий знаменатель 36.</div>
+  <div class="f"><div>5/9 + 1/4 = 20/36 + 9/36 = 29/36</div></div>
+  <div class="step-t">Шаг 3. Переводим в десятичную дробь.</div>
+  <div class="f"><div>29/36 ≈ 0,81</div></div>
+  <div class="ans">Ответ: 29/36 ≈ 0,81</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">6</div>
+    <div class="task-title">Упростите выражение: ⁴√(3x²y) · ⁴√(27x⁶y³)</div></div>
+  <div class="step-t">Шаг 1. Произведение корней — корень из произведения.</div>
+  <div class="f"><div>⁴√(3x²y · 27x⁶y³) = ⁴√(81x⁸y⁴)</div></div>
+  <div class="step-t">Шаг 2. Показатели делим на 4.</div>
+  <div class="f"><div>81 : 4-я степень числа 3 → 3;  x⁸ : 4 → x²;  y⁴ : 4 → y</div></div>
+  <div class="ans">Ответ: 3x²y</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">7</div>
+    <div class="task-title">Решите логарифмическое уравнение: log₁⁄₂((2/3)·x) = 0</div></div>
+  <div class="step-t">Шаг 1. По определению логарифма.</div>
+  <div class="f"><div>(2/3)·x = (1/2)⁰ = 1</div></div>
+  <div class="step-t">Шаг 2. Выражаем x.</div>
+  <div class="f"><div>x = 1 · 3/2 = 3/2 = 1,5</div></div>
+  <div class="check"><b>Проверка:</b> x = 1,5 &gt; 0 — область определения выполнена;
+  log₁⁄₂ 1 = 0 — верно.</div>
+  <div class="ans">Ответ: x = 1,5</div>
+</div>
+</section>
+
+<!-- ================= БИЛЕТ СО СТР. 1 ================= -->
+<section id="t0">
+<h2 class="sec">Билет со стр. 1 (номер на снимке обрезан)</h2>
+
+<div class="card">
+  <div class="task-head"><div class="num">1</div>
+    <div class="task-title">Выполните преобразования и вычислите: 6 · √7</div></div>
+  <div class="step-t">Шаг 1. Вносим множитель 6 под корень.</div>
+  <div class="f"><div>6 · √7 = √(6²) · √7 = √(36 · 7) = √252</div></div>
+  <div class="step-t">Шаг 2. Приближённое значение — последний шаг.</div>
+  <div class="f"><div>√252 ≈ 15,87</div></div>
+  <div class="ans">Ответ: 6·√7 = √252 ≈ 15,87</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">2</div>
+    <div class="task-title">Решите иррациональное уравнение: 2x + 4 − √(x + 2) = 15</div></div>
+  <div class="step-t">Шаг 1. Оставляем корень слева, остальное переносим вправо.</div>
+  <div class="f"><div>√(x + 2) = 2x − 11</div></div>
+  <div class="step-t">Шаг 2. Правая часть должна быть неотрицательной.</div>
+  <div class="f"><div>2x − 11 ≥ 0,  значит  x ≥ 5,5</div></div>
+  <div class="step-t">Шаг 3. Возводим обе части в квадрат.</div>
+  <div class="f"><div>x + 2 = 4x² − 44x + 121</div>
+  <div class="cont">4x² − 45x + 119 = 0</div></div>
+  <div class="step-t">Шаг 4. Дискриминант.</div>
+  <div class="f"><div>D = 45² − 4·4·119 = 2025 − 1904 = 121,  √D = 11</div>
+  <div class="cont">x₁ = (45 + 11)/8 = 7;  x₂ = (45 − 11)/8 = 4,25</div></div>
+  <div class="trap"><b>Ловушка:</b> корень x = 4,25 меньше 5,5 — правая часть отрицательна,
+  он посторонний и отбрасывается.</div>
+  <div class="check"><b>Проверка:</b> x = 7: 2·7 + 4 − √9 = 18 − 3 = 15 — верно.</div>
+  <div class="ans">Ответ: x = 7</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">3</div>
+    <div class="task-title">Вычислите: log₂5 + log₂(8/5)</div></div>
+  <div class="step-t">Шаг 1. Сумма логарифмов — логарифм произведения.</div>
+  <div class="f"><div>log₂5 + log₂(8/5) = log₂(5 · 8/5) = log₂ 8</div></div>
+  <div class="step-t">Шаг 2. Табличное значение.</div>
+  <div class="f"><div>2³ = 8,  значит  log₂8 = 3</div></div>
+  <div class="ans">Ответ: 3</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">4</div>
+    <div class="task-title">Прогрессия задана формулой xₙ = 5n + 1. Найдите S₁₁, S₂₅, Sₙ</div></div>
+  <div class="step-t">Шаг 1. Первый член и разность.</div>
+  <div class="f"><div>x₁ = 5·1 + 1 = 6;  d = xₙ₊₁ − xₙ = 5</div></div>
+  <div class="step-t">Шаг 2. Общая формула суммы.</div>
+  <div class="f"><div>Sₙ = (x₁ + xₙ)/2 · n =</div>
+  <div class="cont">= (6 + 5n + 1)/2 · n = n(5n + 7)/2</div></div>
+  <div class="step-t">Шаг 3. Подставляем n = 11 и n = 25.</div>
+  <div class="f"><div>S₁₁ = 11 · (5·11 + 7)/2 = 11 · 62/2 = 341</div>
+  <div class="cont">S₂₅ = 25 · (5·25 + 7)/2 = 25 · 132/2 = 1650</div></div>
+  <div class="ans">Ответ: S₁₁ = 341;  S₂₅ = 1650;  Sₙ = n(5n + 7)/2</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">5</div>
+    <div class="task-title">Выполните действия: 2/9 + 1/3</div></div>
+  <div class="step-t">Шаг 1. Общий знаменатель 9.</div>
+  <div class="f"><div>2/9 + 1/3 = 2/9 + 3/9 = 5/9</div></div>
+  <div class="step-t">Шаг 2. Переводим в десятичную дробь.</div>
+  <div class="f"><div>5/9 = 0,5 с периодом 5, то есть 0,(5) ≈ 0,56</div></div>
+  <div class="ans">Ответ: 5/9 = 0,(5)</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">6</div>
+    <div class="task-title">Упростите выражение: ∛(64a⁶b⁹)</div></div>
+  <div class="step-t">Шаг 1. Показатели делим на 3.</div>
+  <div class="f"><div>64 = 2⁶ → 2² = 4;  a⁶ : 3 → a²;  b⁹ : 3 → b³</div></div>
+  <div class="ans">Ответ: 4a²b³</div>
+</div>
+
+<div class="card">
+  <div class="task-head"><div class="num">7</div>
+    <div class="task-title">Решите логарифмическое уравнение: log₆(x/3) = −1</div></div>
+  <div class="step-t">Шаг 1. По определению логарифма.</div>
+  <div class="f"><div>x/3 = 6⁻¹ = 1/6</div></div>
+  <div class="step-t">Шаг 2. Выражаем x.</div>
+  <div class="f"><div>x = 3/6 = 1/2 = 0,5</div></div>
+  <div class="check"><b>Проверка:</b> x = 0,5 &gt; 0 — область определения выполнена;
+  log₆(0,5/3) = log₆(1/6) = −1 — верно.</div>
+  <div class="ans">Ответ: x = 0,5</div>
+</div>
+</section>
+
+<section id="concl" class="concl">
+  <h2 class="sec">Заключение</h2>
+  <ul>
+    <li>В иррациональных уравнениях обязательна проверка корней: возведение в квадрат
+    даёт посторонние корни. В билет № 2 ответ «корней нет» — это правильный результат,
+    а не пустой.</li>
+    <li>В первом задании сначала вносим множитель под корень, приближение считаем
+    последним шагом — так требует методика преподавателя.</li>
+    <li>В логарифмических уравнениях проверяем область определения: аргумент должен быть
+    положительным.</li>
+  </ul>
+</section>
+
+<section id="lit" class="lit">
+  <h2 class="sec">Литература</h2>
+  <ul>
+    <li>Алимов Ш. А. и др. Алгебра и начала математического анализа. 10–11 класс.</li>
+    <li>Колмогоров А. Н. и др. Алгебра и начала анализа. 10–11 класс.</li>
+    <li>Мордкович А. Г. Алгебра и начала математического анализа.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Томский аграрный колледж · Дисциплина «Математика» · Группа Ю-110 · 2026 г.</p>
+</footer>
+</div>
+</body>
+</html>
