@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доклад — решение экзаменационных билетов</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f1e6; color: #2b2a26;
+    font: 17px/1.6 "PT Sans", "Segoe UI", Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 60px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #1e4634; line-height: 1.25; }
+  h1 { font-size: 30px; margin: 10px 0 6px; }
+  h2 { font-size: 24px; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #cfa14a; }
+  h3 { font-size: 19px; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .cover { text-align: center; padding: 26px 16px 20px; border-bottom: 3px double #cfa14a; margin-bottom: 24px; }
+  .cover .small { color: #6b675e; font-size: 14px; margin: 4px 0; }
+  .toc a { color: #1e4634; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc { background: #fbf7ec; border: 1px solid #ddd0b0; border-radius: 10px; padding: 14px 20px; }
+  .toc ol { margin: 6px 0 2px; padding-left: 22px; }
+  .card { background: #fffdf7; border: 1px solid #e4dccb; border-radius: 12px;
+    padding: 16px 18px 14px; margin: 14px 0; }
+  .num { display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%; background: #2e5d43; color: #fff;
+    font-weight: bold; margin-right: 8px; flex: none; }
+  .thead { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+  .ttitle { font-weight: bold; font-size: 18px; }
+  .step { color: #2e5d43; font-weight: bold; margin: 12px 0 6px; }
+  .f { background: #f4edda; border-left: 4px solid #c9962e; border-radius: 6px;
+    padding: 10px 14px; margin: 8px 0; font-family: "PT Serif", Georgia, serif;
+    font-size: 1.32em; white-space: nowrap; overflow-x: auto; overflow-y: hidden; }
+  .f sub, .f sup, .ans sub, .ans sup, .chk sub, .trap sub { font-size: 60%; }
+  .hint { color: #7a756a; font-size: 15px; margin: 4px 0 0; }
+  .chk { background: #fdf5d7; border: 1px solid #d9b23a; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+  .trap { background: #fdecea; border: 1px solid #c05b4a; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+  .trap b { color: #a33d2e; }
+  .ans { display: inline-block; background: #e3efe3; border: 2px solid #2e5d43; color: #1e4634;
+    border-radius: 10px; padding: 8px 18px; margin: 10px 0 2px; font-weight: bold; font-size: 19px; }
+  .inset { background: #eef3ee; border: 1px solid #b9cfbd; border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
+  .tblwrap { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; background: #fffdf7; }
+  th, td { border: 1px solid #d8cdb2; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #2e5d43; color: #fff; }
+  .fm { font-family: "PT Serif", Georgia, serif; white-space: nowrap; font-size: 1.1em; }
+  .lit li { margin: 5px 0; }
+  footer { border-top: 3px double #cfa14a; margin-top: 30px; padding-top: 12px;
+    text-align: center; color: #6b675e; font-size: 14px; }
+  .fslide { background: #fffdf7; border: 1px solid #e4dccb; border-radius: 12px;
+    margin: 18px 0; overflow: hidden; }
+  .fslide-head { background: #2e5d43; color: #fff; font-weight: bold;
+    padding: 9px 16px; font-size: 17px; letter-spacing: 0.2px; }
+  .fslide-head .fsn { opacity: 0.75; font-weight: normal; margin-right: 10px; }
+  .fslide-body { padding: 12px 16px 10px; }
+  .fslide .hint { margin: 2px 0 10px; }
+  @media print {
+    body { background: #fff; }
+    .card, .inset, h2 { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="small">Министерство образования и науки Томской области</div>
+  <div class="small">ОГБПОУ «Томский аграрный колледж»</div>
+  <div><b>Решение экзаменационных билетов по дисциплине «Математика»</b></div>
+  <p class="small">Специальность 40.02.04 «Юриспруденция», курс 1, группа Ю-110</p>
+  <p class="small">Выполнил: Бойко Родион Павлович</p>
+  <p class="small">Преподаватель: Лепешкина А. Б.</p>
+  <p class="small">Томск — 2026</p>
+</div>
+
+<h2 id="toc">Содержание</h2>
+<div class="toc">
+<ol>
+  <li><a href="#intro">Введение</a></li>
+  <li><a href="#b1">Билет № 1 — решение</a></li>
+  <li><a href="#b2">Билет № 2 — решение</a></li>
+  <li><a href="#b3">Билет со стр. 1 — решение</a></li>
+  <li><a href="#progressia">Как отличить прогрессии и какую формулу брать</a></li>
+  <li><a href="#formuly">Формулы, применённые в решениях</a></li>
+  <li><a href="#final">Заключение</a></li>
+  <li><a href="#lit">Список литературы</a></li>
+</ol>
+</div>
+
+<h2 id="intro">Введение</h2>
+<p>В комплекте 27 билетов по дисциплине «Математика», и в каждом билете одни и те же семь типов заданий: преобразование степеней и корней, иррациональное уравнение, вычисление логарифмов, сумма прогрессии, действия с дробями, упрощение выражения с корнями и логарифмическое уравнение. Поэтому достаточно разобрать по одному образцу каждого типа — и любой билет решается по готовой схеме.</p>
+<p>Ниже приведены решения трёх билетов. Каждое задание записано по шагам: одно действие — одна строка, под строкой короткая подпись. Обязательные проверки (область допустимых значений, подстановка корня) сохранены во всех уравнениях.</p>
+
+<h2 id="b1">Билет № 1</h2>
+
+<div class="card"><div class="thead"><span class="num">1</span><span class="ttitle">Выполните преобразования и вычислите: 5·∛3</span></div>
+<div class="step">Шаг 1. Вносим множитель под знак корня.</div>
+<div class="f">5·∛3 = ∛(125)·∛3 = ∛375</div>
+<div class="step">Шаг 2. Считаем приближённо.</div>
+<div class="f">∛375 ≈ 7,21 &nbsp;(343 &lt; 375 &lt; 512, поэтому 7 &lt; ∛375 &lt; 8)</div>
+<div class="ans">Ответ: ∛375 ≈ 7,21</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">2</span><span class="ttitle">Решите иррациональное уравнение: √(2x−4) − √(x+5) = 0</span></div>
+<div class="step">Шаг 1. Переносим корень вправо.</div>
+<div class="f">√(2x−4) = √(x+5)</div>
+<div class="step">Шаг 2. Корни арифметические, приравниваем подкоренные выражения.</div>
+<div class="f">2x−4 = x+5 &nbsp;⇒&nbsp; x = 9</div>
+<div class="chk"><b>Проверка:</b> при x = 9 оба подкоренных выражения равны √14 &gt; 0 — верно.</div>
+<div class="ans">Ответ: x = 9</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">3</span><span class="ttitle">Вычислите: log₂√3 + (1/2)·log₂(4/3)</span></div>
+<div class="step">Шаг 1. Множитель 1/2 вносим в логарифм как показатель.</div>
+<div class="f">(1/2)·log₂(4/3) = log₂√(4/3) = log₂(2/√3)</div>
+<div class="hint">√(4/3) = 2/√3, потому что 4/3 = 2²/3.</div>
+<div class="step">Шаг 2. Складываем логарифмы: сумма — это логарифм произведения.</div>
+<div class="f">log₂√3 + log₂(2/√3) = log₂(√3·2/√3) = log₂2 = 1</div>
+<div class="hint">√3 и 1/√3 сокращаются.</div>
+<div class="ans">Ответ: 1</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">4</span><span class="ttitle">Сумма первых 12 членов арифметической прогрессии</span></div>
+<div class="step">Шаг 1. Формула суммы (n = 12).</div>
+<div class="f">S₁₂ = (2a₁ + 11d)/2 · 12</div>
+<div class="step">Шаг 2. а) a₁ = 3, d = 2.</div>
+<div class="f">S₁₂ = (2·3 + 11·2)/2 · 12</div>
+<div class="f">= (6 + 22)/2 · 12</div>
+<div class="f">= 14 · 12 = 168</div>
+<div class="step">Шаг 3. б) a₁ = −1, d = 4.</div>
+<div class="f">S₁₂ = (2·(−1) + 11·4)/2 · 12</div>
+<div class="f">= (−2 + 44)/2 · 12</div>
+<div class="f">= 21 · 12 = 252</div>
+<div class="ans">Ответ: а) 168; б) 252</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">5</span><span class="ttitle">Выполните действия и запишите результат в виде десятичной дроби: 9/14 + 2/3</span></div>
+<div class="step">Шаг 1. Общий знаменатель 42.</div>
+<div class="f">9/14 + 2/3 = 27/42 + 28/42 = 55/42</div>
+<div class="step">Шаг 2. Десятичная запись.</div>
+<div class="f">55/42 ≈ 1,31</div>
+<div class="hint">Дробь несократима, десятичная запись бесконечная периодическая.</div>
+<div class="ans">Ответ: 55/42 ≈ 1,31</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">6</span><span class="ttitle">Упростите выражение: ⁵√(32a⁶b) ÷ ⁵√(ab¹¹)</span></div>
+<div class="step">Шаг 1. Частное корней — корень из частного.</div>
+<div class="f">⁵√(32a⁶b) / ⁵√(ab¹¹) = ⁵√(32a⁶b / ab¹¹) = ⁵√(32a⁵ / b¹⁰)</div>
+<div class="step">Шаг 2. Извлекаем по частям: показатели делим на 5.</div>
+<div class="f">⁵√32 = 2, &nbsp;⁵√a⁵ = a, &nbsp;⁵√b¹⁰ = b² &nbsp;⇒&nbsp; 2a/b²</div>
+<div class="ans">Ответ: 2a/b²</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">7</span><span class="ttitle">Решите логарифмическое уравнение: log₂√(x−1) = 1</span></div>
+<div class="step">Шаг 1. По определению логарифма.</div>
+<div class="f">√(x−1) = 2¹ = 2</div>
+<div class="step">Шаг 2. Возводим в квадрат.</div>
+<div class="f">x−1 = 4 &nbsp;⇒&nbsp; x = 5</div>
+<div class="chk"><b>ОДЗ:</b> x &gt; 1 — корень x = 5 подходит. Проверка: log₂√4 = log₂2 = 1 — верно.</div>
+<div class="ans">Ответ: x = 5</div>
+</div>
+
+<h2 id="b2">Билет № 2</h2>
+
+<div class="card"><div class="thead"><span class="num">1</span><span class="ttitle">Выполните преобразования и вычислите: 10000<sup>1/4</sup></span></div>
+<div class="step">Шаг 1. Дробный показатель — это корень четвёртой степени.</div>
+<div class="f">10000<sup>1/4</sup> = ⁴√(10000) = ⁴√(10⁴) = 10</div>
+<div class="ans">Ответ: 10</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">2</span><span class="ttitle">Решите иррациональное уравнение: √(x−6) − √(4x−x) = 0</span></div>
+<div class="step">Шаг 1. Упрощаем второй корень и переносим.</div>
+<div class="f">4x−x = 3x &nbsp;⇒&nbsp; √(x−6) = √(3x)</div>
+<div class="step">Шаг 2. Приравниваем подкоренные выражения.</div>
+<div class="f">x−6 = 3x &nbsp;⇒&nbsp; x = −3</div>
+<div class="trap"><b>Главная ловушка:</b> ОДЗ требует x ≥ 6, а найденный корень x = −3 не входит в ОДЗ (x−6 = −9 &lt; 0 — корень не существует). Это посторонний корень.</div>
+<div class="ans">Ответ: корней нет</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">3</span><span class="ttitle">Вычислите: log₃8 − 2·log₃2 + log₃(9/2)</span></div>
+<div class="step">Шаг 1. Коэффициент 2 сворачиваем: 2·log₃2 = log₃4.</div>
+<div class="f">log₃8 − log₃4 + log₃(9/2)</div>
+<div class="step">Шаг 2. Объединяем в один логарифм: разность — логарифм частного, сумма — логарифм произведения.</div>
+<div class="f">log₃(8·9 / (4·2)) = log₃9 = 2</div>
+<div class="ans">Ответ: 2</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">4</span><span class="ttitle">Сумма первых пяти членов геометрической прогрессии</span></div>
+<div class="step">Шаг 1. Формула суммы (n = 5, q ≠ 1).</div>
+<div class="f">S₅ = b₁·(q⁵ − 1)/(q − 1)</div>
+<div class="step">Шаг 2. а) b₁ = 2, q = 3.</div>
+<div class="f">S₅ = 2·(3⁵ − 1)/(3 − 1)</div>
+<div class="f">= 2·(243 − 1)/2 = 242</div>
+<div class="step">Шаг 3. б) b₁ = −1, q = 4.</div>
+<div class="f">S₅ = −1·(4⁵ − 1)/(4 − 1)</div>
+<div class="f">= −(1024 − 1)/3 = −1023/3 = −341</div>
+<div class="ans">Ответ: а) 242; б) −341</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">5</span><span class="ttitle">Выполните действия и запишите результат в виде десятичной дроби: 5/9 + 0,25</span></div>
+<div class="step">Шаг 1. Заменяем десятичную дробь обыкновенной.</div>
+<div class="f">0,25 = 1/4</div>
+<div class="step">Шаг 2. Общий знаменатель 36.</div>
+<div class="f">5/9 + 1/4 = 20/36 + 9/36 = 29/36</div>
+<div class="step">Шаг 3. Десятичная запись.</div>
+<div class="f">29/36 ≈ 0,81</div>
+<div class="ans">Ответ: 29/36 ≈ 0,81</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">6</span><span class="ttitle">Упростите выражение: ⁴√(3x²y) · ⁴√(27x⁶y³)</span></div>
+<div class="step">Шаг 1. Произведение корней — корень из произведения.</div>
+<div class="f">⁴√(3x²y · 27x⁶y³) = ⁴√(81x⁸y⁴)</div>
+<div class="step">Шаг 2. Извлекаем по частям: показатели делим на 4.</div>
+<div class="f">⁴√81 = 3, &nbsp;⁴√x⁸ = x², &nbsp;⁴√y⁴ = y &nbsp;⇒&nbsp; 3x²y</div>
+<div class="ans">Ответ: 3x²y</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">7</span><span class="ttitle">Решите логарифмическое уравнение: log<sub>1/2</sub>((2/3)x) = 0</span></div>
+<div class="step">Шаг 1. По определению логарифма.</div>
+<div class="f">(2/3)·x = (1/2)⁰ = 1</div>
+<div class="step">Шаг 2. Находим x.</div>
+<div class="f">x = 3/2 = 1,5</div>
+<div class="chk"><b>ОДЗ:</b> x &gt; 0 — корень подходит. Проверка: log<sub>1/2</sub>1 = 0 — верно.</div>
+<div class="ans">Ответ: x = 1,5</div>
+</div>
+
+<h2 id="b3">Билет со стр. 1 (номер на снимке обрезан)</h2>
+
+<div class="card"><div class="thead"><span class="num">1</span><span class="ttitle">Выполните преобразования и вычислите: 6·√7</span></div>
+<div class="step">Шаг 1. Вносим множитель под знак корня (метод преподавателя).</div>
+<div class="f">6·√7 = √(36)·√7 = √252</div>
+<div class="step">Шаг 2. Считаем приближённо.</div>
+<div class="f">√252 ≈ 15,87 &nbsp;(225 &lt; 252 &lt; 256, поэтому 15 &lt; √252 &lt; 16)</div>
+<div class="ans">Ответ: √252 ≈ 15,87</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">2</span><span class="ttitle">Решите иррациональное уравнение: 2x + 4 − √(x+2) = 15</span></div>
+<div class="step">Шаг 1. Оставляем корень слева, остальное переносим вправо.</div>
+<div class="f">√(x+2) = 2x − 11</div>
+<div class="step">Шаг 2. Правая часть должна быть неотрицательной.</div>
+<div class="f">2x − 11 ≥ 0 &nbsp;⇒&nbsp; x ≥ 5,5</div>
+<div class="step">Шаг 3. Возводим обе части в квадрат.</div>
+<div class="f">x + 2 = (2x − 11)²</div>
+<div class="f">4x² − 45x + 119 = 0</div>
+<div class="step">Шаг 4. Дискриминант.</div>
+<div class="f">D = 45² − 4·4·119 = 2025 − 1904 = 121</div>
+<div class="f">x₁ = (45 + 11)/8 = 7, &nbsp;x₂ = (45 − 11)/8 = 4,25</div>
+<div class="trap"><b>Отбор корней:</b> x₂ = 4,25 &lt; 5,5 — посторонний (правая часть отрицательна). Остаётся x₁ = 7.</div>
+<div class="chk"><b>Проверка:</b> x = 7: 2·7 + 4 − √9 = 18 − 3 = 15 — верно.</div>
+<div class="ans">Ответ: x = 7</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">3</span><span class="ttitle">Вычислите: log₂5 + log₂(8/5)</span></div>
+<div class="step">Шаг 1. Сумма — логарифм произведения.</div>
+<div class="f">log₂5 + log₂(8/5) = log₂(5·8/5) = log₂8 = 3</div>
+<div class="ans">Ответ: 3</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">4</span><span class="ttitle">Прогрессия задана формулой xₙ = 5n + 1. Найдите S₁₁, S₂₅, Sₙ</span></div>
+<div class="step">Шаг 1. Выясняем первый член и разность.</div>
+<div class="f">x₁ = 5·1 + 1 = 6, &nbsp;d = 5</div>
+<div class="step">Шаг 2. Общая формула суммы.</div>
+<div class="f">Sₙ = (6 + (5n + 1))/2 · n = n·(5n + 7)/2</div>
+<div class="step">Шаг 3. Подставляем n = 11 и n = 25.</div>
+<div class="f">S₁₁ = 11·(5·11 + 7)/2 = 11·62/2 = 341</div>
+<div class="f">S₂₅ = 25·(5·25 + 7)/2 = 25·132/2 = 1650</div>
+<div class="ans">Ответ: S₁₁ = 341; S₂₅ = 1650; Sₙ = n·(5n + 7)/2</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">5</span><span class="ttitle">Выполните действия и запишите результат в виде десятичной дроби: 2/9 + 1/3</span></div>
+<div class="step">Шаг 1. Общий знаменатель 9.</div>
+<div class="f">2/9 + 1/3 = 2/9 + 3/9 = 5/9</div>
+<div class="step">Шаг 2. Десятичная запись.</div>
+<div class="f">5/9 = 0,(5) ≈ 0,56</div>
+<div class="ans">Ответ: 5/9 = 0,(5)</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">6</span><span class="ttitle">Упростите выражение: ∛(64a⁶b⁹)</span></div>
+<div class="step">Шаг 1. Раскладываем множители и извлекаем кубический корень.</div>
+<div class="f">∛(2⁶·a⁶·b⁹) = 2²·a²·b³ = 4a²b³</div>
+<div class="hint">Показатели делим на 3: 6:3 = 2, 9:3 = 3, 2⁶ = 64 даёт 2² = 4.</div>
+<div class="ans">Ответ: 4a²b³</div>
+</div>
+
+<div class="card"><div class="thead"><span class="num">7</span><span class="ttitle">Решите логарифмическое уравнение: log₆(x/3) = −1</span></div>
+<div class="step">Шаг 1. По определению логарифма.</div>
+<div class="f">x/3 = 6⁻¹ = 1/6</div>
+<div class="step">Шаг 2. Находим x.</div>
+<div class="f">x = 3/6 = 1/2 = 0,5</div>
+<div class="chk"><b>ОДЗ:</b> x &gt; 0 — корень подходит. Проверка: log₆(1/6) = −1 — верно.</div>
+<div class="ans">Ответ: x = 0,5</div>
+</div>
+
+<h2 id="progressia">Как отличить прогрессии и какую формулу брать</h2>
+<div class="inset">
+<p><b>Шаг 0 перед любым заданием 4</b> — определить тип прогрессии. От него зависит вся формула, а перепутать тип на экзамене — самая дорогая ошибка.</p>
+<p><b>Арифметическая прогрессия</b> — каждый следующий член получается <b>сложением</b>: к предыдущему прибавляют одно и то же число d. Члены идут «ступеньками» с постоянным шагом: 3, 5, 7, 9, …</p>
+<p><b>Геометрическая прогрессия</b> — каждый следующий член получается <b>умножением</b>: предыдущий умножают на одно и то же число q. Члены растут в разы: 2, 6, 18, 54, 162, …</p>
+<div class="tblwrap">
+<table>
+  <tr><th>Признак</th><th>Арифметическая</th><th>Геометрическая</th></tr>
+  <tr><td>Как меняются члены</td><td>прибавляем d</td><td>умножаем на q</td></tr>
+  <tr><td>Формула n-го члена</td><td class="fm">aₙ = a₁ + (n−1)·d</td><td class="fm">bₙ = b₁ · q<sup>n−1</sup></td></tr>
+  <tr><td>Формула суммы</td><td class="fm">Sₙ = (2a₁ + (n−1)·d)/2 · n</td><td class="fm">Sₙ = b₁·(qⁿ − 1)/(q − 1)</td></tr>
+  <tr><td>Пример из билетов</td><td class="fm">билет № 1: 3, 5, 7, …</td><td class="fm">билет № 2: 2, 6, 18, 54, 162</td></tr>
+</table>
+</div>
+<p><b>Почему формулы разные.</b> Обе формулы выросли из одной идеи — «сложить попарно с двух концов». Для арифметической прогрессии пары a₁ + aₙ, a₂ + aₙ₋₁, … дают каждый раз одну и ту же сумму, поэтому выходит Sₙ = (a₁ + aₙ)/2 · n. Для геометрической приём не срабатывает: среднее первого и последнего члена (для 2 и 162 это 82) ничего не говорит о сумме. Там сумму выводят иначе: вычитают из S «сдвинутую» версию q·S — средние члены сокращаются, и остаётся готовая формула.</p>
+<p><b>Третий билет — не третье решение.</b> Когда прогрессия задана формулой xₙ = 5n + 1, это та же арифметическая прогрессия, только a₁ и d спрятаны внутри: x₁ = 6, d = 5. Вытащили их — и применили ту же формулу суммы.</p>
+<p><b>Памятка на экзамен:</b> сначала определи тип (прибавляем или умножаем), затем выбери формулу из таблицы и подставь числа по шагам. Проверку суммы можно сделать прямым сложением первых членов — это стоит одну строку.</p>
+</div>
+
+<h2 id="formuly">Формулы, применённые в решениях</h2>
+<p>Все формулы, которыми решаются задания билетов, собраны на отдельных слайдах-карточках. Слайд открыт перед экзаменом — и решение любого из 27 билетов идёт по готовой схеме.</p>
+
+<div class="fslide">
+<div class="fslide-head"><span class="fsn">Слайд 1</span>Степени и корни</div>
+<div class="fslide-body">
+<div class="f">a<sup>m/n</sup> = <sup>n</sup>√(a<sup>m</sup>)</div>
+<p class="hint">Дробный показатель — корень: 10000<sup>1/4</sup> = ⁴√10000 = 10 (билет № 2).</p>
+<div class="f"><sup>n</sup>√A · <sup>n</sup>√B = <sup>n</sup>√(A·B)</div>
+<p class="hint">Произведение корней — корень из произведения: ⁴√(3x²y) · ⁴√(27x⁶y³) = ⁴√(81x⁸y⁴) (билет № 2, задание 6).</p>
+<div class="f"><sup>n</sup>√A / <sup>n</sup>√B = <sup>n</sup>√(A / B)</div>
+<p class="hint">Частное корней — корень из частного: ⁵√(32a⁶b) ÷ ⁵√(ab¹¹) (билет № 1, задание 6).</p>
+<div class="f">√A = √B ⇔ A = B, при A ≥ 0, B ≥ 0</div>
+<p class="hint">Равные арифметические корни — равные подкоренные выражения (задание 2 в билетах № 1 и № 2).</p>
+<div class="f">k · <sup>n</sup>√A = <sup>n</sup>√(k<sup>n</sup> · A)</div>
+<p class="hint">Внесение множителя под корень: 5·∛3 = ∛375, 6·√7 = √252 (задание 1 во всех билетах).</p>
+</div>
+</div>
+
+<div class="fslide">
+<div class="fslide-head"><span class="fsn">Слайд 2</span>Логарифмы</div>
+<div class="fslide-body">
+<div class="f">log<sub>a</sub> x = b ⇔ a<sup>b</sup> = x</div>
+<p class="hint">Определение логарифма — ключ к заданию 7: log₂√(x−1) = 1 ⇒ √(x−1) = 2 (билет № 1).</p>
+<div class="f">k · log<sub>a</sub> x = log<sub>a</sub> x<sup>k</sup></div>
+<p class="hint">Множитель уходит в показатель: 2·log₃2 = log₃4, (1/2)·log₂(4/3) = log₂√(4/3) (билеты № 1 и № 2).</p>
+<div class="f">log<sub>a</sub> x + log<sub>a</sub> y = log<sub>a</sub>(x · y)</div>
+<p class="hint">Сумма логарифмов — логарифм произведения: log₂5 + log₂(8/5) = log₂8 = 3 (билет со стр. 1).</p>
+<div class="f">log<sub>a</sub> x − log<sub>a</sub> y = log<sub>a</sub>(x / y)</div>
+<p class="hint">Разность логарифмов — логарифм частного: log₃8 − log₃4 (билет № 2).</p>
+</div>
+</div>
+
+<div class="fslide">
+<div class="fslide-head"><span class="fsn">Слайд 3</span>Иррациональные уравнения и квадратное уравнение</div>
+<div class="fslide-body">
+<div class="f">√f(x) = √g(x) ⇒ f(x) = g(x), при f(x) ≥ 0, g(x) ≥ 0</div>
+<p class="hint">Билет № 1: √(2x−4) = √(x+5) ⇒ 2x−4 = x+5, x = 9.</p>
+<div class="f">√f(x) = g(x) ⇒ f(x) = g(x)², при g(x) ≥ 0</div>
+<p class="hint">Обязательное условие: правая часть неотрицательна, иначе корень посторонний (билет № 2, задание 2 — корней нет; билет со стр. 1 — отбор x ≥ 5,5).</p>
+<div class="f">D = b² − 4ac,&nbsp;&nbsp;x<sub>1,2</sub> = (−b ± √D) / (2a)</div>
+<p class="hint">Дискриминант: в билете со стр. 1 D = 45² − 4·4·119 = 121, x₁ = 7, x₂ = 4,25 — лишний.</p>
+</div>
+</div>
+
+<div class="fslide">
+<div class="fslide-head"><span class="fsn">Слайд 4</span>Арифметическая прогрессия</div>
+<div class="fslide-body">
+<div class="f">a<sub>n</sub> = a<sub>1</sub> + (n − 1)·d</div>
+<p class="hint">Формула n-го члена; из формулы xₙ = 5n + 1 читаем a₁ = 6, d = 5 (билет со стр. 1).</p>
+<div class="f">S<sub>n</sub> = (2a<sub>1</sub> + (n − 1)·d) / 2 · n = (a<sub>1</sub> + a<sub>n</sub>) / 2 · n</div>
+<p class="hint">Сумма первых n членов: a₁ = 3, d = 2 ⇒ S₁₂ = 168; a₁ = −1, d = 4 ⇒ S₁₂ = 252 (билет № 1).</p>
+<div class="f">S<sub>n</sub> = n · (5n + 7) / 2</div>
+<p class="hint">Общая сумма для xₙ = 5n + 1: S₁₁ = 341, S₂₅ = 1650 (билет со стр. 1).</p>
+</div>
+</div>
+
+<div class="fslide">
+<div class="fslide-head"><span class="fsn">Слайд 5</span>Геометрическая прогрессия</div>
+<div class="fslide-body">
+<div class="f">b<sub>n</sub> = b<sub>1</sub> · q<sup>n−1</sup></div>
+<p class="hint">Формула n-го члена: члены растут умножением — 2, 6, 18, 54, 162 (билет № 2).</p>
+<div class="f">S<sub>n</sub> = b<sub>1</sub> · (q<sup>n</sup> − 1) / (q − 1), q ≠ 1</div>
+<p class="hint">Сумма первых n членов: b₁ = 2, q = 3 ⇒ S₅ = 242; b₁ = −1, q = 4 ⇒ S₅ = −341 (билет № 2).</p>
+</div>
+</div>
+
+<div class="fslide">
+<div class="fslide-head"><span class="fsn">Слайд 6</span>Дроби и десятичные записи</div>
+<div class="fslide-body">
+<div class="f">a / b + c / d = (a·d + b·c) / (b·d)</div>
+<p class="hint">Приведение к общему знаменателю: 9/14 + 2/3 = 27/42 + 28/42 = 55/42 (билет № 1).</p>
+<div class="f">Десятичная запись: деление числителя на знаменатель; 5/9 = 0,(5)</div>
+<p class="hint">Периодическая дробь (билет со стр. 1); 29/36 ≈ 0,81; 55/42 ≈ 1,31.</p>
+</div>
+</div>
+
+<h2 id="final">Заключение</h2>
+<p>1. Во всех 27 билетах одни и те же семь типов заданий — достаточно уверенно решать по одному образцу каждого типа.</p>
+<p>2. В иррациональных уравнениях обязательна проверка по ОДЗ: возведение в квадрат порождает лишние корни, а в билет № 2 задание целиком построено на том, что корней нет.</p>
+<p>3. Перед вычислением прогрессии сначала определяем её тип — арифметическая или геометрическая, — и только затем берём формулу суммы.</p>
+
+<h2 id="lit">Список литературы</h2>
+<ol class="lit">
+  <li>Алимов Ш. А. и др. Алгебра и начала математического анализа. 10–11 классы. — М.: Просвещение.</li>
+  <li>Колмогоров А. Н. и др. Алгебра и начала анализа. 10–11 класс. — М.: Просвещение.</li>
+  <li>Мордкович А. Г. Алгебра и начала математического анализа. 10 класс. — М.: Мнемозина.</li>
+</ol>
+
+<footer>
+  ОГБПОУ «Томский аграрный колледж» · Специальность 40.02.04 «Юриспруденция», группа Ю-110 · 2026
+</footer>
+
+</div>
+</body>
+</html>
